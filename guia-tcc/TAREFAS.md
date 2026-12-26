@@ -69,22 +69,22 @@ Guia: [Fase 1](fases/fase-1-ontologia-e-infraestrutura.md)
 - [ ] 📖 Fazer os exercícios dos temas 01 e 02
 
 ### Ontologia
-- [ ] ✍️ Listar perguntas de competência (as 4 queries)
-- [ ] ✍️ Desenhar no papel o grafo de uma empresa (lançamento + notícia + sameAs)
-- [ ] 🔴 💻 Copiar as IRIs exatas da FIBO no visualizador oficial
-- [ ] 🔴 💻 Escrever `ontologia/ontologia-tcc.ttl` (classes, propriedades, alinhamentos, labels em PT)
-- [ ] 💻 Criar `ontologia/teste-minimo.ttl` (1 `ShortTermDebt` + 1 `LongTermDebt`)
-- [ ] 💻 Validar o Turtle com RDFLib
+- [x] ✍️ Listar perguntas de competência (as 4 queries) *(em `ontologia/README.md`)*
+- [ ] ✍️ Desenhar no papel o grafo de uma empresa (lançamento + notícia + sameAs) *(diagrama Mermaid de referência pronto em `ontologia/README.md`)*
+- [x] 🔴 💻 Copiar as IRIs exatas da FIBO no visualizador oficial *(verificadas em `edmcouncil/fibo` commit `c1a1fc127f`)*
+- [x] 🔴 💻 Escrever `ontologia/ontologia-tcc.ttl` (classes, propriedades, alinhamentos, labels em PT)
+- [x] 💻 Criar `ontologia/teste-minimo.ttl` (1 `ShortTermDebt` + 1 `LongTermDebt`)
+- [x] 💻 Validar o Turtle com RDFLib *(`validar_ontologia.py` + `pytest`: 7 passed)*
 - [ ] 🟡 Gerar diagrama no Protégé/WebVOWL (figura da monografia)
 
 ### Infraestrutura (em camadas, commit a cada uma)
-- [ ] 💻 Fuseki simples em Docker (memória) e UI abrindo
-- [ ] 💻 TDB2 persistente com volume
-- [ ] 💻 Dual-service (`financas-raw` + `financas`)
-- [ ] 🔴 💻 `InfModel` + `OWLMicroFBRuleReasoner` sobre `UnionGraph`
-- [ ] 💻 Redis no compose + `PING`
-- [ ] 💻 CORS habilitado e testado com `curl`
-- [ ] 🟡 Dados persistem após `docker compose down/up`
+- [x] 💻 Fuseki simples em Docker (memória) e UI abrindo *(Fuseki 5.6.0 Java 21, UI HTTP 200)*
+- [x] 💻 TDB2 persistente com volume
+- [x] 💻 Dual-service (`financas-raw` + `financas`)
+- [x] 🔴 💻 `InfModel` + `OWLMicroFBRuleReasoner` sobre `UnionGraph`
+- [x] 💻 Redis no compose + `PING` *(Redis 7.4.12, `PONG`)*
+- [x] 💻 CORS habilitado e testado com `curl` *(`GET` e preflight `OPTIONS`)*
+- [x] 🟡 Dados persistem após `docker compose down/up`
 
 ### Escrita
 - [ ] ✍️ Capítulo 1: Introdução (problema, objetivos, justificativa)

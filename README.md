@@ -32,11 +32,35 @@ Serviço de dados financeiros em RDF (Linked Data) integrando demonstrações co
 - **Git**
 - **Protégé** (para inspeção/diagrama da ontologia) e **Zotero** (para gestão de referências ABNT/BibTeX)
 
+## Execução local (Bloco 1 — Ontologia + Fuseki + Redis)
+
+1. *(Opcional)* Copie `.env.example` para `.env` se desejar ajustar portas ou memória JVM:
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+2. Suba o Apache Jena Fuseki (5.6.0, Java 21) e o Redis 7:
+   ```powershell
+   docker compose up -d --build
+   docker compose ps
+   ```
+   - Web UI do Fuseki: `http://localhost:3030/`
+   - Endpoint **bruto** (carga `PUT` / sem inferência): `http://localhost:3030/financas-raw/data` e `/financas-raw/sparql`
+   - Endpoint **inferido** (`OWLMicroFBRuleReasoner` sobre `UnionGraph`): `http://localhost:3030/financas/sparql`
+   - Redis: `localhost:6379`
+3. Valide a ontologia e os testes automatizados (Python 3.11+):
+   ```powershell
+   .\.venv\Scripts\python.exe ontologia/validar_ontologia.py
+   .\.venv\Scripts\pytest.exe ontologia/test_ontologia.py -v
+   ```
+4. Execute a validação ponta a ponta da infraestrutura (carga, reinício, inferência × raw, property path, `owl:sameAs`, CORS e persistência TDB2):
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\fuseki\validar_infra.ps1
+   ```
+
 ## Documentação e acompanhamento
 
 - Registro de decisões e escopo: [docs/decisoes.md](docs/decisoes.md)
-- Evidências de validação inicial (Wikidata + CVM): [docs/evidencias/bloco-0-validacao-dados.md](docs/evidencias/bloco-0-validacao-dados.md)
+- Evidências de validação inicial (Bloco 0 — Wikidata + CVM): [docs/evidencias/bloco-0-validacao-dados.md](docs/evidencias/bloco-0-validacao-dados.md)
+- Evidências de ontologia e infraestrutura (Bloco 1 — FIBO, Fuseki, inferência, CORS, Redis): [docs/evidencias/bloco-1-ontologia-e-infra.md](docs/evidencias/bloco-1-ontologia-e-infra.md)
 - Diário de ameaças à validade: [docs/ameacas.md](docs/ameacas.md)
 - Lista de tarefas do projeto: [guia-tcc/TAREFAS.md](guia-tcc/TAREFAS.md)
-
-> As instruções completas de execução via `docker compose up` serão adicionadas a partir do Bloco 1 (Infraestrutura).
