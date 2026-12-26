@@ -1,0 +1,62 @@
+@prefix tcc:           <http://tcc.br/onto#> .
+@prefix emp:           <http://tcc.br/id/empresa/> .
+@prefix lanc:          <http://tcc.br/id/lancamento/> .
+@prefix fibo-be-le-cb: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/> .
+@prefix schema:        <https://schema.org/> .
+@prefix wd:            <http://www.wikidata.org/entity/> .
+@prefix owl:           <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:           <http://www.w3.org/2001/XMLSchema#> .
+
+# ==============================================================================
+# Dados mínimos de teste para validação de inferência OWL (Bloco 1)
+#
+# ATENÇÃO INTENCIONAL:
+# - NÃO declaramos rdf:type fibo-fbc-fi-fi:DebtInstrument em nenhum recurso.
+# - NÃO declaramos rdf:type fibo-fnd-oac-own:Income em nenhum recurso.
+# Esses tipos DEVEM surgir exclusivamente via inferência no dataset /financas.
+# - A subconta 2.01.04.01 recebe apenas tcc:FinancialStatementItem (e não
+#   tcc:ShortTermDebt) para provar ausência de dupla contagem na soma da Q1.
+# ==============================================================================
+
+emp:WEGE3
+    a fibo-be-le-cb:StockCorporation ;
+    schema:name "WEG S.A." ;
+    tcc:codigoCVM "5410" ;
+    owl:sameAs wd:Q634794 .
+
+# Dívida de curto prazo (esperado: inferida como DebtInstrument)
+lanc:WEGE3-2025Q3-2.01.04
+    a tcc:ShortTermDebt ;
+    tcc:daEmpresa emp:WEGE3 ;
+    tcc:codigoContaCVM "2.01.04" ;
+    schema:name "Empréstimos e Financiamentos (CP)" ;
+    tcc:periodoReferencia "2025-Q3" ;
+    tcc:valorMonetario "100.00"^^xsd:decimal .
+
+# Dívida de longo prazo (esperado: inferida como DebtInstrument)
+lanc:WEGE3-2025Q3-2.02.01
+    a tcc:LongTermDebt ;
+    tcc:daEmpresa emp:WEGE3 ;
+    tcc:codigoContaCVM "2.02.01" ;
+    schema:name "Empréstimos e Financiamentos (LP)" ;
+    tcc:periodoReferencia "2025-Q3" ;
+    tcc:valorMonetario "250.50"^^xsd:decimal .
+
+# Subconta de 2.01.04 (esperado: NÃO inferida como DebtInstrument; usada na Q3)
+lanc:WEGE3-2025Q3-2.01.04.01
+    a tcc:FinancialStatementItem ;
+    tcc:daEmpresa emp:WEGE3 ;
+    tcc:codigoContaCVM "2.01.04.01" ;
+    schema:name "Empréstimos e Financiamentos (Subconta)" ;
+    tcc:subContaDe lanc:WEGE3-2025Q3-2.01.04 ;
+    tcc:periodoReferencia "2025-Q3" ;
+    tcc:valorMonetario "100.00"^^xsd:decimal .
+
+# Lucro líquido consolidado (esperado: inferido como fibo-fnd-oac-own:Income)
+lanc:WEGE3-2025Q3-3.11
+    a tcc:NetIncome ;
+    tcc:daEmpresa emp:WEGE3 ;
+    tcc:codigoContaCVM "3.11" ;
+    schema:name "Lucro Líquido Consolidado" ;
+    tcc:periodoReferencia "2025-Q3" ;
+    tcc:valorMonetario "1745.00"^^xsd:decimal .

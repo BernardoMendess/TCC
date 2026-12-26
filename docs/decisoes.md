@@ -2,8 +2,8 @@
 
 Este documento registra as decisões de escopo, modelagem semântica, dados e infraestrutura tomadas no **Bloco 0** (e atualizadas ao longo das fases). Serve como referência única para implementação e como insumo direto para os Capítulos 4 (Metodologia) e 5 (Arquitetura) da monografia.
 
-- **Última atualização:** 21/12/2026
-- **Evidências de suporte:** [evidencias/bloco-0-validacao-dados.md](evidencias/bloco-0-validacao-dados.md)
+- **Última atualização:** 25/12/2026
+- **Evidências de suporte:** [evidencias/bloco-0-validacao-dados.md](evidencias/bloco-0-validacao-dados.md) · [evidencias/bloco-1-ontologia-e-infra.md](evidencias/bloco-1-ontologia-e-infra.md)
 
 ---
 
@@ -87,31 +87,36 @@ Este documento registra as decisões de escopo, modelagem semântica, dados e in
 | `conceito:` | `http://tcc.br/id/conceito/` | Conceitos financeiros temáticos (`conceito:Divida`, `conceito:Lucro`, `conceito:Receita`, `conceito:Patrimonio`) |
 | `graph:` | `http://tcc.br/graph/` | Named Graphs (`graph:ontologia`, `graph:empresas`, `graph:itr-2025-Q3`, `graph:noticias`) |
 | `wd:` | `http://www.wikidata.org/entity/` | Entidades Wikidata (`http://`, nunca `https://`) |
-| `schema:` | `https://schema.org/` | Vocabulário Schema.org (confirmar `http://` vs `https://` de forma uniforme no Bloco 1) |
+| `schema:` | `https://schema.org/` | Vocabulário Schema.org (padronizado em `https://` para alinhamento com Schema.org atual e JSON-LD 1.1) |
+| `fibo-be-le-cb:` | `https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/` | Módulo FIBO de entidades corporativas |
+| `fibo-fbc-fi-fi:` | `https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/` | Módulo FIBO de instrumentos financeiros |
+| `fibo-fnd-oac-own:` | `https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/` | Módulo FIBO canônico de `Income` e `ShareholdersEquity` (ver nota abaixo) |
+
+> **Versão do Fuseki fixada no Bloco 1:** `apache-jena-fuseki-5.6.0` (sobre `eclipse-temurin:21-jre-alpine`, SHA-512 verificado), garantindo `User-Agent` em consultas federadas `SERVICE`, Web UI completa na porta `3030`, CORS habilitado e compatibilidade comprovada com `tdb2:DatasetTDB2` + `ja:InfModel` + `OWLMicroFBRuleReasoner`.
 
 ---
 
 ## 4. Vocabulário Fechado da Ontologia (Lista Congelada)
 
-> As IRIs exatas dos módulos FIBO serão verificadas e copiadas diretamente do visualizador oficial (`https://spec.edmcouncil.org/fibo/ontology/`) no início do Bloco 1 antes de gravar `ontologia/ontologia-tcc.ttl`.
+> **IRIs FIBO verificadas ao vivo em 25/12/2026** nos arquivos oficiais do repositório `edmcouncil/fibo` (commit `c1a1fc127f159daf5b1a5ac7ba80534373b413f8`, 22/12/2026). **Achado importante:** em `FND/Accounting/AccountingEquity.rdf`, as classes `fibo-fnd-acc-aeq:Income` e `fibo-fnd-acc-aeq:ShareholdersEquity` foram marcadas com `owl:deprecated true` e declaradas `owl:equivalentClass` para os termos ativos em `FND/OwnershipAndControl/Ownership/` (`fibo-fnd-oac-own:`). Por isso, a ontologia adota diretamente as IRIs **ativas e não depreciadas** (`fibo-fnd-oac-own:Income` e `fibo-fnd-oac-own:ShareholdersEquity`).
 
 ### 4.1 Classes — **11 classes no total (5 reusadas + 6 locais)**
 
 | Grupo | Classe | Papel / Alinhamento |
 | :-- | :-- | :-- |
-| **Reusada (FIBO)** | `fibo-be-le-cb:StockCorporation` | Companhia aberta negociada em bolsa (instâncias `emp:*`) |
+| **Reusada (FIBO)** | `fibo-be-le-cb:StockCorporation` | Companhia aberta/por ações (instâncias `emp:*`) |
 | **Reusada (FIBO)** | `fibo-fbc-fi-fi:DebtInstrument` | Superclasse semântica inferida para dívida (Q1) |
-| **Reusada (FIBO)** | `fibo-fnd-acc-aeq:Income` | Superclasse semântica para resultado/lucro |
-| **Reusada (FIBO)** | `fibo-fnd-acc-aeq:ShareholdersEquity` | Superclasse semântica para patrimônio líquido |
+| **Reusada (FIBO)** | `fibo-fnd-oac-own:Income` | Superclasse semântica para resultado/lucro (substitui `fibo-fnd-acc-aeq:Income`, depreciada) |
+| **Reusada (FIBO)** | `fibo-fnd-oac-own:ShareholdersEquity` | Superclasse semântica para patrimônio líquido (substitui `fibo-fnd-acc-aeq:ShareholdersEquity`, depreciada) |
 | **Reusada (Schema)** | `schema:NewsArticle` | Notícia coletada via RSS |
 | **Local (`tcc:`)** | `tcc:FinancialStatementItem` | Item genérico de demonstrativo contábil CVM (BPA/BPP/DRE) |
 | **Local (`tcc:`)** | `tcc:ShortTermDebt` | `rdfs:subClassOf fibo-fbc-fi-fi:DebtInstrument , tcc:FinancialStatementItem` |
 | **Local (`tcc:`)** | `tcc:LongTermDebt` | `rdfs:subClassOf fibo-fbc-fi-fi:DebtInstrument , tcc:FinancialStatementItem` |
 | **Local (`tcc:`)** | `tcc:Revenue` | `rdfs:subClassOf tcc:FinancialStatementItem` |
-| **Local (`tcc:`)** | `tcc:NetIncome` | `rdfs:subClassOf fibo-fnd-acc-aeq:Income , tcc:FinancialStatementItem` |
+| **Local (`tcc:`)** | `tcc:NetIncome` | `rdfs:subClassOf fibo-fnd-oac-own:Income , tcc:FinancialStatementItem` |
 | **Local (`tcc:`)** | `tcc:FinancialConcept` | Conceito temático de ligação balanço ↔ notícias (`conceito:Divida`, etc.) |
 
-*(Para Patrimônio Líquido, os lançamentos serão tipados como `tcc:FinancialStatementItem` e `fibo-fnd-acc-aeq:ShareholdersEquity` — ou subclasse local dedicada caso necessário no Bloco 1, atualizando esta contagem se houver alteração.)*
+*(Para Patrimônio Líquido, os lançamentos serão tipados como `tcc:FinancialStatementItem` e `fibo-fnd-oac-own:ShareholdersEquity`, mantendo a contagem congelada de 11 classes. Nota: `tcc:subContaDe` é mantida propositalmente **não-transitiva** na ontologia para que a consulta Q3 demonstre *property paths* `tcc:subContaDe+` no SPARQL.)*
 
 ### 4.2 Propriedades — **14 propriedades no total (5 reusadas + 9 locais)**
 

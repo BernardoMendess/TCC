@@ -1,0 +1,200 @@
+@prefix tcc:              <http://tcc.br/onto#> .
+@prefix emp:              <http://tcc.br/id/empresa/> .
+@prefix lanc:             <http://tcc.br/id/lancamento/> .
+@prefix noticia:          <http://tcc.br/id/noticia/> .
+@prefix conceito:         <http://tcc.br/id/conceito/> .
+@prefix fibo-be-le-cb:    <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/> .
+@prefix fibo-fbc-fi-fi:   <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/> .
+@prefix fibo-fnd-oac-own: <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/> .
+@prefix schema:           <https://schema.org/> .
+@prefix wd:               <http://www.wikidata.org/entity/> .
+@prefix dcterms:          <http://purl.org/dc/terms/> .
+@prefix owl:              <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:              <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:             <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:              <http://www.w3.org/2001/XMLSchema#> .
+
+# ==============================================================================
+# Metadados da Ontologia
+# Estratégia: ontologia leve (lightweight ontology) — sem owl:imports.
+# Reutiliza IRIs pontuais da FIBO (verificadas em edmcouncil/fibo, commit
+# c1a1fc127f159daf5b1a5ac7ba80534373b413f8, 22/12/2026) e do Schema.org.
+# ==============================================================================
+
+<http://tcc.br/onto>
+    a owl:Ontology ;
+    dcterms:title "Ontologia Financeira Leve para Dados da CVM, Notícias e Wikidata"@pt ;
+    dcterms:description "Vocabulário fechado (11 classes: 5 reusadas + 6 locais; 14 propriedades: 5 reusadas + 9 locais) para integração semântica de demonstrativos contábeis ITR/DFP da CVM, notícias financeiras RSS e entidades corporativas da Wikidata."@pt ;
+    dcterms:created "2026-12-25"^^xsd:date ;
+    owl:versionInfo "1.0.0" ;
+    rdfs:label "Ontologia TCC Finanças em RDF"@pt ;
+    rdfs:comment "Ontologia enxuta sem owl:imports. Os termos Income e ShareholdersEquity utilizam o módulo canônico ativo fibo-fnd-oac-own: (FND/OwnershipAndControl/Ownership/), pois suas contrapartes em fibo-fnd-acc-aeq: foram marcadas como owl:deprecated na FIBO."@pt .
+
+# ==============================================================================
+# 1. Classes Reusadas (5) — FIBO (4) + Schema.org (1)
+# ==============================================================================
+
+fibo-be-le-cb:StockCorporation
+    a owl:Class ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/> ;
+    rdfs:label "Sociedade por Ações"@pt ;
+    rdfs:comment "Companhia constituída com capital dividido em ações. Utilizada para tipar as empresas da B3 (emp:*)."@pt .
+
+fibo-fbc-fi-fi:DebtInstrument
+    a owl:Class ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/> ;
+    rdfs:label "Instrumento de Dívida"@pt ;
+    rdfs:comment "Superclasse semântica alvo da inferência OWL na Q1, subsumindo tcc:ShortTermDebt e tcc:LongTermDebt."@pt .
+
+fibo-fnd-oac-own:Income
+    a owl:Class ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/> ;
+    rdfs:label "Resultado / Rendimento"@pt ;
+    rdfs:comment "Superclasse canônica ativa da FIBO para resultado/lucro (substitui fibo-fnd-acc-aeq:Income, depreciada com owl:equivalentClass)."@pt .
+
+fibo-fnd-oac-own:ShareholdersEquity
+    a owl:Class ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/> ;
+    rdfs:label "Patrimônio Líquido"@pt ;
+    rdfs:comment "Superclasse canônica ativa da FIBO para patrimônio líquido (substitui fibo-fnd-acc-aeq:ShareholdersEquity, depreciada com owl:equivalentClass)."@pt ;
+    tcc:conceitoFinanceiro conceito:Patrimonio .
+
+schema:NewsArticle
+    a owl:Class ;
+    rdfs:isDefinedBy <https://schema.org/> ;
+    rdfs:label "Notícia"@pt ;
+    rdfs:comment "Artigo de notícia financeira coletado via feed RSS e classificado por tema e sentimento."@pt .
+
+# ==============================================================================
+# 2. Classes Locais (6) — Namespace tcc:
+# ==============================================================================
+
+tcc:FinancialStatementItem
+    a owl:Class ;
+    rdfs:label "Item de Demonstrativo Contábil"@pt ;
+    rdfs:comment "Representa uma linha (lançamento) de demonstrativo consolidado da CVM (BPA_con, BPP_con ou DRE_con) para uma empresa e período."@pt .
+
+tcc:ShortTermDebt
+    a owl:Class ;
+    rdfs:subClassOf fibo-fbc-fi-fi:DebtInstrument , tcc:FinancialStatementItem ;
+    rdfs:label "Dívida de Curto Prazo"@pt ;
+    rdfs:comment "Empréstimos e financiamentos no passivo circulante (conta consolidada 2.01.04 nas companhias industriais). Apenas a conta agregadora recebe este tipo para evitar dupla contagem."@pt ;
+    tcc:conceitoFinanceiro conceito:Divida .
+
+tcc:LongTermDebt
+    a owl:Class ;
+    rdfs:subClassOf fibo-fbc-fi-fi:DebtInstrument , tcc:FinancialStatementItem ;
+    rdfs:label "Dívida de Longo Prazo"@pt ;
+    rdfs:comment "Empréstimos e financiamentos no passivo não circulante (conta consolidada 2.02.01 nas companhias industriais). Apenas a conta agregadora recebe este tipo para evitar dupla contagem."@pt ;
+    tcc:conceitoFinanceiro conceito:Divida .
+
+tcc:Revenue
+    a owl:Class ;
+    rdfs:subClassOf tcc:FinancialStatementItem ;
+    rdfs:label "Receita"@pt ;
+    rdfs:comment "Receita de venda de bens/serviços (indústrias) ou receitas de intermediação financeira (bancos), normalmente conta 3.01."@pt ;
+    tcc:conceitoFinanceiro conceito:Receita .
+
+tcc:NetIncome
+    a owl:Class ;
+    rdfs:subClassOf fibo-fnd-oac-own:Income , tcc:FinancialStatementItem ;
+    rdfs:label "Lucro Líquido Consolidado"@pt ;
+    rdfs:comment "Lucro/prejuízo líquido consolidado do período (conta 3.11 em PETR4/VALE3/WEGE3/BBAS3 e 3.09 em ITUB4)."@pt ;
+    tcc:conceitoFinanceiro conceito:Lucro .
+
+tcc:FinancialConcept
+    a owl:Class ;
+    rdfs:label "Conceito Financeiro"@pt ;
+    rdfs:comment "Conceito temático utilizado como elo semântico entre lançamentos contábeis e notícias financeiras na Query Q2."@pt .
+
+# ==============================================================================
+# 3. Propriedades Locais (9) — Namespace tcc:
+#    (As 5 propriedades reusadas — schema:name, schema:url, schema:datePublished,
+#     schema:about e owl:sameAs — não são redeclaradas localmente.)
+# ==============================================================================
+
+tcc:daEmpresa
+    a owl:ObjectProperty ;
+    rdfs:domain tcc:FinancialStatementItem ;
+    rdfs:range fibo-be-le-cb:StockCorporation ;
+    rdfs:label "da empresa"@pt ;
+    rdfs:comment "Associa um lançamento contábil (tcc:FinancialStatementItem) à companhia correspondente (fibo-be-le-cb:StockCorporation)."@pt .
+
+tcc:subContaDe
+    a owl:ObjectProperty ;
+    rdfs:domain tcc:FinancialStatementItem ;
+    rdfs:range tcc:FinancialStatementItem ;
+    rdfs:label "subconta de"@pt ;
+    rdfs:comment "Liga uma subconta contábil à sua conta pai imediata segundo a árvore hierárquica CD_CONTA da CVM. Intencionalmente não-transitiva para demonstrar property paths (tcc:subContaDe+) na Query Q3."@pt .
+
+tcc:abordaConceito
+    a owl:ObjectProperty ;
+    rdfs:domain schema:NewsArticle ;
+    rdfs:range tcc:FinancialConcept ;
+    rdfs:label "aborda conceito"@pt ;
+    rdfs:comment "Relaciona uma notícia financeira ao conceito temático identificado na classificação léxica."@pt .
+
+tcc:conceitoFinanceiro
+    a owl:ObjectProperty ;
+    rdfs:range tcc:FinancialConcept ;
+    rdfs:label "conceito financeiro"@pt ;
+    rdfs:comment "Liga uma classe contábil ou um lançamento individual ao seu conceito financeiro temático correspondente (sem rdfs:domain restritivo)."@pt .
+
+tcc:codigoContaCVM
+    a owl:DatatypeProperty ;
+    rdfs:domain tcc:FinancialStatementItem ;
+    rdfs:range xsd:string ;
+    rdfs:label "código da conta CVM"@pt ;
+    rdfs:comment "Código hierárquico oficial da conta na CVM (ex.: \"2.01.04\", \"3.11\")."@pt .
+
+tcc:valorMonetario
+    a owl:DatatypeProperty ;
+    rdfs:domain tcc:FinancialStatementItem ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "valor monetário (R$)"@pt ;
+    rdfs:comment "Valor monetário do lançamento já convertido da escala CVM (ex.: MIL) para reais (R$)."@pt .
+
+tcc:periodoReferencia
+    a owl:DatatypeProperty ;
+    rdfs:domain tcc:FinancialStatementItem ;
+    rdfs:range xsd:string ;
+    rdfs:label "período de referência"@pt ;
+    rdfs:comment "Identificador padronizado do trimestre fiscal (ex.: \"2025-Q3\")."@pt .
+
+tcc:sentimento
+    a owl:DatatypeProperty ;
+    rdfs:domain schema:NewsArticle ;
+    rdfs:range xsd:string ;
+    rdfs:label "sentimento"@pt ;
+    rdfs:comment "Polaridade léxica da manchete: \"Positivo\", \"Negativo\" ou \"Neutro\"."@pt .
+
+tcc:codigoCVM
+    a owl:DatatypeProperty ;
+    rdfs:domain fibo-be-le-cb:StockCorporation ;
+    rdfs:range xsd:string ;
+    rdfs:label "código CVM"@pt ;
+    rdfs:comment "Código oficial de registro da companhia aberta na CVM (ex.: \"9512\", \"5410\")."@pt .
+
+# ==============================================================================
+# 4. Indivíduos Canônicos — Conceitos Financeiros (4)
+# ==============================================================================
+
+conceito:Divida
+    a tcc:FinancialConcept ;
+    rdfs:label "Dívida"@pt ;
+    rdfs:comment "Endividamento financeiro, empréstimos, financiamentos, debêntures e arrendamentos."@pt .
+
+conceito:Lucro
+    a tcc:FinancialConcept ;
+    rdfs:label "Lucro"@pt ;
+    rdfs:comment "Resultado líquido, lucro ou prejuízo consolidado do período."@pt .
+
+conceito:Receita
+    a tcc:FinancialConcept ;
+    rdfs:label "Receita"@pt ;
+    rdfs:comment "Receita líquida operacional ou receitas de intermediação financeira."@pt .
+
+conceito:Patrimonio
+    a tcc:FinancialConcept ;
+    rdfs:label "Patrimônio Líquido"@pt ;
+    rdfs:comment "Patrimônio líquido consolidado, capital próprio e reservas."@pt .
