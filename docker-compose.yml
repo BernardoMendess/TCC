@@ -1,0 +1,85 @@
+services:
+  fuseki:
+    build:
+      context: ./fuseki
+      dockerfile: Dockerfile
+    container_name: tcc-fuseki
+    ports:
+      - "${FUSEKI_PORT:-3030}:3030"
+    environment:
+      JVM_ARGS: "${FUSEKI_JVM_ARGS:--Xmx2g}"
+    volumes:
+      - ./fuseki/config.ttl:/fuseki/config.ttl:ro
+      - ./fuseki/shiro.ini:/fuseki/shiro.ini:ro
+      - ./fuseki/databases:/fuseki/databases
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:3030/$/ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+    networks:
+      - tcc-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: tcc-redis
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+    networks:
+      - tcc-net
+
+  # ----------------------------------------------------------------------------
+  # Placeholder — Fase 4 (API FastAPI + JSON-LD + Cache Redis + Cool URIs 303)
+  # ----------------------------------------------------------------------------
+  # api:
+  #   build: ./api
+  #   container_name: tcc-api
+  #   ports:
+  #     - "8000:8000"
+  #   environment:
+  #     FUSEKI_URL: http://fuseki:3030
+  #     FUSEKI_DATASET_INF: ${FUSEKI_DATASET_INF:-financas}
+  #     FUSEKI_DATASET_RAW: ${FUSEKI_DATASET_RAW:-financas-raw}
+  #     REDIS_URL: redis://redis:6379/0
+  #   depends_on:
+  #     fuseki:
+  #       condition: service_healthy
+  #     redis:
+  #       condition: service_healthy
+  #   networks:
+  #     - tcc-net
+
+  # ----------------------------------------------------------------------------
+  # Placeholder — Fase 5 (Front-end Next.js — Modo A Dashboard + Modo B SPARQL)
+  # ----------------------------------------------------------------------------
+  # web:
+  #   build: ./web
+  #   container_name: tcc-web
+  #   ports:
+  #     - "3000:3000"
+  #   environment:
+  #     NEXT_PUBLIC_API_URL: http://localhost:8000
+  #     NEXT_PUBLIC_FUSEKI_SPARQL_URL: http://localhost:3030/financas/sparql
+  #   depends_on:
+  #     - api
+  #   networks:
+  #     - tcc-net
+
+volumes:
+  redis_data:
+
+networks:
+  tcc-net:
+    driver: bridge
