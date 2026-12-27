@@ -105,27 +105,27 @@ Guia: [Fase 2](fases/fase-2-etl-cvm-noticias-rdf.md)
 - [ ] 📖 Exercícios de aquecimento do tema 12
 
 ### CVM (fatie verticalmente)
-- [ ] 💻 Baixar ZIPs ITR/DFP; extrair `BPA_con`, `BPP_con`, `DRE_con`; registrar data e hash
-- [ ] 💻 Explorar em notebook 1 empresa/1 trimestre; anotar em `docs/notas-cvm.md`
-- [ ] 🔴 💻 Implementar os 4 filtros (versão, `ORDEM_EXERC`, escala, DRE trimestral + 4T derivado)
-- [ ] 🔴 💻 Criar `etl/mapa_contas.csv` (setor, conta, descrição → classe `tcc:`) — conferir contas de dívida nos CSVs reais
-- [ ] 💻 Gerar `.ttl` por trimestre com IRIs determinísticas
-- [ ] 🔴 💻 **WEG × 1 trimestre** de ponta a ponta até o Fuseki, conferido com o release de RI
-- [ ] 💻 Generalizar para 3 industriais × 8 trimestres
-- [ ] 🟡 💻 Adicionar bancos (se D1-A): mapeamento por `DS_CONTA` (PL = `2.07`, etc.)
-- [ ] 💻 Gerar `out/empresas.ttl` com `owl:sameAs` verificados
-- [ ] 🟡 💻 Gerar a hierarquia `tcc:subContaDe` a partir dos códigos de conta (para Q3)
+- [x] 💻 Baixar ZIPs ITR/DFP; extrair `BPA_con`, `BPP_con`, `DRE_con`; registrar data e hash *(`etl/baixar_cvm.py` + hashes SHA-256 em `docs/evidencias/bloco-2-etl-cvm-noticias.md`)*
+- [x] 💻 Explorar em notebook 1 empresa/1 trimestre; anotar em `docs/notas-cvm.md` *(`etl/explorar_cvm.py` + `docs/notas-cvm.md` cobrindo os 12 CSVs 2024–2025)*
+- [x] 🔴 💻 Implementar os 4 filtros (versão, `ORDEM_EXERC`, escala, DRE trimestral + 4T derivado) *(`etl/cvm_to_rdf.py`)*
+- [x] 🔴 💻 Criar `etl/mapa_contas.csv` (setor, conta, descrição → classe `tcc:`) — conferir contas de dívida nos CSVs reais *(48/48 checagens pai=filhas exatas)*
+- [x] 💻 Gerar `.ttl` por trimestre com IRIs determinísticas *(`out/itr-2024-Q1.ttl`..`out/itr-2025-Q4.ttl`)*
+- [x] 🔴 💻 **WEG × 1 trimestre** de ponta a ponta até o Fuseki, conferido com o release de RI *(WEG 3T25 + WEG 4T25 derivado + PETR4 3T25 + ITUB4 3T25 em `docs/evidencias/bloco-2-etl-cvm-noticias.md`)*
+- [x] 💻 Generalizar para 3 industriais × 8 trimestres
+- [x] 🟡 💻 Adicionar bancos (se D1-A): mapeamento por `DS_CONTA` (PL = `2.07` BB / `2.08` Itaú; Lucro = `3.11` BB / `3.09` Itaú)
+- [x] 💻 Gerar `out/empresas.ttl` com `owl:sameAs` verificados *(`etl/gerar_empresas.py`)*
+- [x] 🟡 💻 Gerar a hierarquia `tcc:subContaDe` a partir dos códigos de conta (para Q3) *(profundidade 4–5, zero links órfãos)*
 
 ### Notícias
-- [ ] 💻 Coletar RSS (até 20/empresa), dedup, salvar XML bruto datado
-- [ ] 💻 Curar léxico (`etl/lexico_financeiro.csv`, ~150 termos, com fonte)
-- [ ] 💻 Classificar tema (palavras-chave) e sentimento (sem stemming)
-- [ ] 💻 Gerar `out/noticias.ttl`
-- [ ] 🟡 Rotular 50 manchetes à mão e medir acurácia do léxico
+- [x] 💻 Coletar RSS (até 20/empresa), dedup, salvar XML bruto datado *(100 notícias, XMLs + SHA-256 em `data/raw/rss/2026-12-27/`, reprodutibilidade offline comprovada)*
+- [x] 💻 Curar léxico (`etl/lexico_financeiro.csv`, 226 termos com fonte + `etl/temas_noticias.csv`)
+- [x] 💻 Classificar tema (palavras-chave) e sentimento (sem stemming, bigramas + negação)
+- [x] 💻 Gerar `out/noticias.ttl` *(665 triplas)*
+- [ ] 🟡 Rotular 50 manchetes à mão e medir acurácia do léxico *(amostra estratificada pronta em `docs/evidencias/amostra_50_manchetes.csv`; após preenchimento manual, rodar `python -m etl.avaliar_lexico calcular-metricas`)*
 
 ### Carga
-- [ ] 💻 `etl/load_fuseki.py`: `PUT` por Named Graph (idempotente) + reinício do Fuseki
-- [ ] 💻 Testes `pytest` (escala, versão, DRE 4T, mapeamento de banco, Turtle válido)
+- [x] 💻 `etl/load_fuseki.py`: `PUT` por Named Graph (idempotente) + reinício do Fuseki *(11 grafos, 51.842 triplas, 2 cargas idênticas, `DebtInstrument` 48×0, `Income` 40×0)*
+- [x] 💻 Testes `pytest` (escala, versão, DRE 4T, mapeamento de banco, Turtle válido, notícias/léxico) *(26 passed)*
 
 ### Escrita
 - [ ] ✍️ Capítulo 4: Metodologia (dados, ontologia, ETL, regras, limitações)

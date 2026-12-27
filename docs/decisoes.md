@@ -2,8 +2,8 @@
 
 Este documento registra as decisões de escopo, modelagem semântica, dados e infraestrutura tomadas no **Bloco 0** (e atualizadas ao longo das fases). Serve como referência única para implementação e como insumo direto para os Capítulos 4 (Metodologia) e 5 (Arquitetura) da monografia.
 
-- **Última atualização:** 25/12/2026
-- **Evidências de suporte:** [evidencias/bloco-0-validacao-dados.md](evidencias/bloco-0-validacao-dados.md) · [evidencias/bloco-1-ontologia-e-infra.md](evidencias/bloco-1-ontologia-e-infra.md)
+- **Última atualização:** 26/12/2026
+- **Evidências de suporte:** [evidencias/bloco-0-validacao-dados.md](evidencias/bloco-0-validacao-dados.md) · [evidencias/bloco-1-ontologia-e-infra.md](evidencias/bloco-1-ontologia-e-infra.md) · [notas-cvm.md](notas-cvm.md) · [evidencias/bloco-2-etl-cvm-noticias.md](evidencias/bloco-2-etl-cvm-noticias.md)
 
 ---
 
@@ -39,7 +39,7 @@ Este documento registra as decisões de escopo, modelagem semântica, dados e in
 - **Decisão:** monorepo único Git com pastas separadas por responsabilidade (`ontologia/`, `fuseki/`, `etl/`, `api/`, `web/`, `queries/`, `benchmark/`, `out/`, `data/`, `docs/`), mantendo dados brutos (`data/raw/`), volumes TDB2 (`fuseki/databases/`) e PDFs de leitura fora do versionamento.
 
 ### D6 — Léxico de classificação de notícias
-- **Decisão:** curar e versionar um léxico financeiro determinístico em `etl/lexico_financeiro.csv` com aproximadamente **150 termos em PT-BR** (positivo/negativo + palavras-chave de tema), baseado na adaptação do domínio financeiro (Loughran-McDonald) combinada a recursos em português (OpLexicon / SentiLex-PT), aplicado **sem stemming** sobre o título normalizado (conforme Januário et al., 2022), com validação manual em amostra de 50 manchetes na Fase 2.
+- **Decisão:** curar e versionar um léxico financeiro determinístico em `etl/lexico_financeiro.csv` (**226 entradas**: 70 bigramas/expressões + 156 unigramas; 104 positivos e 122 negativos) e mapa temático em `etl/temas_noticias.csv` (63 termos mapeados exclusivamente aos 4 conceitos canônicos da ontologia), baseados na adaptação do domínio financeiro (Loughran-McDonald) combinada a OpLexicon, SentiLex-PT e vocabulário B3, aplicados **sem stemming** com janela de negação de 2 tokens sobre o título limpo (conforme Januário et al., 2022), com amostra estratificada de 50 manchetes pronta em `docs/evidencias/amostra_50_manchetes.csv`.
 
 ---
 
@@ -59,6 +59,13 @@ Este documento registra as decisões de escopo, modelagem semântica, dados e in
 - **Problema:** os balanços cobrem `1T24–4T25` (D2), enquanto o RSS do Google News retorna notícias recentes (dezembro/2026).
 - **Decisão:** adotar a **abordagem (a)** — o cruzamento na Query Q2 e no dashboard ocorre **por empresa e conceito financeiro** (ex.: indicadores de dívida do trimestre mais recente da janela `4T25` acompanhados das notícias recentes classificadas sob `tcc:Divida`), **não por janela de data exata**.
 - **Documentação:** registrado explicitamente como limitação metodológica em [ameacas.md](ameacas.md) e na seção de limitações da monografia.
+
+### 2.3 Convenções operacionais do pipeline ETL (fechadas no Bloco 2)
+- **Nome uniforme de Named Graph para o 4T:** todos os 8 trimestres utilizam o padrão uniforme `http://tcc.br/graph/itr-AAAA-QN` (`out/itr-2024-Q1.ttl` a `out/itr-2025-Q4.ttl`), sendo `Q4` composto por `BPA_con`/`BPP_con` da `DFP` + `DRE_con` derivada (`DFP 12M - ITR 3T 9M`) via *outer join* em `(CD_CVM, CD_CONTA)` com `Decimal("0.00")` para subcontas assimétricas.
+- **Formatação `xsd:decimal` estrita:** todos os valores monetários são quantizados em 2 casas decimais (`0.01`) e formatados em ponto fixo (`f"{val:.2f}"`), proibindo notação científica (ex.: `0E-10`).
+- **Remoção automática do `graph:teste`:** `etl/load_fuseki.py` executa `DELETE` em `http://tcc.br/graph/teste` antes de carregar os 11 grafos de produção, evitando que dados sintéticos do Bloco 1 colidam com `WEGE3 2025-Q3` no `UnionGraph`.
+- **Notícias sem tema:** permanecem em `out/noticias.ttl` sem tripla `tcc:abordaConceito` (mantendo congelados os 4 conceitos da ontologia sem introduzir `conceito:Outros`), enquanto o classificador temático remove homônimos não contábeis (`"receita federal"`, `"receita estadual"`, `"receita municipal"`).
+- **Versionamento dos `.ttl` em `out/`:** os 10 artefatos RDF gerados (`out/empresas.ttl`, `out/itr-*.ttl`, `out/noticias.ttl`, ~2,4 MB no total) são versionados no Git para garantir recarga 100% offline no Fuseki (Critério **CA0** e contingência da defesa). Os arquivos brutos (`data/raw/`) permanecem fora do Git com seus hashes SHA-256 registrados em `docs/evidencias/`.
 
 ---
 
@@ -170,8 +177,8 @@ Este documento registra as decisões de escopo, modelagem semântica, dados e in
 | Bloco | Semanas | Datas reais | Marco de saída |
 | :-- | :--: | :--: | :-- |
 | 0. Preparação e decisões | Pré-S1 | Concluído em 21/12/2026 | Q-IDs/CVM validados, `docs/decisoes.md` fechado, monorepo pronto |
-| 1. Ontologia + Infraestrutura | S1–S2 | *(a preencher)* | Fuseki infere `DebtInstrument` em `/financas` e vazio em `/financas-raw` |
-| 2. ETL (CVM + Notícias) | S3–S4 | *(a preencher)* | Grafo populado e conferido contra release oficial de RI |
+| 1. Ontologia + Infraestrutura | S1–S2 | Concluído em 25/12/2026 | Fuseki infere `DebtInstrument` em `/financas` e vazio em `/financas-raw` |
+| 2. ETL (CVM + Notícias) | S3–S4 | Concluído em 26/12/2026 *(pendente rotulagem manual 50 manchetes)* | 11 Named Graphs (51.842 triplas) carregados, idempotentes e conferidos contra releases RI |
 | 3. Queries SPARQL + 4. API/Cache/303 | S5–S6 | *(a preencher)* | Q1–Q4 validadas; `303` + Turtle e `MISS → HIT` funcionando |
 | 5. Front-end + Benchmark | S7–S8 | *(a preencher)* | Telas Modo A e Modo B + CSVs brutos e gráficos reais |
 | 6. Fechamento e Defesa | S9–S10 | *(a preencher)* | Código congelado, vídeo de backup, monografia ABNT e ensaio |

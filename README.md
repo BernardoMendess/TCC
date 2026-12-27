@@ -57,10 +57,36 @@ Serviço de dados financeiros em RDF (Linked Data) integrando demonstrações co
    powershell -ExecutionPolicy Bypass -File .\fuseki\validar_infra.ps1
    ```
 
+## Execução local (Bloco 2 — ETL CVM + Notícias + Carga no Fuseki)
+
+1. Instale as dependências Python completas no `.venv`:
+   ```powershell
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+   ```
+2. *(Opcional — os `.ttl` já vêm versionados em `out/` para recarga offline)* Reexecute o download da CVM e a geração de todos os grafos RDF:
+   ```powershell
+   .\.venv\Scripts\python.exe -m etl.baixar_cvm
+   .\.venv\Scripts\python.exe -m etl.gerar_empresas
+   .\.venv\Scripts\python.exe -m etl.cvm_to_rdf
+   .\.venv\Scripts\python.exe -m etl.news_to_rdf
+   ```
+3. Carregue os **11 Named Graphs** no Fuseki (remove `graph:teste`, envia via `PUT` idempotente, reinicia o Fuseki para recomputar o `InfModel` e audita inferência):
+   ```powershell
+   .\.venv\Scripts\python.exe -m etl.load_fuseki
+   .\.venv\Scripts\python.exe -m etl.auditar_ri
+   ```
+4. Rode toda a suite automatizada (ontologia + ETL — 26 testes):
+   ```powershell
+   .\.venv\Scripts\pytest.exe ontologia/test_ontologia.py etl/tests/ -v
+   ```
+
 ## Documentação e acompanhamento
 
 - Registro de decisões e escopo: [docs/decisoes.md](docs/decisoes.md)
 - Evidências de validação inicial (Bloco 0 — Wikidata + CVM): [docs/evidencias/bloco-0-validacao-dados.md](docs/evidencias/bloco-0-validacao-dados.md)
 - Evidências de ontologia e infraestrutura (Bloco 1 — FIBO, Fuseki, inferência, CORS, Redis): [docs/evidencias/bloco-1-ontologia-e-infra.md](docs/evidencias/bloco-1-ontologia-e-infra.md)
+- Notas exploratórias da CVM (ITR/DFP 2024–2025): [docs/notas-cvm.md](docs/notas-cvm.md)
+- Guia operacional do pipeline ETL: [etl/README.md](etl/README.md)
+- Evidências de ETL, carga e conferência de RI (Bloco 2 — 11 Named Graphs, 51.842 triplas, 26 testes): [docs/evidencias/bloco-2-etl-cvm-noticias.md](docs/evidencias/bloco-2-etl-cvm-noticias.md)
 - Diário de ameaças à validade: [docs/ameacas.md](docs/ameacas.md)
 - Lista de tarefas do projeto: [guia-tcc/TAREFAS.md](guia-tcc/TAREFAS.md)
