@@ -1,0 +1,33 @@
+@prefix emp: <http://tcc.br/id/empresa/> .
+@prefix fibo-be-le-cb: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix schema: <https://schema.org/> .
+@prefix tcc: <http://tcc.br/onto#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+emp:BBAS3 a fibo-be-le-cb:StockCorporation ;
+    tcc:codigoCVM "1023"^^xsd:string ;
+    owl:sameAs wd:Q610817 ;
+    schema:name "Banco do Brasil S.A."^^xsd:string .
+
+emp:ITUB4 a fibo-be-le-cb:StockCorporation ;
+    tcc:codigoCVM "19348"^^xsd:string ;
+    owl:sameAs wd:Q1424293 ;
+    schema:name "Itaú Unibanco Holding S.A."^^xsd:string .
+
+emp:PETR4 a fibo-be-le-cb:StockCorporation ;
+    tcc:codigoCVM "9512"^^xsd:string ;
+    owl:sameAs wd:Q210047 ;
+    schema:name "Petróleo Brasileiro S.A. - Petrobras"^^xsd:string .
+
+emp:VALE3 a fibo-be-le-cb:StockCorporation ;
+    tcc:codigoCVM "4170"^^xsd:string ;
+    owl:sameAs wd:Q583268 ;
+    schema:name "Vale S.A."^^xsd:string .
+
+emp:WEGE3 a fibo-be-le-cb:StockCorporation ;
+    tcc:codigoCVM "5410"^^xsd:string ;
+    owl:sameAs wd:Q634794 ;
+    schema:name "WEG S.A."^^xsd:string .
+

@@ -1,0 +1,13 @@
+setor,cd_cvm,demonstrativo,cd_conta,ds_conta_regex,st_conta_fixa,classe_rdf,prioridade,observacao
+industrial,,BPP_con,2.01.04,^emprestimos e financiamentos$,S,tcc:ShortTermDebt,1,Divida CP consolidada nivel 3 (inclui IFRS 16; subcontas excluidas para evitar dupla contagem)
+industrial,,BPP_con,2.02.01,^emprestimos e financiamentos$,S,tcc:LongTermDebt,1,Divida LP consolidada nivel 3 (inclui IFRS 16; subcontas excluidas para evitar dupla contagem)
+industrial,,BPP_con,2.03,^patrimonio liquido consolidado$,S,fibo-fnd-oac-own:ShareholdersEquity,1,Patrimonio Liquido consolidado nas companhias industriais
+industrial,,DRE_con,3.01,^receita de venda de bens e/ou servicos$,S,tcc:Revenue,1,Receita liquida consolidada nas companhias industriais
+industrial,,DRE_con,3.11,^lucro/prejuizo consolidado do periodo$,S,tcc:NetIncome,1,Lucro ou prejuizo liquido consolidado do periodo nas industriais
+banco,1023,BPP_con,2.07,^patrimonio liquido consolidado$,S,fibo-fnd-oac-own:ShareholdersEquity,1,Patrimonio Liquido consolidado no Banco do Brasil (conta 2.07)
+banco,19348,BPP_con,2.08,^patrimonio liquido consolidado$,S,fibo-fnd-oac-own:ShareholdersEquity,1,Patrimonio Liquido consolidado no Itau Unibanco (conta 2.08)
+banco,,BPP_con,,^patrimonio liquido consolidado$,S,fibo-fnd-oac-own:ShareholdersEquity,2,Fallback por DS_CONTA normalizada para PL bancario
+banco,,DRE_con,3.01,^receitas d[ae] intermediacao financeira$,S,tcc:Revenue,1,Receitas de/da intermediacao financeira nos bancos (conta 3.01)
+banco,1023,DRE_con,3.11,^lucro(?:/| ou )prejuizo(?: liquido)? consolidado do periodo$,S,tcc:NetIncome,1,Lucro liquido consolidado no Banco do Brasil (conta 3.11)
+banco,19348,DRE_con,3.09,^lucro(?:/| ou )prejuizo(?: liquido)? consolidado do periodo$,S,tcc:NetIncome,1,Lucro liquido consolidado no Itau Unibanco (conta 3.09)
+banco,,DRE_con,,^lucro(?:/| ou )prejuizo(?: liquido)? consolidado do periodo$,S,tcc:NetIncome,2,Fallback por DS_CONTA normalizada para lucro consolidado bancario
