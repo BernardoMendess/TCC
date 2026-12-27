@@ -1,0 +1,227 @@
+termo,polaridade,tipo_match,fonte,observacao
+lucro recorde,1,bigrama,Dominio B3,Expressao composta claramente positiva
+receita recorde,1,bigrama,Dominio B3,Expressao composta claramente positiva
+alta do lucro,1,bigrama,Dominio B3,Direcao positiva sobre lucro
+alta no lucro,1,bigrama,Dominio B3,Direcao positiva sobre lucro
+aumento do lucro,1,bigrama,Dominio B3,Direcao positiva sobre lucro
+aumento no lucro,1,bigrama,Dominio B3,Direcao positiva sobre lucro
+crescimento do lucro,1,bigrama,Dominio B3,Direcao positiva sobre lucro
+avanco do lucro,1,bigrama,Dominio B3,Direcao positiva sobre lucro
+salto no lucro,1,bigrama,Dominio B3,Direcao positiva sobre lucro
+alta da receita,1,bigrama,Dominio B3,Direcao positiva sobre receita
+alta na receita,1,bigrama,Dominio B3,Direcao positiva sobre receita
+crescimento da receita,1,bigrama,Dominio B3,Direcao positiva sobre receita
+aumento da receita,1,bigrama,Dominio B3,Direcao positiva sobre receita
+reducao da divida,1,bigrama,Dominio B3,Direcao positiva sobre termo contabil neutro divida
+queda da divida,1,bigrama,Dominio B3,Direcao positiva sobre termo contabil neutro divida
+menor divida,1,bigrama,Dominio B3,Direcao positiva sobre termo contabil neutro divida
+reducao de custos,1,bigrama,Loughran-McDonald (adapt.),Ganho de eficiencia
+acima do esperado,1,bigrama,Dominio B3,Surpresa positiva de mercado
+acima das expectativas,1,bigrama,Dominio B3,Surpresa positiva de mercado
+supera expectativas,1,bigrama,Dominio B3,Surpresa positiva de mercado
+superou expectativas,1,bigrama,Dominio B3,Surpresa positiva de mercado
+bate recorde,1,bigrama,Dominio B3,Desempenho maximo
+bateu recorde,1,bigrama,Dominio B3,Desempenho maximo
+forte geracao,1,bigrama,Dominio B3,Solidez de caixa
+geracao de caixa,1,bigrama,Dominio B3,Indicador operacional positivo
+recomendacao de compra,1,bigrama,Dominio B3,Sinal positivo de analistas
+eleva recomendacao,1,bigrama,Dominio B3,Revisao positiva de analistas
+elevou recomendacao,1,bigrama,Dominio B3,Revisao positiva de analistas
+eleva nota,1,bigrama,Dominio B3,Upgrade de credito
+elevou nota,1,bigrama,Dominio B3,Upgrade de credito
+pagamento de dividendos,1,bigrama,Dominio B3,Remuneracao ao acionista
+dividendos extraordinarios,1,bigrama,Dominio B3,Remuneracao extraordinaria
+recompra de acoes,1,bigrama,Dominio B3,Sinalizacao positiva de capital
+queda da inadimplencia,1,bigrama,Dominio B3,Melhora de qualidade de credito bancario
+reverte prejuizo,1,bigrama,Dominio B3,Inflexao positiva de resultado
+reverteu prejuizo,1,bigrama,Dominio B3,Inflexao positiva de resultado
+aumento da divida,-1,bigrama,Dominio B3,Direcao negativa sobre termo contabil neutro divida
+alta da divida,-1,bigrama,Dominio B3,Direcao negativa sobre termo contabil neutro divida
+crescimento da divida,-1,bigrama,Dominio B3,Direcao negativa sobre termo contabil neutro divida
+divida cresce,-1,bigrama,Dominio B3,Direcao negativa sobre divida
+divida sobe,-1,bigrama,Dominio B3,Direcao negativa sobre divida
+divida aumenta,-1,bigrama,Dominio B3,Direcao negativa sobre divida
+queda do lucro,-1,bigrama,Dominio B3,Direcao negativa sobre lucro
+queda no lucro,-1,bigrama,Dominio B3,Direcao negativa sobre lucro
+recuo do lucro,-1,bigrama,Dominio B3,Direcao negativa sobre lucro
+recuo no lucro,-1,bigrama,Dominio B3,Direcao negativa sobre lucro
+tombo no lucro,-1,bigrama,Dominio B3,Queda forte de lucro
+lucro cai,-1,bigrama,Dominio B3,Direcao negativa sobre lucro
+lucro recua,-1,bigrama,Dominio B3,Direcao negativa sobre lucro
+queda da receita,-1,bigrama,Dominio B3,Direcao negativa sobre receita
+queda na receita,-1,bigrama,Dominio B3,Direcao negativa sobre receita
+recuo da receita,-1,bigrama,Dominio B3,Direcao negativa sobre receita
+abaixo do esperado,-1,bigrama,Dominio B3,Surpresa negativa de mercado
+abaixo das expectativas,-1,bigrama,Dominio B3,Surpresa negativa de mercado
+frustra expectativas,-1,bigrama,Dominio B3,Surpresa negativa de mercado
+frustrou expectativas,-1,bigrama,Dominio B3,Surpresa negativa de mercado
+recomendacao de venda,-1,bigrama,Dominio B3,Sinal negativo de analistas
+corte de recomendacao,-1,bigrama,Dominio B3,Downgrade de analistas
+rebaixamento de nota,-1,bigrama,Dominio B3,Downgrade de credito
+pressao de custos,-1,bigrama,Loughran-McDonald (adapt.),Compressao de margem
+aumento de custos,-1,bigrama,Loughran-McDonald (adapt.),Compressao de margem
+alta da inadimplencia,-1,bigrama,Dominio B3,Piora de carteira bancaria
+inadimplencia sobe,-1,bigrama,Dominio B3,Piora de carteira bancaria
+inadimplencia cresce,-1,bigrama,Dominio B3,Piora de carteira bancaria
+queima de caixa,-1,bigrama,Dominio B3,Deterioracao de liquidez
+aumento de provisoes,-1,bigrama,Dominio B3,Sinal de estresse de credito
+corte de dividendos,-1,bigrama,Dominio B3,Reducao de remuneracao ao acionista
+suspensao de dividendos,-1,bigrama,Dominio B3,Interrupcao de proventos
+baixa contabil,-1,bigrama,Loughran-McDonald (adapt.),Impairment ou write-off
+processo judicial,-1,bigrama,Loughran-McDonald (adapt.),Litigio relevante
+alta,1,token,OpLexicon (adapt.),Movimento positivo
+avanca,1,token,OpLexicon (adapt.),Movimento positivo
+avancou,1,token,OpLexicon (adapt.),Movimento positivo
+avanco,1,token,OpLexicon (adapt.),Movimento positivo
+lucra,1,token,OpLexicon (adapt.),Resultado positivo
+lucrou,1,token,OpLexicon (adapt.),Resultado positivo
+lucrativo,1,token,Loughran-McDonald (adapt.),Profitable
+lucratividade,1,token,Loughran-McDonald (adapt.),Profitability
+recorde,1,token,Dominio B3,Marca historica positiva
+recordes,1,token,Dominio B3,Marca historica positiva
+supera,1,token,OpLexicon (adapt.),Superacao de metas
+superou,1,token,OpLexicon (adapt.),Superacao de metas
+superavit,1,token,Loughran-McDonald (adapt.),Resultado superavitario
+crescimento,1,token,OpLexicon (adapt.),Expansao operacional
+cresce,1,token,OpLexicon (adapt.),Expansao operacional
+cresceu,1,token,OpLexicon (adapt.),Expansao operacional
+expansao,1,token,Loughran-McDonald (adapt.),Expansao de negocios
+expande,1,token,OpLexicon (adapt.),Expansao de negocios
+expandiu,1,token,OpLexicon (adapt.),Expansao de negocios
+valorizacao,1,token,Dominio B3,Valorizacao de ativos
+valoriza,1,token,OpLexicon (adapt.),Valorizacao de ativos
+valorizou,1,token,OpLexicon (adapt.),Valorizacao de ativos
+dispara,1,token,Dominio B3,Forte alta em bolsa
+disparou,1,token,Dominio B3,Forte alta em bolsa
+sobe,1,token,OpLexicon (adapt.),Movimento de alta
+subiu,1,token,OpLexicon (adapt.),Movimento de alta
+subida,1,token,OpLexicon (adapt.),Movimento de alta
+forte,1,token,Loughran-McDonald (adapt.),Strong
+fortes,1,token,Loughran-McDonald (adapt.),Strong
+solido,1,token,Loughran-McDonald (adapt.),Solidez financeira
+solida,1,token,Loughran-McDonald (adapt.),Solidez financeira
+solidez,1,token,Loughran-McDonald (adapt.),Solidez financeira
+robusto,1,token,SentiLex-PT (adapt.),Desempenho consistente
+robusta,1,token,SentiLex-PT (adapt.),Desempenho consistente
+resiliente,1,token,Dominio B3,Resiliencia financeira
+resiliencia,1,token,Dominio B3,Resiliencia financeira
+otimismo,1,token,SentiLex-PT (adapt.),Expectativa positiva
+otimista,1,token,SentiLex-PT (adapt.),Expectativa positiva
+positivo,1,token,OpLexicon (adapt.),Polaridade positiva explicita
+positiva,1,token,OpLexicon (adapt.),Polaridade positiva explicita
+positivos,1,token,OpLexicon (adapt.),Polaridade positiva explicita
+positivas,1,token,OpLexicon (adapt.),Polaridade positiva explicita
+melhora,1,token,Loughran-McDonald (adapt.),Improve
+melhorou,1,token,Loughran-McDonald (adapt.),Improved
+melhoria,1,token,Loughran-McDonald (adapt.),Improvement
+eficiencia,1,token,Loughran-McDonald (adapt.),Efficiency
+eficiente,1,token,Loughran-McDonald (adapt.),Efficient
+ganho,1,token,Loughran-McDonald (adapt.),Gain
+ganhos,1,token,Loughran-McDonald (adapt.),Gains
+dividendos,1,token,Dominio B3,Distribuicao de lucro aos acionistas
+proventos,1,token,Dominio B3,Distribuicao aos acionistas
+aprovado,1,token,OpLexicon (adapt.),Aprovacao regulatoria ou societaria
+aprovada,1,token,OpLexicon (adapt.),Aprovacao regulatoria ou societaria
+lideranca,1,token,Loughran-McDonald (adapt.),Leadership
+destaque,1,token,OpLexicon (adapt.),Desempenho destacado
+favoravel,1,token,Loughran-McDonald (adapt.),Favorable
+favoraveis,1,token,Loughran-McDonald (adapt.),Favorable
+upgrade,1,token,Dominio B3,Elevacao de rating ou recomendacao
+desalavancagem,1,token,Dominio B3,Reducao estrutural de endividamento
+rentabilidade,1,token,Dominio B3,Retorno sobre capital
+rentavel,1,token,SentiLex-PT (adapt.),Capacidade de gerar retorno
+recuperacao,1,token,Loughran-McDonald (adapt.),Recovery
+recupera,1,token,OpLexicon (adapt.),Retomada positiva
+recuperou,1,token,OpLexicon (adapt.),Retomada positiva
+acelera,1,token,OpLexicon (adapt.),Aceleracao de crescimento
+acelerou,1,token,OpLexicon (adapt.),Aceleracao de crescimento
+aceleracao,1,token,OpLexicon (adapt.),Aceleracao de crescimento
+excelente,1,token,SentiLex-PT (adapt.),Avaliacao altamente positiva
+queda,-1,token,OpLexicon (adapt.),Movimento negativo
+quedas,-1,token,OpLexicon (adapt.),Movimento negativo
+cai,-1,token,OpLexicon (adapt.),Movimento de baixa
+caiu,-1,token,OpLexicon (adapt.),Movimento de baixa
+recuo,-1,token,OpLexicon (adapt.),Retracao de indicador
+recua,-1,token,OpLexicon (adapt.),Retracao de indicador
+recuou,-1,token,OpLexicon (adapt.),Retracao de indicador
+baixa,-1,token,OpLexicon (adapt.),Movimento negativo
+desaba,-1,token,Dominio B3,Queda abrupta em bolsa
+desabou,-1,token,Dominio B3,Queda abrupta em bolsa
+despenca,-1,token,Dominio B3,Queda abrupta em bolsa
+despencou,-1,token,Dominio B3,Queda abrupta em bolsa
+tombo,-1,token,Dominio B3,Queda severa
+prejuizo,-1,token,Loughran-McDonald (adapt.),Loss
+prejuizos,-1,token,Loughran-McDonald (adapt.),Losses
+perda,-1,token,Loughran-McDonald (adapt.),Loss
+perdas,-1,token,Loughran-McDonald (adapt.),Losses
+deficit,-1,token,Loughran-McDonald (adapt.),Deficit
+calote,-1,token,Loughran-McDonald (adapt.),Default
+inadimplencia,-1,token,Loughran-McDonald (adapt.),Delinquency
+inadimplente,-1,token,Loughran-McDonald (adapt.),Delinquent
+rombo,-1,token,Dominio B3,Desequilibrio contabil grave
+fraude,-1,token,Loughran-McDonald (adapt.),Fraud
+escandalo,-1,token,SentiLex-PT (adapt.),Dano reputacional grave
+crise,-1,token,Loughran-McDonald (adapt.),Crisis
+recessao,-1,token,Loughran-McDonald (adapt.),Recession
+risco,-1,token,Loughran-McDonald (adapt.),Risk
+riscos,-1,token,Loughran-McDonald (adapt.),Risks
+incerteza,-1,token,Loughran-McDonald (adapt.),Uncertainty
+incertezas,-1,token,Loughran-McDonald (adapt.),Uncertainty
+volatilidade,-1,token,Loughran-McDonald (adapt.),Volatility
+pressao,-1,token,Dominio B3,Pressao operacional ou de mercado
+pressiona,-1,token,Dominio B3,Pressao operacional ou de mercado
+pressionado,-1,token,Dominio B3,Pressao operacional ou de mercado
+pressionada,-1,token,Dominio B3,Pressao operacional ou de mercado
+deterioracao,-1,token,Loughran-McDonald (adapt.),Deterioration
+deteriora,-1,token,Loughran-McDonald (adapt.),Deteriorate
+fraco,-1,token,Loughran-McDonald (adapt.),Weak
+fraca,-1,token,Loughran-McDonald (adapt.),Weak
+fracos,-1,token,Loughran-McDonald (adapt.),Weak
+fracas,-1,token,Loughran-McDonald (adapt.),Weak
+desaceleracao,-1,token,Loughran-McDonald (adapt.),Slowdown
+desacelera,-1,token,Loughran-McDonald (adapt.),Slowdown
+desacelerou,-1,token,Loughran-McDonald (adapt.),Slowdown
+retracao,-1,token,Loughran-McDonald (adapt.),Contraction
+retrai,-1,token,OpLexicon (adapt.),Contraction
+retraiu,-1,token,OpLexicon (adapt.),Contraction
+negativo,-1,token,OpLexicon (adapt.),Polaridade negativa explicita
+negativa,-1,token,OpLexicon (adapt.),Polaridade negativa explicita
+negativos,-1,token,OpLexicon (adapt.),Polaridade negativa explicita
+negativas,-1,token,OpLexicon (adapt.),Polaridade negativa explicita
+pior,-1,token,SentiLex-PT (adapt.),Comparativo negativo
+piora,-1,token,Loughran-McDonald (adapt.),Worsening
+piorou,-1,token,Loughran-McDonald (adapt.),Worsened
+rebaixamento,-1,token,Loughran-McDonald (adapt.),Downgrade
+rebaixa,-1,token,Dominio B3,Downgrade
+rebaixou,-1,token,Dominio B3,Downgrade
+downgrade,-1,token,Dominio B3,Downgrade
+multa,-1,token,Loughran-McDonald (adapt.),Penalty/Fine
+multas,-1,token,Loughran-McDonald (adapt.),Penalties/Fines
+sancao,-1,token,Loughran-McDonald (adapt.),Sanction
+sancoes,-1,token,Loughran-McDonald (adapt.),Sanctions
+embargo,-1,token,Loughran-McDonald (adapt.),Restricao comercial
+greve,-1,token,Loughran-McDonald (adapt.),Paralisacao operacional
+paralisacao,-1,token,Loughran-McDonald (adapt.),Paralisacao operacional
+acidente,-1,token,Loughran-McDonald (adapt.),Evento operacional adverso
+vazamento,-1,token,Dominio B3,Incidente ambiental/operacional
+desastre,-1,token,Loughran-McDonald (adapt.),Evento critico adverso
+investigacao,-1,token,Loughran-McDonald (adapt.),Investigation
+condenacao,-1,token,Loughran-McDonald (adapt.),Conviction/Condemnation
+condenada,-1,token,Loughran-McDonald (adapt.),Condemnation
+impairment,-1,token,Loughran-McDonald (adapt.),Perda por recuperabilidade
+pessimismo,-1,token,SentiLex-PT (adapt.),Expectativa negativa
+pessimista,-1,token,SentiLex-PT (adapt.),Expectativa negativa
+alerta,-1,token,Dominio B3,Sinal de cautela ou risco
+preocupacao,-1,token,Loughran-McDonald (adapt.),Concern
+preocupacoes,-1,token,Loughran-McDonald (adapt.),Concerns
+desconfianca,-1,token,SentiLex-PT (adapt.),Perda de confianca
+corte,-1,token,Dominio B3,Reducao de metas ou investimento
+cortes,-1,token,Dominio B3,Reducao de metas ou investimento
+suspensao,-1,token,Loughran-McDonald (adapt.),Suspension
+suspende,-1,token,Loughran-McDonald (adapt.),Suspend
+suspendeu,-1,token,Loughran-McDonald (adapt.),Suspended
+atraso,-1,token,Loughran-McDonald (adapt.),Delay
+atrasos,-1,token,Loughran-McDonald (adapt.),Delays
+demissao,-1,token,Loughran-McDonald (adapt.),Layoff/Dismissal
+demissoes,-1,token,Loughran-McDonald (adapt.),Layoffs
+encarecimento,-1,token,Dominio B3,Aumento de custo

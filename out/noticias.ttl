@@ -1,0 +1,772 @@
+@prefix conceito: <http://tcc.br/id/conceito/> .
+@prefix emp: <http://tcc.br/id/empresa/> .
+@prefix noticia: <http://tcc.br/id/noticia/> .
+@prefix schema: <https://schema.org/> .
+@prefix tcc: <http://tcc.br/onto#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+noticia:BBAS3-0677c216f89b a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Lucro ;
+    tcc:sentimento "Negativo"^^xsd:string ;
+    schema:about emp:BBAS3 ;
+    schema:datePublished "2026-11-11"^^xsd:date ;
+    schema:name "Lucro líquido do Banco do Brasil cai 65,6% no 3º trimestre, para R$ 1,3 bi"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiswFBVV95cUxPOE5vN18tTUYwcjBqTEVzUlZmcUxCeVEtN3NlcDlhajZ4U2J3dm9OaXlQdFBBdTFUWF9qNnVvWXN4T29VZjVzVmhnVzVlTFNQSlVMN0ZQY1FTSHhTeU5xVTlGYjJ3dDFtWlRwY1huOUtBRHNTSHh6VXZ2RVZFa1JfYnZVeG55blJsc3d3aDZFdlFYYmJCN0NSMFo1Z1hia3lnSlZ1NnJueGtzcUFkTHRPaThyQQ?oc=5> .
+
+noticia:BBAS3-12ec0b1b1266 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Divida,
+        conceito:Lucro ;
+    tcc:sentimento "Negativo"^^xsd:string ;
+    schema:about emp:BBAS3 ;
+    schema:datePublished "2026-11-11"^^xsd:date ;
+    schema:name "Com atrasos nos pagamentos de empréstimos para o agro, lucro do Banco do Brasil cai 66,5% no 3º trimestre"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMi6AFBVV95cUxQbVNhS1RUT3drTHRoeFg0ajFpOWZyYU5pSE1sWjN4UGhSc3lOZDIxX0Y2dDRZR3ZTY3dvMkVmaXZLQ3dqTjVheWU1bzVyNEhBV2Uxam9PMk16NlNJcDlLSV9rcHJTVEktMXNsN01pT0N0aV9MXzJuXzR3bDFXZkRST09CUEstZnp3WVY4X2kzYmFVTGFQOUcyWWRHSU1zNjZRM0pvQTVrckkySGZMTjdDa3FkNDVqUGJ2UkIwM2doU2hfTU9jemN4Rlg0MEdseGU1RDFhNzhyUjBRTG5QemF0SFV4SDUyVUYx0gH3AUFVX3lxTFBocmhhRzNuakxpWl9DS1FjWV9BdHBVeWdIVzBsamtBTUZmeGM5LWxPOG9Qc0diSV9IWEk1aWJncExCUVZfaEU2SURHSzh5QjFDakEzdnY4WVdBQ1BaWjNrakN2aUUtQjdiSkgyQzhtOTc2cEFtVVdkMFBhUXN0bDl5eDQ0aThBMFhPcWZYWkVSYXU1TVNGVS00bFdoYUtOVE50amNaQ082S3FicE15NkdKaTlMTC1iRXA2OEw1TGc4Z1d2MnpsZ3FrdkF2c1IxMVNwZXh4Mkp1NjZQamQ0SEoxOTlmWTJFMnZRejNETVZyckxEUENvR0k?oc=5> .
+
+noticia:BBAS3-160595eea86c a schema:NewsArticle ;
+    tcc:sentimento "Negativo"^^xsd:string ;
+    schema:about emp:BBAS3 ;
+    schema:datePublished "2026-11-12"^^xsd:date ;
+    schema:name "Ações do BB fecham em queda de 8,35% e banco perde mais de R$ 8 bilhões em valor de mercado só hoje"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMi4gFBVV95cUxOZjFVNjNIVkptRjlnZE9kVVd1dkJXdFRGU0NxNGdoWjFvaU5NckpwVS1zMzZqM0hNczJsLTUtTkZHNUh5bndISG1jZXB5NHNVSHRJVXZjemxaOURuQnBiYzVzWVM4RktlVWRIVW9kN2k0Sk5kWDR3WUllZnlvc0tGRWttSjBQQ2YyMUtVdFNwUlRtYm9aZGxRaEllbEFrWVFzNm5YdlhyYnJDQ3BCLWVJVkMwZVdhRTdicDNiWGN6dHRMME9MNlRNemkxZUI2STBoUU9weVdSZlJ6NUFQLWRacGN30gHnAUFVX3lxTE5tSHVjT1pHMFIzeE1fQlMzc3NoY0poVmRFTDAtUXpqM21UTlZoYWdkQ1FHMTI4NVNjT3hZSG9ERll0M196VkxTSGRSaEhtZkNRcHpLOWZTQjJLRGFHcUliamtZS3lpaTBGWkdKaWZtbW0tTk9VbEZCU0tVVlN6QVBrX3VBUnZzRGRmSTkyd0Q5QTVxbzZSQ0NtLUF5aS1rdWM3d3NXR18yVU8zdTZMRzg2V2RlVHd3Y0xkeHh5dTE2TF9RSk41cGMwQmZZM1BmeW1pOXNzRV9yUXpTYW1RalpPaFVyb1RxTQ?oc=5> .
+
+noticia:BBAS3-20a200db7b5d a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:BBAS3 ;
+    schema:datePublished "2026-12-11"^^xsd:date ;
+    schema:name "Banco do Brasil (BBAS3) diz não ter recebido indicação de Lula para presidência"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMitwFBVV95cUxONWxsSVNBQlJuRzU4b21KTEdjTHhlNDRVcnFGOExoRXo1NHgwbHZMTzJVMUR1NjlCeEVCRmNIODM5Y016YU5iSVVYUWgzOFBYb2RTakw1SUY3TXYzQldwWVlXalcxS0g0TWJBa0NpemUyRl9rZ2NuMGw1TzlWVXViRjhIODNHdTJWbTZBdzlHS2dXRGJfQVltNzF4cHM5X2NQUXlVQ3FGMzEzenNINy1NNGlzX04ya2PSAbwBQVVfeXFMTlBVTVVIcERmTkhjbV94LVRvWUhpeHRiMFlMTWhPOXRuS1JkQWoyTlBIWi1vZjcyd0poekhVazh4VjJjR2ppZnNzTTZBQlVRcDRCdF9aX3VkUmVrb0FwRktmZXVKajhCSFhla1RUQVlRMEM1cWlnLTU5SUdXNVloVTF6OVg4d2NUQXdDVFJ1Rmc3cWRiYkRwRUdlRi11UlZoWDFnR3BGc1lGSHl4a1Z1TVVwdE90bFFlUUVCVWI?oc=5> .
+
+noticia:BBAS3-2d28eaa3b154 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Divida,
+        conceito:Lucro ;
+    tcc:sentimento "Negativo"^^xsd:string ;
+    schema:about emp:BBAS3 ;
+    schema:datePublished "2026-11-11"^^xsd:date ;
+    schema:name "Lucro do BB cai 66,5% no 3º trimestre com inadimplência do agro"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiuwFBVV95cUxPR0xzb0syWWlraDBlQVlzcVhrSmhOOVk4V21WdXcyZWtJZnZsejZ3azRPTm9VMGxYNFNsOGhNMFhLc1p3X1oxR0FIazFLWlpKeHNmX2tpTVVLaHNzb0NHbkRZTVlMaHN5aEhkTEpFTjJQZ3pTcTNlcmxsdW11ZUc0eTdSc1lfcDZhclFMZ1hJZ29BMXpBSU1DSnVWUDVqVTF5OUdyaHpFUjg5QUduWU45YVdaM2pRdUwwenF3?oc=5> .
+
+noticia:BBAS3-30d3ec126e26 a schema:NewsArticle ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:BBAS3 ;
+    schema:datePublished "2026-12-01"^^xsd:date ;
+    schema:name "BBAS3: ação do BB fecha com alta de 2,8% em meio a especulações sobre nomes para CEO"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMitwFBVV95cUxObWdfUWZGVlNOT2VnSjExSVBTNzRRUUpfMmNKdlhlVDJha1J0WUJ3X0FBSWp1NTNyLTZIR19PYlFMYmZLRVBweWJaZFUyZUl2WURYd21EUkRmLV80VDBlSFFXN0xibDg0VFBfSWRTNGFvZU1WUER2ajBkdHZ4MzdpbExPMFhlUHh2WHQ2Nm9kNXA1d1lSQVBCbHFlVDUwNFZHWF9zOGFxRVlDQ0dseVcxeG5zVC0wUknSAbwBQVVfeXFMT1VMY0UwMm5pdGlxUXI3Ukw0aGZtS3BEc3R0N0Nadlp2aXhzTXlzb3ozd1ctYW1pM0lzblh6b1FUSzlua0tIUmk0NXhjN0luQkNjMi1aekJqd1VmVnRYc3VzOEVBV3QtVDVYUEZBRjV2MnpZNFJJVEQ2YkpuMjVRR2U2eG5OeVlUYW5fRVdXdEw0VlowbVNZczZDcXhaeEpwam9Kak1DbzNtZUt3QVY4LWFCbTZfZEpkVDFtR08?oc=5> .
+
+noticia:BBAS3-3a289061d2ba a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:BBAS3 ;
+    schema:datePublished "2026-12-22"^^xsd:date ;
+    schema:name "Associação Nacional dos Funcionários do Banco do Brasil"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMizAFBVV95cUxNbHdEbEFkSXRoM09taW4zZWtEVDhHbHVHY1czWmwtNkZKVGFITXg4VklfZm50c3lKOGtaSFNhM1hoamVmUG03a1JxS0ZMRXphbW82TmFSWDZsQTRkUUI2cGxqeW0wNHNydmN1OUpEdFd6b1NrQ2UwTzdXeExpQkxNLXJJZUVMc1dTSUVQcFpNaXZIN2hfNXBXdVhIX0FCaWNXZzN5dEU0cExHa3hjZUhQNEo4X1dSNlhwZ0RwWDBaeWtvekQzbGZhYTBNcWQ?oc=5> .
+
+noticia:BBAS3-52529fa188f4 a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:BBAS3 ;
+    schema:datePublished "2026-12-25"^^xsd:date ;
+    schema:name "Banco do Brasil passa a vender eSIM dos Correios por aplicativo"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMitwFBVV95cUxPM21OeUQ5TVJLZ0lKQi1vOGNsaS1Ianc5VUlrcEFsdUFvWHlySzBmZVlTY28tc0hhV1BRMzhVTUYtRF9XczNNVmJLNUFDSEtkdzdhaGpIWDJyZmxkbEgzRmNnVWh3SkVwZmZKLU9HcHh4eTdLWVFVUmhaZUhLZzZ4dWFYck8xUUR5QjNJNTlGQWJ0V3BzcWJVYVhLNEI3NmVqUjcxNENWdHBCRXdQUDNabDdvQUNRU0U?oc=5> .
+
+noticia:BBAS3-53a86c287519 a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:BBAS3 ;
+    schema:datePublished "2026-12-25"^^xsd:date ;
+    schema:name "Banco do Brasil: R$ 10 mil viraram R$ 7.073,66 em 2026"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMilwFBVV95cUxPMkdiSWlmdExNWmZlMEIzeG5Fd1hyV0dIS1J6UHV1N1lWSU5vc0VibWw4RGFnaS1ESndxMVc3RVFaY05GUVNpOGszSWROdmxmSTlkNnhUWWFMcGJndlc1X0VsZWdvV3ItdjIyRUxPYkZCdXpDUUREZXh3V0tsZ25DY21XNF9McEtLQzhSRTdoM01uVFlrdjJF?oc=5> .
+
+noticia:BBAS3-572bece9b510 a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:BBAS3 ;
+    schema:datePublished "2026-12-22"^^xsd:date ;
+    schema:name "Receita Federal abre consulta ao lote residual de restituição do IR nesta terça"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMi2AFBVV95cUxNd3pzZ2tKTWJHSHNfdmNKMjFlZDI0dWxjaEZ5M3EzVEdSM1ZwSXFYTm5HT29vYU42aVVXRnc3cXdHTzlOQnBsbEtJRnZoMDdZZGVZVDJCX0FhNFVQUFZhVGx6UHBZRWsybENGb1RHZ1c3c0FJbkpJQkJRVWowaUJRSXhlNUptQndJYmxRYXVJSlZ2UEVROXNBczBybk9LS2xDQmtmMXh6Y0pMS0p4NmduUWVQTmF3elo0TWVtdWJ0aFVDcFlHVzRzeDJrZFNlUldxajc5OTVRc18?oc=5> .
+
+noticia:BBAS3-62feff417d2b a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Lucro ;
+    tcc:sentimento "Negativo"^^xsd:string ;
+    schema:about emp:BBAS3 ;
+    schema:datePublished "2026-11-11"^^xsd:date ;
+    schema:name "BB tem lucro ajustado de R$ 1,27 bi no 3º tri, queda de 66,5%"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMi3AFBVV95cUxOT1JObExvTEdWQTczSUY0MHl5cXJzZzZ4eUFzdHVtMmU0VUJ4azFod0lhcFBpTGdtdkpOUzg2M2VhYUtvWHlFSk5fU005eGJzNE1jcnB2SHVybmE5UlBTWHVvcVQwZzVvMllOcHBRTUpzUTg1WkMteG16Ykt5UXVOOF9ocGdselJGTnRuWUxvcjk5Q045QUhCU2FBeFlHZG11VVJ1MjJJa3NHNXZET2JKYlQ2NElwV2JqOEE4czBGOG82bjVKbFJZSTl6SFNxUlJWT2ZDUFFhLWZGR2sy?oc=5> .
+
+noticia:BBAS3-64f63229593a a schema:NewsArticle ;
+    tcc:sentimento "Negativo"^^xsd:string ;
+    schema:about emp:BBAS3 ;
+    schema:datePublished "2026-12-18"^^xsd:date ;
+    schema:name "Bancos em 2027: Itaú (ITUB4) é favorito, e BB (BBAS3) segue como maior preocupação"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiiwFBVV95cUxQWF9vSkZfRVJXaUVBSVNNT0Q2OWlNQzBtSFJ1U3R2ZlpyNHkybkZHYkY5MVNjRkUxdXlqbXR5QWFrNUEtcHVYUVM4MjF1TzVLWFdSa0NIMWN4bjFuNXBGM1YtVjlBbU9KVGQ3d2FNMTVBMV9fNE12MDVpZVgxeEtqSmJNR1NDMUd1UjlN0gGQAUFVX3lxTFBET0xJakNXWWdPTzZRaWg3SmlTMklBaFV1M09DMjFRWkhJTENzcm1kOENVNHVYUWR2TGZpN2pETERfRkoyVHc1Z0k4M2pMQzh0OGRKaHNTcllvdVkwZVZpUXNsZmlUUmp2YTNuNHhVMjdpalBoVDZQeEplU0twZi1wb3dfckoyR3JNUVVtRmxxWQ?oc=5> .
+
+noticia:BBAS3-7b42ac2c7814 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Divida ;
+    tcc:sentimento "Negativo"^^xsd:string ;
+    schema:about emp:BBAS3 ;
+    schema:datePublished "2026-12-24"^^xsd:date ;
+    schema:name "CMN regulamenta medida que beneficia BB, Bradesco e outros bancos com créditos tributários gerados por inadimplência"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMihAJBVV95cUxOZGFDZ3pyZ3R1NjU3ZHJ0d01QWW9WQTFvR0MzZTFCSldzczhaZGpNbmdHSnc2aTN5cEJjT3ljR0tnelRqVEhPTjJUR1FvQVVYX090VU45c0E2UWJIRGlxWXNZQjQ1U09rclA4RVlpZlltYlc2c0tlUnBUUHY2b3hZODVzcm4yZ3NGZUJuWHJ6T25fR0hxaG9xOXVRcnpLYWt1TGpwU2g1blpzUm96eWdmLXVPN091d2V3NjNuRy00Tl8wRVY1c2owN05zbHlqLXJjNklTM21kYlBFWW1iV29tS3dFaTVwM25rZW9ybWpaanIxeHZXc2VtTmxrLTBHM2lGQ0dqWNIBkwJBVV95cUxQQlotMWk3WDNyYXN0cGJtbzBCTVBLdFRvMS10M2otNV9BRi1LMjFPWm9PMVd2X2dpX0dzSUljQUlId3I1cjJSZFlvbTl6SjBpRHpQZ1dQM0M5Mzk5bVNWLWFkTmdGbTRKcWNaS3lFcHlPZ2YxcWFBd2swb2pvRXFsTFZWay1XU0QxaDVZUjNrTFJPcGVvVE03TmdfeGJkOGZYb2VNNm1Za090ei1PV3ljdDcyT1FLU2dyek9PTjQ5RVFzeFB5Q1Baa1lhU3JDR1NPWFg3NmhPWldDYVEzRjBZNi0xSHVCTnE3YXRpNkhDaHhRRjR3a1dudXBZOE4zdmRRLVQ2OW05S2M5eTNQQVA2bVBPdw?oc=5> .
+
+noticia:BBAS3-821ff83d26de a schema:NewsArticle ;
+    tcc:sentimento "Negativo"^^xsd:string ;
+    schema:about emp:BBAS3 ;
+    schema:datePublished "2026-11-12"^^xsd:date ;
+    schema:name "'Pior nível em quase 5 anos': por que as ações do Banco do Brasil derretem quase 9% na bolsa"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMilwFBVV95cUxQRlBiSEwxbm9mNHBFNWxEUkFSYXE5ZllvUHVKUEZhM01FRVkwLW1Jc1I5aV9GcTJ0Q0tJd0tfSUgwc3lHelAyNDdZeS1HczM3UDBwcTIxM2paU2s5WTVMSW81M3Jwamg4bDY5b3hVMmotaHlySGE3UDNYM1F2NjhRNG1sQUdzSC1QczhMUDIxZE1zeE9MNV9V0gGmAUFVX3lxTFA0d0xHUEl1bGNLZDBxakdDZ0lOSXoxemFCVVM0aDRBMk5XenhaaDFIcWlRNHpIYUp5cUxFUTRReU5mOHhXTXFrYU93OGdzMlF2ZlE4amkwVUQtSHdReWtFMHhvdEtaLW1sRk0tTlpIdWI1aUN4Q1NDSTRkQ3EzS3NuNnBMZzlIQ1k5eGRpMHZ5S2tSc3A5RGNSd25kT1lPdXhDNkhYRWc?oc=5> .
+
+noticia:BBAS3-824d95bb8d5e a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:BBAS3 ;
+    schema:datePublished "2026-12-26"^^xsd:date ;
+    schema:name "Banco do Brasil (BBAS3): Barsi descarta quebra e vê 50% ou 60% aptos a pagar"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiugFBVV95cUxQMWJkM0lyZ05kZ1ZvaEVIelVoQzBWYmtROVkxVEZScFlRWDc2QXdDanU0WjV1QWJ2anlZVUwwc1RnQklIeHZVR0huTFgxcURqUHdoc0FPQk1hNWxkOXpUdkNfWjU5LUtlNENrUWdtMzk0TkdOSjFveG51WlpCVjJoTGkyZUc2d21YeWFrM3dZbGxnVzBfVDkzYlMydkdOV20tSS1hMXJlTDNDdndoVzdLUnM3RDZ5dExVaUE?oc=5> .
+
+noticia:BBAS3-893627e5ca09 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Patrimonio ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:BBAS3 ;
+    schema:datePublished "2026-12-21"^^xsd:date ;
+    schema:name "Revisão de dividendos do Banco do Brasil (BBAS3), FII de saída da B3 e ações com potencial de até 65%"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMizgFBVV95cUxObDJKb0dWTkpLdlQyUjc4ZEhqUWJxclJiRWcwampvR1FXTjlmV2ZTbEhtMFZDYW1hYU5OQnA3OTRjX01kT2F1aWk2QzhaazlwTHdiZ2FvYUl3RHZubVVhaUlJd1Y5UUJVS0lZWDFlVFZOVWx2eGRELU8wRFFHcGFZUDBLRVpHTmZNQUhRalpOT2lPMmgyblc4czVsVWRIbmIzenQ1Ql8xSkhXVDlvUTN3SHZXVjFhV2lXSzlhUUJ3U21SNjViVk5oMGxHbnpCQQ?oc=5> .
+
+noticia:BBAS3-8e3eb11558de a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Patrimonio ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:BBAS3 ;
+    schema:datePublished "2026-12-21"^^xsd:date ;
+    schema:name "Banco do Brasil (BBAS3): XP revisa preço-alvo e dividendos e diz o que fazer com papel agora"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiwwFBVV95cUxNTWRDMkpvLWdacGpBQ2c5NVotbC1mQldHOGw0THhrRWt1akhEQXRsNXhOaDFLRUgyLUxWQ3BnYXpUcHpUbWdfRnVrTGhmYUZMZ294SUVQYS1ZNlR0OVdKdzdncDJyWVpPU3FESFAwVDZPUzVFaWtLWFpnOGFqUHFmQWdhRWpzd2oxOFJib19UcVZhLV9zSUZDcWRoSkZkeUJhc1kzNU5lQUxKakJCSnMyNS1ScXAzR2EyZ3g3N1BzazlzcUk?oc=5> .
+
+noticia:BBAS3-9ede3a55f0e7 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Receita ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:BBAS3 ;
+    schema:datePublished "2026-12-22"^^xsd:date ;
+    schema:name "Receita abre consulta a lote da malha fina do Imposto de renda"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiugFBVV95cUxOSG13VUduY1JDdFIwb3RIVkN0aVlSRlpKZk9TWVZ4b0NWbzFycGdBYjhUX0hrTWhHLTZCLWlLV0w0Z0Rha3BUYkhQWE8yRnNmN2ZubWUxMUcxX1RRNkFvRExqdzVPODROTEFVWk5vOGFlVXIyVy1tVW1HRkNZcHp6WDBhTXZTVy1HbVRHd2JoazZWNkRLTWhONmVNZ0tNNUJGQlNabU4yS3NTUndoc21JWWpMUUZPNWRhblE?oc=5> .
+
+noticia:BBAS3-a70f6f5eb8d9 a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:BBAS3 ;
+    schema:datePublished "2026-12-25"^^xsd:date ;
+    schema:name "BBAS3: quanto renderam R$ 10 mil investidos no Banco do Brasil em janeiro de 2026?"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiugFBVV95cUxPbm5LMEVLeWZTUnlMRVJCNGJHQ1J2aWRkS01BTU5LSC0tNzd6bEtsSkpuUjZYUE9FUzBvLXdLTnhfNHZRdnhRTU1MRklsSkVPMXJsajg2aTN0dnpxb3Y5bFdQdzhLdWtUajVReWtoLTBIVjZHZWNmdWZQTjdfUFdyeXlGUndaREJ3eDVkVVF4Si1Uc3VjR3Q0NjUtWEJ3dFBFWl8zbV92cVByUTdRU0lRUUNIdTRHQ1ViSFHSAb8BQVVfeXFMTzRoLS1sYXFxclBBNHpIUVA3WUpWQThtbUJPcER0VzA0aHFFN2I0MGVQaDFKUnZteExWQlduZ0o1d0doZDhOVm9HbklDSjVZMVJKT3pEQVo5XzFiNUJXYm9lNDV4QnplVGctUE5DWFF5NG5ldWM2ejhqZk51Y3Z1Qnh4NXRHMEtDMzQ3X2RVa3ZhVzZDekgzS2lQTFZuVFRCeEVrOGd6WENteHRvN3V5WFJfaTA5WDlEdU0yYXJEMGs?oc=5> .
+
+noticia:BBAS3-b6b7fe4136c3 a schema:NewsArticle ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:BBAS3 ;
+    schema:datePublished "2026-12-26"^^xsd:date ;
+    schema:name "Banco do Brasil (BBAS3): Luiz Barsi vê recuperação em algum momento e diz: ‘não vai quebrar’"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiuAFBVV95cUxQLV90TGFOeTFjVUVMelF1WEFpeV9vUy1aU19FcGhvai1rWkF5ei11Umc4RFF6bFFrR0JueC1TZ21mU1NWcFNZVDBIRGo1aXU1Vi0xMzRZWGFQMldLcmNYWnUyV1pGMWxaNFp1UUw4NWE1M05IYjJEbWFRbFlFU0xtUFdyX09GdWtYQWpEZXpzazAwUnBlaXQtTUJHa1VqM1FTcndINHFKUkxnSVZLSWM1dHNscnZTSEtX?oc=5> .
+
+noticia:ITUB4-06e956068a66 a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:ITUB4 ;
+    schema:datePublished "2026-12-26"^^xsd:date ;
+    schema:name "Quanto renderam R$ 10 mil investidos no Itaú (ITUB4) em janeiro de 2026?"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiqwFBVV95cUxQT0ZhYUEybnNBcG1vTlB6ZXVTSmg1TjFZNWRPQlc5bkNtVjk3X2owV1FhT09JQ004ZXZCZEJpd2RTSlNrNkEzRGxkblBxVE93X1JVbXZKdkFTRlR5a2MxRGZfWEUxblhXdWJDbGZ0YU5OdzFTOHVGbTl5UVFpaGZ2M29jcjN2eFVMaFRHLUktRmpTOGZsbTNmLW5wWlNGTnFBZ19aSFItSHA2aU3SAbABQVVfeXFMT3gzVzRsS21MTUpjVHh0aDZFZ2FOaHRWNUluOTZJNEU0SllRUU10MTZ5ZHhma2htdXpSVFdwbm5neGFpUU1rVmM0VWpWT25TU2RYS3VJbmNkZjNEZzhNVldDbURoc3lWbnUtWFVsMjl5am9GNy1OVkp0LUNkb091UldfN3pEeGxhR1RvTFlETmdselhRQmhZWDFUYjk1WFpzZlYwb3RjbmVHNmduSERndEE?oc=5> .
+
+noticia:ITUB4-123dc47276c5 a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:ITUB4 ;
+    schema:datePublished "2026-12-21"^^xsd:date ;
+    schema:name "Banco do Brasil (BBAS3), Bradesco (BBDC4) e Itaú (ITUB4): Safra reajusta preços-alvo e diz qual banco comprar agora; veja"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMi4AFBVV95cUxQZnVsc1Jla3lORFdSOWs0ZzlnTm5YTkp5RkNYSlFaeDFfb251NWlWQnhtdXg4ZW9HZXdrdVo1S29leHlYRE1OWm9LNzVjWFlGNDhDWlZzRkpXOGk4U2djTFZaOUFVNGhmZDA1SDNjbkFaREpXZWJZYk5wMFhrYzVUWXdGcXZXcExQcWNMaTFHUTRDRHhlenRuNDFrSUxVemZQa2Y3Z1hjaWM1Zm1MOUQwRnAtU3dvb3VsU2JITm1BSXRyQktpeWJWQWFlOEZRZHAzQ0lrNUppX2xNWGxmSnU5Sg?oc=5> .
+
+noticia:ITUB4-19ee99976cf2 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Divida,
+        conceito:Patrimonio ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:ITUB4 ;
+    schema:datePublished "2026-12-20"^^xsd:date ;
+    schema:name "RURA11: Fiagro do Itaú paga dividendos de 16,63% ao ano e recupera dívida"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMijAFBVV95cUxOT0RtVzNGdzUwc1VPTzBJQURncE5MWHd1SmNfSnhUUXZDTWlSYmNIVjVrZjh4ZG1xbTA4SjlHRGM5NURvU25HNWdySGRIS3F3ZnlHYW5ZRGlmRmpIZGVQekI3SnBCeEVaMFBLcnpQQ1YxWk1QcC01cHZNMEJHcU9UcVA5ekdqWUdGRFA5bw?oc=5> .
+
+noticia:ITUB4-27ccea5cd4e4 a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:ITUB4 ;
+    schema:datePublished "2026-12-26"^^xsd:date ;
+    schema:name "Itaú (ITUB4): R$ 10 mil em 2026 renderam só R$ 11,21"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMijwFBVV95cUxPTzBPcEU0QkVnbl9SZ0FmcDNqNlA3NDU0VzdZN09NTmdJUzdkLWNPRVI1a2VteG4yTkNUTzB0UGJONEtET1pXZk5ETEp4SXRqdE9MNUdHS0ZnRXV4YVM3dmE1SnBSemNUc1J0WW1aS2x2Qk1GQUhXem8xR0VMbU92dXZuWVdYUkJqcDNXQ2paYw?oc=5> .
+
+noticia:ITUB4-2b665db74fbc a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Patrimonio ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:ITUB4 ;
+    schema:datePublished "2026-12-20"^^xsd:date ;
+    schema:name "CFO do Itaú (ITUB4) diz estar pronto para matar o leão de 2027 sem mexer no dividendo extra; será?"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMivAFBVV95cUxORVJiaFdzTFlfX0tZcFZpSnZWUHNNaXVuMUJTME5JdVdobGV0UmtfNXVvOGh6SVBZVDhCckgteVJHWS1xdXlkdFdwM0RqTERIaEFfQ051ajQ1ZUlzNTl5dXdSLWhyQ2ZGbWk3Sm9xa2NwTWpFSi0tc2xOU3RON25GanktODc1UFlKeENlYXFRWDNZbGJtUGh3QndKTEVOZTFsX1VnQUlRNkIzdjB2S2tzLUozenlEc0x1aE1lVQ?oc=5> .
+
+noticia:ITUB4-3304ad1fca4f a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Lucro ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:ITUB4 ;
+    schema:datePublished "2026-12-26"^^xsd:date ;
+    schema:name "Itaú (ITUB4) rende 0,11% a R$ 10 mil: lucro forte não vira retorno"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiqwFBVV95cUxOem9PcFd3SW9MSU5Ba0pucW5LeGxVWUxpQ1ljS01kcTNjUjFiczkwU29ZdW5QR3I4VWQ4S0dHY19nN1otS1Q4eVVsV3k1X203UVNTcHBWQ21tYXpoRnF3ZDJRYjZSMk82TkwtZ0xrQ1dJTm5aRVpGWWRMTXBIZlVxa3QyMFFhMmtnRVF0bHloZncwR1BlX1Z4QTljRUs1UUo4THFPWkthYlY1a3c?oc=5> .
+
+noticia:ITUB4-3a3d8e1de779 a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:ITUB4 ;
+    schema:datePublished "2026-12-16"^^xsd:date ;
+    schema:name "Derrota no Carf não encerra disputa bilionária do Itaú"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiowFBVV95cUxPYVo0MW0wcmhyTjN2R3FTb3F0N1FHUFlQZG1MYTZHQWtidWNXdVplUms4dzVSV3gwV20zbmt5MVE2aXZDUWllVk1TOEh5Qlp0ZVVSX1VkWFZkQXEzRW04c1BtYk4weEVlWEZGYVp5NTl0SmZvWVV3dUktVTAzd2w4SG9IV0J5Yk5Vc0xpd3BCczBuMEc1YlNDUWRkQXVBSWtjWkU0?oc=5> .
+
+noticia:ITUB4-3ed75f63bdc3 a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:ITUB4 ;
+    schema:datePublished "2026-12-21"^^xsd:date ;
+    schema:name "ITUB4, BBDC4, BBAS3: o banco que pode sofrer mais com medida do governo"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMioAFBVV95cUxPQ3FKb0xHckNrQjFWZ0pHRmN3VlNCUUxvbm44Q0t4UUM4VTl5UC1KajBfMUpRR3VuV0pkOTJ5akp5cERaa3JxVXVOSmhTYUhUSGdWWWdWNWdrOHFtRUc3NU9nemlYa3cwY211VGd0WExCQWxnOU1BU0hjUFU0ZERFU0VFbV9tYlVERnZMc19ETzZDbi1qc2p1d0UyTXNYOVA5?oc=5> .
+
+noticia:ITUB4-3f4686b0c8ff a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Patrimonio ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:ITUB4 ;
+    schema:datePublished "2026-11-30"^^xsd:date ;
+    schema:name "Agenda de Dividendos: Bradsaúde (SAUD3), Itaú (ITUB4) e Allos (ALOS3) remuneram o investidor nesta semana"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMigwJBVV95cUxNaU1nckk3V0F3Y0lIMVJVUHBMclZnbVU5aS1FaExSME9ITjlxVnlaY3VjaG5xSldCMjRmTjhIRWJ4bUtyNlFqSXk2YjZINm9EejRKemdVYU5jRExhd0tpRHpUcktCR1UzVng0RTlEMTNqWTRzQk95NHJObndubUdaLXBtNlAwNVJQUzU3YlpOWVBMVEs4VDdBcE9XTG9qVnlfR25fZ2RXcnJBQ0ZEX3F2b3pYa1dJX3JZWWhrQTRHeXJ0QTlOcl9tRWc3c3lXZkdMM3Q4bEZBb0hwZ0pOZHRKMXlxSnotaE1CWkpoVTRnajMzOUNpaS1yV1otRGRNWm10S3Jv?oc=5> .
+
+noticia:ITUB4-4100559eae2c a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Divida ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:ITUB4 ;
+    schema:datePublished "2026-12-11"^^xsd:date ;
+    schema:name "Itaú usa IA para renegociar dívidas e ampliar recuperação de crédito"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMi0wFBVV95cUxQMVM5M2NBSHViLUZRYXdveUFvM2NvaHpJWW50Z19DUnA4Y2NTMFVseUtOUkNrUEZqSWJiaG02djVzMWc2RnZkelZkYWVfd0lQci1LMUxEU0R5X0RkU2NIQ3RGdjhvNmVXWEI4MUM5cG5ReVlXVkR6WFRKZFBtZWo5Y1lud25LcFdIeFp0V0U4ZGhDRVhRVjJTVXZTUzMyNDdTYVNTMWhrTS1xTnVlel9iT29UNGI1NzlrUklFR2oyOWJZck53WWNkVy1zS1FnOVZOLTBF?oc=5> .
+
+noticia:ITUB4-65792519b592 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Lucro ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:ITUB4 ;
+    schema:datePublished "2026-11-04"^^xsd:date ;
+    schema:name "Itaú lucra R$ 37,3 bilhões, mas demite 3,2 mil e fecha 334 agências"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMihwFBVV95cUxNY295UmFJRHkyX1U3LWlkdmpuTmt0Vl9YQllEUVhzWE1EMUFVUFhuNzdUbjFZdlEtZ0tVZjktZUxoUmZBYndmMi1MeUxEcEhyb0NwYk5pVkJlZmQwR1k5eUxFSk1IYnFTaFU0bWQwZnVwRUdxcDBhZUQxM2FiNG1HQzluQmNEUTQ?oc=5> .
+
+noticia:ITUB4-8403901c78e8 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Divida,
+        conceito:Lucro ;
+    tcc:sentimento "Negativo"^^xsd:string ;
+    schema:about emp:ITUB4 ;
+    schema:datePublished "2026-11-03"^^xsd:date ;
+    schema:name "Itaú entrega balanço \"como sempre\": lucro de R$ 12,6 bilhões e inadimplência sob controle"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiuAFBVV95cUxNdlMtNFdfMEN3bzhMWXR3V3QwWUpxUHk3ZjBack9jZnJtRkd3S3pRdUFsZEdNaHR1ZzA1N1d6OGdYNmMzWFFWQkwtUkoyOHdsbUM1SFkyazNaam1jUlc3SFA1Q0RCVnUyaVNQQjBiZlRMSkZrMkJKdks2TWhtXy0yZnA1UHlVUXB4SGpQRkRIVlB4V25iSlh5bEtZeUtpUnRQbHV0azlpM0p2ZkpzYnJNZks5eVkyT3V6?oc=5> .
+
+noticia:ITUB4-93e2d38032a2 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Lucro ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:ITUB4 ;
+    schema:datePublished "2026-08-06"^^xsd:date ;
+    schema:name "Itaú lucra alto no semestre, mas segue extinguindo empregos e fechando agências"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiswFBVV95cUxNN3RZcWxabElGQUo5QWoyRzRvQy13UVFZbnZmcU15NVpXd1JEZ2oyaExGZThtLXlkVFA0ZFFNOHY2LXVfMG5nR01lVUVpVGhweldwSWZuWjhJOFJxa2t3bEVhMjBRT2JxMU1WN1V3emQ4bHM3elNVNHZMcWVqM1c5MG1WMzFfOG9RdFNQZTNsTW5RdmJiZGNnZTVUeWV0b0k3NzdKX1hzZGVLZHFYeHRHSkZybw?oc=5> .
+
+noticia:ITUB4-9b66d4a8760c a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:ITUB4 ;
+    schema:datePublished "2026-12-19"^^xsd:date ;
+    schema:name "Aécio Neves se reúne com a direção do Grupo Itaú/Unibanco"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiqAFBVV95cUxPZmxaejdkcGFxV05pekY5bkNQMVUzdnJDSC1CUTBnME03VmhfbXdrQm5SbnpNbmtlU0dQRUNpdGEyaU5XRmUyRWh4UXZNdDR0YVhIWFlaWTBLTnZvd0FWVURhRDZYWVZlWlhQVmE0bzh4ZEFIRlF0MENFRi1QcVdrN05nZ3NJMkRNaDFFZ1ZqMUNmOHFkdjhVX04zMHZheXJpS3VLZHRCUDg?oc=5> .
+
+noticia:ITUB4-9d627f101dd8 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Lucro ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:ITUB4 ;
+    schema:datePublished "2026-11-04"^^xsd:date ;
+    schema:name "Itaú bate recorde com lucro líquido de R$ 12,6 bi no trimestre e alta anual de 6,2%"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMi3gFBVV95cUxPOGc0dUdYOTdzNmZiY3daRDhxOEo0OGgtaExhcjhFSE1OcXRYa1FDdzB1VURWTHdqZWVQMkI2aEJxZ1RxdjBZTjhKM3JMN0gwTm1FaXZFV1dJVk5yVjlSeDUwV2Z2dDZqWi1VaHhCWVhaNFpjcVZwSlR4WGRnS1NKTHgzQ1ZKVUUwVmUySGM4ZHhNR2gyR25zS3pyOFQyNncybUI3elVUOV9RTkxHaWRROUF5RndtTzVQZEo5aEthempKcW1nVjhXTnF0MnJPV3h1R3hFWFd2NU5oVEQxSWfSAewBQVVfeXFMTlhFbWZKa0w2YmJlc0QxS245Y2J2YjJ3dHVKVUtHY01sVjJfbTRVZVJSajJtWDJQS3E3WC1nQ2RDcnowb0pzUUJtRk14a1J3UE5iR0Z4NTNSVEdYX0pleHNmOGRVeEF4NTBaTUtWVmN5Y1lRTEVPX3dYY01nTlgzeHpFZXhtZ0RjQ1hUaUNZV091eWprRElRRFM3UmF6VkU4VUZUOWcyNWdNM0pycjh3U2NET2szcHdwQkdGcFZEa1l4VWo2M1dUTmlYVk1EQ2tlVlRaX25ubnBlYmF3TmZHS0RPUXdyU2J6WWYyZ00?oc=5> .
+
+noticia:ITUB4-b23c8ba94044 a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:ITUB4 ;
+    schema:datePublished "2026-12-25"^^xsd:date ;
+    schema:name "Itaú Unibanco unifica observabilidade com Datadog para escalar operações digitais"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiwwFBVV95cUxNTU10V3hWU1UxZ3NqVzRiSEpSSXhCMzNneTZiTU9Xa1U5OVlUQkdQUHdMNzlqbUpqZ2lmNkZLVUFSTVJpN0h5aXBNV09iY09CUTBsNDluTUtwTG1JVTVxZnNOUE92dk5jbEdualUxWmRrRkhZUDQwOHdEZ2dfT3JBblNFYUV2RGluZ09IT2gwdVdPQTlaYUlaRUp3TlB1dENHel9LMFZPUE9kd3dZaGJ0S1VlS3g5WmNhLTkxLWVBNEVNbWM?oc=5> .
+
+noticia:ITUB4-bc08dbd197ec a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Lucro ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:ITUB4 ;
+    schema:datePublished "2026-11-03"^^xsd:date ;
+    schema:name "Lucro do Itaú vai a R$ 12,6 bi no terceiro trimestre, alta de 1,7%"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiogFBVV95cUxNQlY3dUZhay02OWlsSU83UDllZ3hCVFRBUzBSZ2hmUDNLeW5QOU9SQUJ5VGVhOHBBYko3V3BNQ1UtenJfVXZmQUVLTjFTUjVRMHJ6Njg2ZE9GUzQ2MUxKWXQyVzA5b3BFdXhTWE1xX3FsaS1KWkJ6NER1dmFSa19ZSWJnUWJZdkdJZEtsaWVKSGNRcXJYZnJHSGs3RXFmSGV0U3c?oc=5> .
+
+noticia:ITUB4-cdc66f36eb5e a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:ITUB4 ;
+    schema:datePublished "2026-12-23"^^xsd:date ;
+    schema:name "Itaú (ITUB4): uma boa notícia de Natal em meio à cautela com os bancos"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMinAFBVV95cUxQWEg0VGVDTHNKbk02VnYzWnJpT3pOVFlURnNPYnNzN2dhOGxGU3cxUTgwNFJEYVZ6NzBORHU2STdZSW5XckxBMEJmZ3YwUE1ZbWN0Q05PdVpFS1QxWXZOeUgzY2x3QWdlQ0FpSGRKOHkwVkxsMUJJQ2lfUmJ0WC1sU2VfWmdaUll5NGVMVGltczYxOEZyanFNM211Ymg?oc=5> .
+
+noticia:ITUB4-f723b48eb40e a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Lucro ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:ITUB4 ;
+    schema:datePublished "2026-11-04"^^xsd:date ;
+    schema:name "“É preciso ser realista”: CEO do Itaú (ITUB4) revela como o banco pretende equilibrar crédito e rentabilidade em 2027"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMi8gFBVV95cUxPeW16SWVaazUwdW84UmU0RHNCVUFmRnNrR0ZHX1BGRkU5eWRrOHlfa3dOU3lIUWxESm94MWV4T2Qxcl81a21hdnhtdktSNjYxa09lRC0tU1hVWTZLZXJCVzlaNGdBcDYtc1F4SHNlQV9udWsyQVJ4eVV6bkZ1VFQzNzEybk1oT0FNWlBBbEF5cDVVZ29sN2w1c1pTYmdnWEdJd3BNaHhva1JkRllWbW8xdnlWeXBJcERoRlZNVGd6eXlLb3FQMDZHZjlLUnhWNHNpN1RfSVNhRjMyV09XX0g5R3RPVGk3akcwRjJPbDRadW92QQ?oc=5> .
+
+noticia:ITUB4-f8c4e6c111e0 a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:ITUB4 ;
+    schema:datePublished "2026-12-24"^^xsd:date ;
+    schema:name "Equatorial aprova acordo de investimento de R$ 3,2 bilhões do Itaú Unibanco"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMirAFBVV95cUxOR3lvNnh3emV6ZUQ2WUN4OUl1bGswZDZXbUplOUFLYVYtaWZwZDdUZjZVeW1pM2ZreGhVVkJMWkNqSGY3RnZSWC0yZzFTbzF2YnE2bmdmUGtUblZ6Wk1DTHVucXFEMDJTdWhxRFVzZl9SWXhCSGx5bTVFOGU3S2tSV0t4SW9CbkZCc1NZeVdPZDFPTEVhXzNUQ0pTbi1PWlFpSmYtMXFXbXBJQmc0?oc=5> .
+
+noticia:PETR4-04daae427cd6 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Patrimonio ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:PETR4 ;
+    schema:datePublished "2026-12-25"^^xsd:date ;
+    schema:name "Petrobras (PETR4) vai pagar dividendos em 2027? - Suno"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMic0FVX3lxTE0yd2E3TDV0dzFqOC1VNkh1d0I4ejJCbi1SdnJSM3hVdXVZVG1PMFZRT1lLQk43NXowc0dtOE5PU3ZYdE5aTFFmNlJWMDMtTXFQb0JXLUl3VWYzeVJBTENPWUQ2ZHhibEJVUnZGMFVESkdBUVXSAXhBVV95cUxPZnJQLTJmR3FEVEVqd2lfb3Rhc2xVbnZGczlLTWhZenJwNDNOX2Jsc3FjZjFSam5SNV9lSDA3SXEtMmRiSXB2ME02WlNxOHBmWW42UVVfd0EzaTJybGpucmlJbDFNYnA1LXFfbFNIbmxHUFFILVRmdHg?oc=5> .
+
+noticia:PETR4-13f4f12a393a a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:PETR4 ;
+    schema:datePublished "2026-12-23"^^xsd:date ;
+    schema:name "CSN, Petrobras, Sabesp, Axia, Banrisul e mais ações para acompanhar hoje"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiqwFBVV95cUxPQUxMS01HRXptUVZTYlBmbHZUekxGR0p5UHZkNzliSHVZZWdDUXNyVTNFZ0tQNTRMU2QxeElyZ2VuanBfcFdXVk1qaEdfd1lXLW9RY1BQNi1zbTVNTGhyUklGckw1UzZTdUhCN2p1VnNhZ081QlJyOTF0VEQ5LTZBWEY0UFcwTGRWXzB1RTF1aS1MMlFMbENKajVxQ1dxZl9BOWFTZHhoRFNNdE3SAbABQVVfeXFMTXd2Nk5OZEE4TzRnSjgxdzZfajE1V3E1d1VIUmtQT2VobUlnZXd6YkMtWVhoZmpheEdWNTAyT1RoakVxalR0amkzdWVCazRvLUlQTldkcmdTcDlUY185UnZUamZ0SmZZbXVIazBTTjVJYXRTVkJVNk5LbDZoUkh5WTlOVEg0NUc0bWczM24yNzRYRnp1YVRtZzFyVnpnMW10TDQ5LWlHUWpya2M5VjZhaXA?oc=5> .
+
+noticia:PETR4-469d955491ea a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Divida ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:PETR4 ;
+    schema:datePublished "2026-11-24"^^xsd:date ;
+    schema:name "Petrobras: Não falamos em aumentar dívida, mas sim em reduzir dívida, diz presidente"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMi0gFBVV95cUxQZ09Wb2hNZ21ucjNZdVcwZjF6UExxMWhDbmw5X3Z0dFBnZVphNzFjSHM2UkZVelZjUnNZNXBLWG1iMkJ1SUJfaTh3cGphdkVaYU9DaHM0QlJFTWw0VldicE5MeGl6clNGb0h6NnVERXVLUFFQREhmSlZ5MXBDZ3l1VS16MDFiaUtLN3Fob2lpOVkzUGhMakh3MXJGcjF3SHZBSGpaUmY0V0F4VTZ1ZmVMQW96aFJrVi1YWGJMZ0tYZmlyQmdnYlhudmVtQ2tVQjFxMXfSAeABQVVfeXFMT1c2WHlPRW4wWTA1QXNlSWc4OGNNTFFwZUx0N2xrVzZpQ1RFU2J3RkdJU0NkazFpSEplMVNBWmdPSFRvalVNNlBxV0NtbWVONGR6UXdGT25kd1MwdC10aTZoNHRzRExuRlpTQXNPX3RhQlpWTVh2emNyVVZDcnZNM0VXT1VjOEVuU0RKOVJtQW5qRm9yTnNwdWM0ZTk4Njd2Ny1hNkNWS1ZJYzk5Y281bE5GUHQtRGZNQkFDa2lWczhMSjQxak1CZ25TSGFNVHc1MTJVUDdQd092dlFkWnRPclQ?oc=5> .
+
+noticia:PETR4-49789138b2f7 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Divida ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:PETR4 ;
+    schema:datePublished "2026-11-12"^^xsd:date ;
+    schema:name "Petrobrás, pague sua dívida com a Petros! -"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9DZnRNRXNDaGhEVXRpeFlBSnhpMmZiYmNLN1hjM1lPSGJDaUJ2X185MU1SNTh2aHVYRGNWWkF0Y3pmUTRMRWljU212cVdCeEp2V18zS3ZMcTM2VVpCaTNjb0l5eUhJRms?oc=5> .
+
+noticia:PETR4-67807f0fc10d a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Receita ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:PETR4 ;
+    schema:datePublished "2026-12-24"^^xsd:date ;
+    schema:name "Plataforma P-79 atinge topo de produção diária de 180 mil barris"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMisgFBVV95cUxPa0o4WVRCQ0FyVmZGV1gzcTE4UzVJVFllWHJ0RFRsZ2tFWnRJdmtPUUV5MjQ2Y2FJalEzZDBXYTdtMlowZ0xjVlFZbDV3bzRzRTBEYVJERk9STkdvaXhWdUVrNEZDemhLSG9ZY2UtbS12elJPSHN5SEJaanRkQ0w5VmJWWm5SSGpHcFlJWDZtNWRpMDFKckxNMnpkandiRllJenFGQzhnLVk3V2c4b0pkYk9R?oc=5> .
+
+noticia:PETR4-8c8962af3d24 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Lucro ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:PETR4 ;
+    schema:datePublished "2026-11-10"^^xsd:date ;
+    schema:name "Petrobras tem lucro de R$ 39,8 bilhões no 3º trimestre, alta de 21,5%"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiqgFBVV95cUxONlBJaGFPTW12TXJuMjlfTFZwRE5sajA3UW9QRU16aW9hR1JDM280WjlSa0dYQy02WGFaWXNwNHpTRy1zUVZ4S3dWODdqRjgtQjR6a0oyRzc0d2dwSnQwU21XLWtMQk5namtCVVhwTmFXU2FSQVk3MjRPNDRVeG1aR0poVFBvQ3FaTmZBSGlORFp3anhxWnZLUHNnZ3hlOVl4WUx5cGlpUnBzUQ?oc=5> .
+
+noticia:PETR4-953b2be4df05 a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:PETR4 ;
+    schema:datePublished "2026-12-25"^^xsd:date ;
+    schema:name "Sob Lula, Petrobras reverte ciclo de desinvestimentos e volta a setores estratégicos"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMi2gFBVV95cUxPRnRMN2FLeG9MRVg5MWZueWlBN0RyYzB0SVpVSG5abmRpSGdOdDZUU25QOTQ3akRoT0RSWDhvZ2FrSE8yMmtJbElJMVlqSTg2LWlsVXRiNWhUa3BBZHloWEdwb3RsT21KeHhnNThwRzJBN3RaR2RiMjNXanJTOVM4ekpvNzFfTFM5dmdIbWxFZVQ4dFBNZEdUaEVnZW9oMGRSaUlOYnRldXJlUXlQeUVlUkg3SXZFSnprLU1lWUN6VjRFMG80SFIwRjRzdHNRa2xWLThEcVZEQzItZw?oc=5> .
+
+noticia:PETR4-9a1e7b8c132b a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Patrimonio ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:PETR4 ;
+    schema:datePublished "2026-12-26"^^xsd:date ;
+    schema:name "Petrobras paga R$ 15,6 bilhões em dividendos extraordinários"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMijgFBVV95cUxQT0JoM2RVSWE5cWVURDZfT3ZBRFV0aGhyNVhKcC1YMnE4cjB6OHFNeTJuTl9JNUN6WUoyeHJQMzRTOXl0MlBMMDRGVnptc0dFVTdYTnBVVDFVdzB4QXhjR2ItTEh6ZTRTcE51OFNoUFZtSml5YjZqbXVWSDZiWXhCT282Yl9PbWxaVHMzR0x3?oc=5> .
+
+noticia:PETR4-9d4308435c9c a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Patrimonio ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:PETR4 ;
+    schema:datePublished "2026-12-21"^^xsd:date ;
+    schema:name "Petrobras paga dividendos e JCP hoje; veja quem recebe e quanto cai por ação"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiggFBVV95cUxQUWxQMnFqOUxneExxV0h4cUhjd0NRbGtHWnlNUGN3N1d3TmhsRGdtRDBmN0Y4QXcydXZlWTBGNFh3N0daUERCRVlwWEFTLURxckIxVXlYVXFYVnBJMWtZRFZFT0FSS3BmdXBtbTlxMVd2cC1iRml5LVNoYmFLTUlmLTZ3?oc=5> .
+
+noticia:PETR4-9da7bd578b10 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Patrimonio ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:PETR4 ;
+    schema:datePublished "2026-12-21"^^xsd:date ;
+    schema:name "Dividendos de Natal: Petrobras (PETR4), Isa Energia (ISAE4) e Copel (CPLE3) remuneram o investidor nesta semana"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMi6AFBVV95cUxPYkVySFdoT0NoSWNIaDhFdGRxaUtWNXNPa0h3VjB0NHNjZFpGMnkwemZzSHIyRkVuM0xWMnRGTi1YeThnRFN4SGxWN2ZZQWpDSFhzRlZ0V1hSQW5vOUNHSkxHOUpoLWl1RmlRMkZKN3RVWWZhY2tfejcwNVdmYzA2MHRQZ2g0T0R0SDFKaU5pQUdJNGJLUXBGaFg1cWUxeUc5bVpXdjRSNV9rMGxoVjBwT1VSbGJXdEVyeGN6bVlCQTdKZnZ1ZmRjR1h5djJoLVVnNnVHVjBiVjlNa2RRWVFIMWpvekN1WjJw?oc=5> .
+
+noticia:PETR4-a66df2c4054f a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Divida ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:PETR4 ;
+    schema:datePublished "2026-12-23"^^xsd:date ;
+    schema:name "Petrobras (PETR4) reduz dívida para US$ 65 bilhões e melhora gestão"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiSkFVX3lxTE5pM05DaTdUYlg4ZWJZUFNXTHRTbUNZalJhTjBYUVNoQ0ZJbFhxQUlmVUktSGxHS2t3aDB4TXVlZXBQbVJWMHRuUkhR?oc=5> .
+
+noticia:PETR4-a96b398b1f0e a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:PETR4 ;
+    schema:datePublished "2026-07-30"^^xsd:date ;
+    schema:name "Divergência no cálculo da correção monetária leva STF a suspender cobrança contra Petrobras"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMizwFBVV95cUxNOFdhT1VTUk01clNoX0VIVXpLcmhCSlBCLTRrcDNVVlItNFZOdXJFWm5mcnRWVGZWMXpxUVBvc1BwWUxXQ1o5NndyalduazRTaE9RSVd6NkY0dDd5S3RoSWVYQjZwQXdrZkxIMVpmdWM1U0Vlc2NnWlh0SmxKNU5QaDhYbU4zUnUtSzN2b2t0ZTFHWVo2OUdPS3B3RWNLUUxrZFBXUjg2RkdLSU1feWRQUmRMTklGUlhRZ01QVWd4Rl8tbmFSam9RZ1l5ZWExd0k?oc=5> .
+
+noticia:PETR4-bf84ea52579d a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Patrimonio ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:PETR4 ;
+    schema:datePublished "2026-12-24"^^xsd:date ;
+    schema:name "Petrobras paga dividendos na semana do Natal junto com Isa Energia e Enel; veja o calendário"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMi6AFBVV95cUxNUVYwUXZxRGJLcjh3TC1namVjVEdwRzRILTBWLXRhT3JVOHlRcVJyd25NUFRrM1dpT0M4cG5SQjgwQk0zY2kxYkFBZFF2bDhuc0NTYkFlaVpyUnJhTk52UlFNVmo3M1ZhRXdFcmllRTVUVE1CNlNtTkVOY0trRkRtZlZkSXlLSjFwaHJJMFZiWTRqNmRSRkpEdGVOa0Rwd1NYQ3AtbFZ2NTZfdWVQakhYdDd6bHpjcE1KYTYyZE9sT3hzVXRYNDVPZlN0WXFRclhtNm9qWGNmbkdmSzJPajFsUGJBazB5R3pw?oc=5> .
+
+noticia:PETR4-ca1818953119 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Receita ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:PETR4 ;
+    schema:datePublished "2026-12-24"^^xsd:date ;
+    schema:name "Plataforma P-79 da Petrobras atinge 180 mil bpd e antecipa topo de produção em 2 meses"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMi3AFBVV95cUxOa1lLOEZpbWtkYWsySUVsMlo4SG5XbWJiZFBOc0hyTHJXaVRqWDJXWkpGY2w0WTUwdm5KbW1xNnZlUERueFNRaG9sRDVhX0Z5ZEtiY0xlbHVxMy1Fd2RzZGpJSk5HYTJ2UEF4Umd5bmd6QkxJMU1WRGNlaFZ4ZVhrM1E0cUJqaWdnOHJxNkF6YzRHcGlRRS1kQnBwN3JYcVNacUNJUUY5SWhUTWZnakVFa3VaRjJsNFBoWXVXZk9zeEQtZXpkd0oxWGI0aElvNG5wVmh0TVBIaFBqOGhp0gHrAUFVX3lxTFBDTEVhaUtrLTh1akhIM1pRNHRmR0xlc1FLZjBzQ3l0TUJNYnRndEtVbXFvZlNKcVJhTzhVZnM3QVZhSWdWalUxeDVYMEllYUl5VlNlYlk2bl9UbDhzVGNOaTJfMzRDTFlVekg5NWVNVDJsXzZwZ1pqVTNRSUVSczM2MWtSOC1FZmJKdWVfSmJleGFaU2VoQ3JnWjNfNHFLbkU1VUQzTWpGeDJkRS0yZ3ltbnJLd3JPNzkyYkRwNXFqQUZlb2ZieXAybVpXbXRnS2tZSS1FQUJTQ1FLTUZGZmtZYVR5eExOVEEzcGc?oc=5> .
+
+noticia:PETR4-cbdaf24cff76 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Patrimonio ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:PETR4 ;
+    schema:datePublished "2026-12-24"^^xsd:date ;
+    schema:name "Petrobras foi a maior pagadora de dividendos de 2026, e distribuiu 5 vezes o valor da 2ª colocada; veja o ranking do Ibovespa"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMi_wFBVV95cUxObkxtU3VhOVZLek5fWFc0NTBCMzM2dV9CYklQX1JRajZSOUVsbjBzVGJaeHV2RGFFeGtmRW0waFNLNGZtdzRybzNwTlpGdXZhdk5YcFJ6TDVEb2c5cC1lNnpfblQ0aXNuZkpZNVBtbGFoNHZyakNueWQwMDdDRnR3eW1vM3FyWExtY2dNdUd0ejFjWGVwRXM2S0Via2NYRzNSMDA0cVIwYnA3THZOWm5Qbk1Edl9oVS1JWFpGTUFNN0E4TWZNbG1QTm9kalRmNlRuSnIyTHRrazZMakdEakVsazkycUthZHpoVkhjZjNtUjJkZkpSWGxUYUZ2ZVB4WFk?oc=5> .
+
+noticia:PETR4-d19949d8f34b a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:PETR4 ;
+    schema:datePublished "2026-12-25"^^xsd:date ;
+    schema:name "Petrobras investirá R$ 30 mi em pesquisa de combustível sustentável"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMirgFBVV95cUxNaWE5VU1RMzJ1WXRyRUlYLU9sVGFpN2FDX1NKa0tCZzNMRjRaZXE3U1QxYk0wdlhDRjM3UC1xZmx2M2l6aHlSWk5rYV9xZ0VnZnVDVFJQZ1FNdE9sTS10cjBTSU9tenVaMVRwdXFuTXV1VDZjZjBqUjl1bnpYb0M2N1c5X3VZcWdtWVh2cV9nOVppOUxTLWJVT05DMUdLRlIzcDUxY2pjNnU5N2l6QXc?oc=5> .
+
+noticia:PETR4-d216eb97e2d8 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Patrimonio ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:PETR4 ;
+    schema:datePublished "2026-12-23"^^xsd:date ;
+    schema:name "Petrobras paga R$ 15,6 bilhões em dividendos extras nesta quarta-feira (23)"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiwgFBVV95cUxPcEhQalZDRjY4UE8zdUt5N21vYWFZTkZKZVIxRTh4WmUxMy1sSU5GNFFCemZNOVFEemVTTHlHVEZFbGU1Y0txbk1MYlNXU0VTX2s4SzFmajkxMUJSTXI3SlgzcXNzZ1FhdFd1OEozY29saEZvY0IybWRDTGgwcGR5djMtNnU5bzZ2RFc4WWNJTXI0VFp4VTJNTXRyZDJFd3JNbnFUSERUazdUeTJxNUg2LW05bmNiSVQ0OWp1LWRhQi1rQQ?oc=5> .
+
+noticia:PETR4-d2d1f91710a2 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Patrimonio ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:PETR4 ;
+    schema:datePublished "2026-12-10"^^xsd:date ;
+    schema:name "Petrobras (PETR4) pagará R$ 15,3 bilhões em dividendos e JCP; veja quanto cai na conta"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiqwFBVV95cUxOWUc3YWRKSU81OWdaZ3dDTDRDWjYzR3IzcXJKNV8yeHFGUFpkWUhXVzJXQWl2VVFxYXRPdFFNS0duVVI3MWZVc21vdEJlWUpUZkRFZHhpN0xKY3NmWGFzcU5EeUZJSG0wX0Y3WFlsSWJ3T0tnU3JNei1kSll0VmRsdXU0d1RCVnQwNjNVSFg2M2F1ZUtvX1lvcFprellCa3ZCZDZiMGxDa0dqQmPSAbABQVVfeXFMTkItbHBjNW5Mdzk4V2NFQk9wb0VWd3RPWVA5TkxxTU1xeVZhY3VjM2ExQzlmaGRwb2lpOEVxeDVzbGVZZWNqRnVaLWdmbHhNajhUcXVsZG5YM18wcGtBQWVpd2cwamdZY2dSdlFiaUZsbHRoMGRqVFhiR3AwYXk2NVVtaDVxR1ZRRVJsUFN5Z1RycUo0QXphWGZlZVpuLXl4aTVuLVFNYnlMLU5WQ2FNQWM?oc=5> .
+
+noticia:PETR4-d51c736ce4dd a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Divida,
+        conceito:Patrimonio ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:PETR4 ;
+    schema:datePublished "2026-07-13"^^xsd:date ;
+    schema:name "Petrobras Deve Manter Foco na Redução da Dívida Antes de Ampliar Dividendos, Avalia BTG"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMipwFBVV95cUxPZ05CTGhKdm9hcGFmeFFkcVdhMUZwSWRsb0t4eTRGQlVLUHo1T2Q2T3Ixd1YwWHE2WkJQblZpYU9NTGgxZXpQT3pabjRRVl95SW9wQ1dsNnpSWGpQNWQtTUFRZWxNN09pTzItU1lqLXJfWEZVdUpUTGw1QkZjZzZqM01UN0lIS3dnNnJxMGZVS1pWUzhyR0JOWWpJZnVVajIyVUgwMEtpNA?oc=5> .
+
+noticia:PETR4-f97c992e925b a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:PETR4 ;
+    schema:datePublished "2026-12-24"^^xsd:date ;
+    schema:name "Plataforma da Petrobras atinge capacidade máxima dois meses antes do previsto"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMivwFBVV95cUxPZWNYU0ctS0FFSVRXU1RQblFWQ3FiOGM0NHJDd1ctcTVnSXVZdWs5Zl9DVVFCTTA4b09kS1lpeXlLRDdtUGZ2RnB0VzVnc0dOMVBYTlFrWW1TTktUYUhMd0VHNlNseGwzN2Z4aGptM1phb0hhemlBRGZOdU5DUG81Z2FOYm84TFlQbXczZWZsaFVxSWUtZ09XVXlEYmNsY21WMzAzcmRPMHljUDAxRmhGVlFLQUFVRE9rMHQzeTVhZ9IBxAFBVV95cUxNWE1sR0dRY0d3a0xTX1hVTllYS3haaFpuc2M5WVJRMGlWNzVRNERkak5XMTFxUWRoQ04tQzA2TFZ0VGZLXzh6UVlSS3gyWER6SldsNmNNaHBwdHNHNTBucEF3TS1wVjN0VWY5TU1zaVpZSEpfSEpMemdFYjgwTnJjWlU3SExMMGFrbF9DVzNYNXpKZWJIOXFidVlMbWxWcjVqREM3OFM3UTRGdnFzOWFVWmg1bXlRcjdoaDY2T2J1YTB0akRp?oc=5> .
+
+noticia:VALE3-1b2c699cd34f a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:VALE3 ;
+    schema:datePublished "2026-09-10"^^xsd:date ;
+    schema:name "Investidor Hoje: Vale (VALE3) rebate… (10/09/2026, 08:42)"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiWEFVX3lxTFAtaHY2M3BmRXpHaDAxdnpMZjVqdDhwcnp5RExjYlZlallvSU01WWFWaC1pb2VuVXZmT19yd1FsQ0ZlbzR2SXNISWpDZFRKTWZLV0ZrZk9Lb3o?oc=5> .
+
+noticia:VALE3-2b1fad02549f a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Lucro,
+        conceito:Patrimonio ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:VALE3 ;
+    schema:datePublished "2026-10-30"^^xsd:date ;
+    schema:name "Vale (VALE3) lucra menos e fatura mais: o que esperar das ações e dividendos?"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMivAFBVV95cUxQeXh0Sk1OWFNLYzIzU2JmN1JvTzhKUTl4NjJGZDV5azNrS3ZxdTd6dEN0MGk2YVpDVTQwcDZFR2hHY1l1aVM4RVExRlZ1UGJ1UERVOHFmdWptVnFfMzJ2Ung3dWdDT2dHODUxeWNVbUZmTXdwdDRLWXdlOFZFS3hFVXhiOUQ2Wmdzbk1PTERpZTBwMzBkUlJRdC1zeVdndFJhbVVidVkwcVY1ZDRXSFBpZHVPbndMSmN3bjQxSQ?oc=5> .
+
+noticia:VALE3-35c4bcfeafde a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Divida,
+        conceito:Patrimonio ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:VALE3 ;
+    schema:datePublished "2026-07-31"^^xsd:date ;
+    schema:name "Vale (VALE3) enxerga queda da dívida abrindo espaço para mais dividendos"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiqgFBVV95cUxNdWRScHNOdkRDMzhzeWtlRDI1R3hfLXU5NEQyN1dsNkFQYXlFcGVjOFRCMk9LWU9jOWEwdzVaNkFTbWZwTXFUX0VnSlBjS3o2NGFqLXc1N2c2QlJqenN6T0ZFWFRZSnoyQ2Z1ckpxb2FMZVRjclZ6TXRuZUtZYUhqTWRpaDI0bFFtbzVZMDV3ZHYweG1fZU9vaTU5VU92NnJMVFFSMEU3YURWZw?oc=5> .
+
+noticia:VALE3-39b2f16b4673 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Patrimonio ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:VALE3 ;
+    schema:datePublished "2026-12-11"^^xsd:date ;
+    schema:name "VALE3 vale a pena? BB corta alvo, mas vê desconto e dividendos"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiqwFBVV95cUxQVUJQY1FSamoyZ0F0dDE1STdWWHlmcW5YSm1RbzkzTndEQUFqVkdYZmNhMThNOWRQTDJiWUhDeWwyRHZ6N1lpT1JFN21FdFptclI3MGdfQmxLcE00TzRxdm5DNkN5Uzdja21USUN4V1F5b3RST0dWRTNud0Rya3BjT0ZfX2FWeV9BVk40ZlRsZXdqdW0wTkc0bXdvd0pBMHlBaG1sQTR4OWRDc1U?oc=5> .
+
+noticia:VALE3-3e2f48194e8d a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Patrimonio ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:VALE3 ;
+    schema:datePublished "2026-10-31"^^xsd:date ;
+    schema:name "Nada de dividendos extras: Vale (VALE3) descarta possibilidade, mas CFO revela alternativa que pode agradar acionista"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMi8wFBVV95cUxQbDdzTXVVOU9xdFlSWGE0N05RLUYzZjN6SjJOYl91Zl92bFFudk13WWNDd2hPb2p3UUgwY1NXQ2ktOGMxUV9tSllVWXhGZlpaem1XWU9aUXRfdk1IeHdvU3phV1RiaFk2cDBvNWQyQ2pLa3dJRVJjSy1EdEhmUm1RZFhIMjRHQXIwcjZ1N0p4TlAzZFBWNldNcXdpbFQ5NGF6X1FlUXE0RzZGdnZzR1lIcV9wSXBGV09IR256V3I1c0xHQXFzaUlfeDFqUGdqUWxYSHNCVHZjTTdqemY1NHd5eTFRVGp1bzZzS1ZJbmotbFgxM3M?oc=5> .
+
+noticia:VALE3-448978bd6575 a schema:NewsArticle ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:VALE3 ;
+    schema:datePublished "2026-12-16"^^xsd:date ;
+    schema:name "Vale (VALE3) recupera espaço e volta a superar Itaú (ITUB4) na segunda prévia do Ibovespa"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMijwJBVV95cUxOX2h6VDQ5Ry1sdFNLM2FNUnJOUXpWT1N1b2lGZVNTTmdCdzZoVUItS2lxbmhRcXYyT0puQWtZR05YbVNIZkpRcXpROEw4cUY1Y0lpeG9mUlNhRmhGalJocWNZRjVBRWhiSGJVSENLZjR5VnpNZ3pla3B6Y2Jldm14bXVScUJndG5XbVRlbS1vb21GT2E5X1Ryb1JXWjNGZGxUWUJvN3Bqck5QWUdKN1luQ3FGTmJ1NnplUVdwSWotZXZpTnpxV3hiTnEyVGVJaVJvQXJNWVZrTzY0bzliS0MwcjRiQ1c0Yk5hYmlRNEYtaDJETXVuS0tSYzBMcmhEamlKWlVZRVk2R2ZuVFAtanJj0gGeAkFVX3lxTE9QVFZnMkUxOUxuckhNSjMwOTF0ODdtMGd4cmRROWpFd25nUGtOYlZkbVlPNHBCUmhGMExiTXJHdW5PTGNwWlFmcTJNZTV6WnJVRURWY3k0S0JjLXZXZkNEVjk4YVc4TlJDUHY4WDV5bFdQY0s5b3NUODQ1NXJXb0J1clhNRkF2UDRZaFNEME5DLU9BOFJDSHhRX0Y3dWp3c3FQamM1ZXdHOUNIQ1BFZjFFUHZydURDZ1RRSDVwdEc3VFFqb1NzSzR6NnVmeUhZS0tGdkduaHdQRU5Ec2pYdnFIQ3RFZDd6REkwYTdHZEdUNldxVkEtbzFqNlRoamdFSWZKVnI4dzNUY1FLYVpoLWdSUURHanlHbG9iSmZYcEE?oc=5> .
+
+noticia:VALE3-4f6d256ace00 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Lucro ;
+    tcc:sentimento "Negativo"^^xsd:string ;
+    schema:about emp:VALE3 ;
+    schema:datePublished "2026-04-29"^^xsd:date ;
+    schema:name "Vale tem lucro maior no 1T26, mas Safra vê resultado fraco"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMigAFBVV95cUxQYUd2RUQxaXViRzQ1eEtqM0RiUG92Sk1vNFMzekxtdmdDM3I0S0taVlZyd2dpRmhsRTNBMzM5Tmlzb2JMcjRvd0tLSnVLSU1pOEdQR3ZlV1pOS2MwUUlVRkxicjVkU0hHRHNaaml3RU1tOXNabHhQM1M3MnVTaU1jMA?oc=5> .
+
+noticia:VALE3-5a7c7d739d38 a schema:NewsArticle ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:VALE3 ;
+    schema:datePublished "2026-12-21"^^xsd:date ;
+    schema:name "IBOV sobe 1,41% com dobradinha lucrativa de Petrobras (PETR4) e Vale (VALE3)"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMitwFBVV95cUxQVTNBckxzNjBFVlVzZzVMdk1HSlBLbFRXSFNvSXVpOHhZZTJqM2VfZkFsOVV4ZXlSRUVzbUY3SnBLQVBLTjRPNHBFcDgwai1vRVppaUU0ckJzT0twcTJFOGVHaFRSU2xSMXZjakVkaW00M0FoTjhBdWUxS3dQUzR5OVdzYm5rV0gwRzZqVVB1Y0ZuUG9HTHJteXB5X2xCcVlEMUFsS0pvNW14MUpYSjdnUlJsS2NhSWvSAbwBQVVfeXFMUFJEQmhFQzNORTNJR09iZ0R5UXhhdm9IeHBJMThSWkFRaGt2X0R3WU9oVXkyTEttcXFOOS1hOVh3cmltUVczbmI4RkQwdTdYdllJblZOVklSQTQ1RjZndU53eDRuQWNxbVlzc09peUJMZkhVbFdmTEE4N0pCZlpsWDFSMWs3WVdLdHVqeGZUMVZ3bU5tM3ZwekJERWpFT1UySmxndGRKM3h1ZEVQclF1dUtHdFRBRlUxdU14RTE?oc=5> .
+
+noticia:VALE3-661524638067 a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:VALE3 ;
+    schema:datePublished "2026-12-04"^^xsd:date ;
+    schema:name "BB-BI revisa estimativas, preço-alvo e recomendação para Vale (VALE3)"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMigwFBVV95cUxOMWMybE5qSnJET0EtdE1YbUd0d0hRTmdORjl6R3NHZnRvWnE0VzJVZE9qc1VXTkIzaEJ2QkNHRzRQMi0tTEJmTzhCMTgzQ2JMTDhObGtCb25wcG9HdlY0Y1BxSFMxSTNVVng2TWNISXF6OEp5aTNMRlY4ZTF0ZzIya21oMA?oc=5> .
+
+noticia:VALE3-6d3f9fdbe22b a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Divida,
+        conceito:Lucro ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:VALE3 ;
+    schema:datePublished "2026-04-29"^^xsd:date ;
+    schema:name "Vale (VALE3) decepciona em custos, vê dívida subir e ações caem mais de 5% após balanço"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMi0AFBVV95cUxQWkZ1UUhObXQxSl96RVo0SWY4eWRndnN2TTRWT05kaEVqemZqSDIteXVNalRsZmhhQThUVVd4NFoyQS1Jdy03anZaSWdkYUJCUl83eXVOYkdjWEIwRWROUXV1eDRZOVRINUZRNG02UW9tamJZVGN1YlJDTmVNdGFLM0RJZ0tpMDUyY0hQTjU5MnpHdEc3bU91ZE8tRGFDb05jXzJYczktc240R2pYV2JRcTU4VU1mZUYwanljd1Q5VWtwRVRmY256RjFvOVVvN3Nv0gHWAUFVX3lxTE03Vzk1d0RQS1ZpZVlIRHJkQkE0QzlENlZIUTU4VlpyN1dXa1MwRk5DbGpCRGNfV0xXODJNVWthRGlES2pmTm8xeHNvcXJCSTI5Z0pCdE5LNldVTkdZM1lwT0hpOVRzQXdNR1piY2I4X292WkhDdHlTMklaNjF3ellSWmlqUE9mdXBIX1FzU01ibS1sUkdkcHNWX3Atak01R3RaSXZTdHJ5THFLSHJhRlNkR1ZTQW40dWJDT0ZLQ2VpWlJvYld6M0tKb1I5OElwdGs0cm1kYUE?oc=5> .
+
+noticia:VALE3-7e7417ed65d3 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Lucro ;
+    tcc:sentimento "Negativo"^^xsd:string ;
+    schema:about emp:VALE3 ;
+    schema:datePublished "2026-10-29"^^xsd:date ;
+    schema:name "Lucro líquido da Vale (VALE3) cai 53% no 3T26, para US$ 1,25 bilhão, abaixo das expectativas do mercado"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMizAFBVV95cUxQLV95dFJycUNmZjNFT3FFbkJGX0JSQ0RLZHFxRDVEaEliTDJHcFd3N1dqcFhWcGZWRzF0V19CZ2gxZF9DR3M2UHJXWjZaR3d2M19nbllWZVNYRDQ3bXphNGhwNkpvVE9TNmZlLXFuS0h4dmlQaVZINEdHWnp2SGxPdEdZQ19HY24tWXZrVjhUYkdkNGpLVWZXRVczNEI2aTZfZE9EQk1vMFVKd0FRS0ltZXJXZVEwLUpYOXNDZUlodVJTUzBqTzF6cFdSdE4?oc=5> .
+
+noticia:VALE3-94ac643a76b2 a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:VALE3 ;
+    schema:datePublished "2026-12-21"^^xsd:date ;
+    schema:name "O que esperar da Vale (VALE3) em 2027?"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMif0FVX3lxTE1uenU0ZDRDaTJNN0E2RnZxeXh5UU9sMEVWOVE3cVhkMmpzSmdVbE5jYUtLbnJKdWVRWVEyOWFnSFBTazR0TDFsY1FiYlZFUlBVNG5aR2c4eFdPTEZfR085RzMtdldJNGlnN19YZjA2Y1djVUJFcVRKRTRpUnVLMU3SAYQBQVVfeXFMTVVkemhPekZoMEMxYmJUSjRDQ3ZFNXg4MXRMT1IzbVpzZmtJZno4TWF4TDRXdGkyTnpUUXBfM0VhRHBVb195LUtoX1EzQ3pfd3JBaV9wLWFiQTZkS3hfVDl0Smh5YktYTFBBYmpCUi00NnB3T1RkTUdJQm13Y2d2Xy1WckVo?oc=5> .
+
+noticia:VALE3-997910e7130f a schema:NewsArticle ;
+    tcc:sentimento "Negativo"^^xsd:string ;
+    schema:about emp:VALE3 ;
+    schema:datePublished "2026-12-02"^^xsd:date ;
+    schema:name "Vale (VALE3) | Flash: Guidance do Vale Day Abaixo do Anterior; Negativo"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMivgFBVV95cUxPSWNWbXlidUZ4eVZ4cnBhYUhub1BBQjZjU3MyUHgyaWhXQkR5QThkNkFyd1pDWnZBekZNMDQ5S2ZnRmhBRFZsYVFjMzZQZHJXMnRsNGZXUDJjZHBIaXhsMmdBeDhqd0RhcFQzVGlSaTI0MlJyY0g5aGhSeXJuRDFScEhJSllVZ0g5SFRqVjVzby05aUFNdzJ3eDl6ZDZzam9ZNmtwNlI0MDFMRTFaRmU4T3JYNmNITHJzZlNxWmd3?oc=5> .
+
+noticia:VALE3-a5d6ac1e7e36 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Lucro ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:VALE3 ;
+    schema:datePublished "2026-10-30"^^xsd:date ;
+    schema:name "Vale (VALE3): lucro tomba, mas ação salta a R$ 62; é hora de comprar?"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMi3AFBVV95cUxQT2IzVXVFMWFTSFp5NzVQMXJpdk80YUtKOTlYUXVIei1lUFpOazdScGo4Y08ySVNxVjhhMnRST3ZJM2J2SmxzVVJ2M3dpTTZxcUhleFE4d0wyRl9icXFobmRLMUczVmZvcmw5TW1fUVhFSmRNSGJDaUstdUdTNnpWNFVJaWxyVUdKY1F5QW1zc3dodVdLckpuY2NRTWNMYlpZS3gwRmtCTW1tRFVTbEtFd1VtVTFLbUp0LTNKeVJNU2tEUUNsclphT3BaSElDaG80N09sRlpkNEhiYkJD0gHrAUFVX3lxTE9RT0JfUzlJVnFqbG9ON3hIcEFBQ0NWUTVreUgxQXppejBiRl96SzlCSUEwdjVVYjlFMWVhTVAwUzVfbVE3NTM3cmh2Zzh2U084WG9VOGVQN2hQSk13S21lVlZZb1NpcGhEbFZDdTFaZ2JvcUhSYTYyeXZhY3RjbHoyM1JhNVZPM2s2RVotTGRMbXBZVE9MQmN5bHJ2MlVreWtGVmlseVZTS1BpSzk2Wm9RN1BZQ3BvZmtpNnNxM1U4Zm5uX1VGcm1uZGdIVWxMTWNMVVI2eDRkZ3FZdGxvekJmM1lYY1I2T1hpZ28?oc=5> .
+
+noticia:VALE3-be4bcaca4747 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Lucro ;
+    tcc:sentimento "Negativo"^^xsd:string ;
+    schema:about emp:VALE3 ;
+    schema:datePublished "2026-12-23"^^xsd:date ;
+    schema:name "Vale (VALE3): lucro cai 53% e minério pressiona 3T26"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiigFBVV95cUxNOVhEZ2p2UVNHb3g5VkpRbUM5OVhaaHBvVTBOd3U4T0RURFdCODl3Uk1tZWN3NUFSSXNCMy1MU3FMYU8tRXBlckxiT1lQcFlHdVZwN1luTXhBaENBOWlBd3JUcjZYZzNib2s5SHAzMlFta3ZrZk81VU9yaU5QSnhoZ1ZnMEdBS3hURWc?oc=5> .
+
+noticia:VALE3-c0c0fcde0bc8 a schema:NewsArticle ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:VALE3 ;
+    schema:datePublished "2026-12-03"^^xsd:date ;
+    schema:name "Vale em 2027: por que analistas veem alta de até 37% em VALE3, mas pedem paciência ao investidor"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMi5wFBVV95cUxNS2pmbG54Sk5kTlo4b0ZRRzZLcm9mU0NPSVNiRUY4blV3WVY5TmU5eTRtSVlZMFhkWG9IQmlLWXBMaVFPMVNjRlNqZ2tJZDlyZ0hmQ29ZNGZxLVRRaWZ1Y19IQTNpTk5XZnVQZ2VNNzJLdTFrYXVEODdta3FlaDBvemtLVDJaaXBFSS1hQ04xcmNsRU9qNEpiMzAtOUYta3k3cllxN21sU3ZwVENDRE96aHM2czZoS0dHZUJWV292ZmlGcjJFaUgyM0F0NHlfTHNGZGRkajdzZXVOMVFUZzhMc3Y2UDlvWU3SAewBQVVfeXFMTmVycjAxX3JPc091NE0tdWNPNzVkbXRYb2hzdVdhZzZROVpFS2NES3ZWLUd4dWt5QUljZV9lRHFUT2VQOThxR0F1c3JlemlLRjFnanA2cHlRanRydVpqYnpacEY2R3hJaS1sT3VuR3NmTThCb0pqLTBkeHBOZC1YdlhkM0M2YkNRUEphV25uN1Rlc0lmNXlIRG9WSHUweGVUZWtIcUZrSEFiNlBPeURvODR2QWxjc1NXSC1xU0NPZXdEYS1IX0lfNEpKQmE0am9xX3FtUmx2RXZhbkYybXVpMXFNbDVEOFFIaE9KWXc?oc=5> .
+
+noticia:VALE3-cda612b5dda3 a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:VALE3 ;
+    schema:datePublished "2026-11-03"^^xsd:date ;
+    schema:name "Vale (VALE3) | 3T26 Call: Elevamos para COMPRAR; 2027 Espera o Vale Day"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMivgFBVV95cUxNQjRYWFpXNHE4dnVINXpPak16bEVqdnpiMjUzX0dTQ1NPdDFoXzVYb0dYZ2cyT0ZqTmRFTVI4dWR0SHVXQ0JUSm9VdTdFM0pJVzJKekZOQy1RSTMwS2VldjdJZnczRkJvcTQyMWZuMEhEekVIZmd6Q09YenBYTkpQNVo3R3Y2WW1VNXotZ0VPV2dWVndIUjcybENLMEl3cjF2U2xlUC1LdHRZTmdKMEpaa3R1ZGlrYU9sUmNhTFJR?oc=5> .
+
+noticia:VALE3-d3153b1628e4 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Divida ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:VALE3 ;
+    schema:datePublished "2026-09-10"^^xsd:date ;
+    schema:name "Vale pode estrear no mercado de dívida chinês ainda em 2026"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMisAFBVV95cUxOakFWYVRYbS1wQmlKNC1Uc3dkd3l4WE9zLTFxTVcwM0lFbGpYYzlXNEs0MUptVkQ0dWx0YUdTZjBpR3h0MEF3YzVySUJoMlRRdEcxczVKR2RRRHZkNUhBMDhvYTdFSk15T0ZyZkpJNk5XUTYzQU5kS2V5dWpsSjJkVThkcUJsSXhjZy1vZnhaWGZRZ1hyVk1BWHJsQXI3ZEZtcVFfdzgxRGRqTTZ4OVV1R9IBvwFBVV95cUxQTElQUHJMY0lNYm90ZzR1TDA3RVlMYWxNUU9QRlQtMmd1MW9Pd0xIQlNaeFBSNWItWjgzYzROVFVJbXJpbjFiX0V3bm1OUms4UGdZTm1mVkhHNnpsNUp6UXN2MVg1SlpBTVJOQTN6UTc2dl8tVU5YRzBxdi02VzA5MWhRTUVKNnNqa2J2cE16NndfS2dfTlZTOWpjLWJiZU52R09OOW5kRW81TjJya3dmWVlTcjdJSWJCcldwWTNTMA?oc=5> .
+
+noticia:VALE3-e5bd26ad346b a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:VALE3 ;
+    schema:datePublished "2026-09-22"^^xsd:date ;
+    schema:name "Vale (VALE3) pagará R$ 512,1 milhões a investidores de renda fixa ainda em 2026"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMivgFBVV95cUxQbmZ4bnVXMV9aUV9DVk5YZ2tYR1laQzdQejNQa21KY1l1SnAtelBoWXVBeEU5M04yczY4VjVZWjhDR1drQ3pJbElBS2NxZ0NPRUFKc0I3MjU0UWVxODZXdmlWeXVSNVVtZGdNVUNySUdnNDVxMDc5b25wSm5VUmFmQWNFbW0yZEJBZzh5ZGgwY2tXdlVjcklkR3ZtaGNDckIta19mbk9oanNYTS0wejZCR3lEeUlCejlhX1NTWmp30gHDAUFVX3lxTE1QaklITDAycTlXNWhickpOLVFZUlplZmtkYnhVd3dMdzBPWmJlUG5EQ0VOSm5YLU1XbUNsWHZOQzJfRUwtN1RwVlJlenhyeVFIM0toMnhLQVNJdXpqWmpKbTgySmc0ZnZ4QnBlWnE1bVRkWGhnMkhtQ0JiMXdiYjNVR2djam9vd014dG4tWDZYc211MHlqbFNHamx2MTdMVTJhS1NRektwX3JxY0x0VnRac3JmMi0wR1J4alFpTUFYRzRxVQ?oc=5> .
+
+noticia:VALE3-ef94fc93f8d6 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Patrimonio ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:VALE3 ;
+    schema:datePublished "2026-12-26"^^xsd:date ;
+    schema:name "Vale (VALE3) vai pagar dividendos em 2027? - Suno"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMibEFVX3lxTE95SnVIclZ0MWhGS2FWZEN5a0dXbjJUUGE1allVcFotY2ZIRk9oSUlRR04wclJ2VFRwZnY0b2daSUZZd0hsOVRDeGppa2xRWl9iZGpVV0VtZi1wX1Uya0JhUkxhVFkxZzJXUlJPV9IBckFVX3lxTE50U19qT0VLT25VQnkxdXEtcEZzeEs4bFRGVFYwVUx5NzZ1Q2lpeHRISWRTWUU1M2dMaHpIMFllWE16Q0xwNDlPTGRNN25xeWg1OExQakwtSk9NMWhXZUczMVEwZVdmWkNwYWI5Q1FuTEVHUQ?oc=5> .
+
+noticia:WEGE3-0f4ede1d3d55 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Divida ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:WEGE3 ;
+    schema:datePublished "2026-11-29"^^xsd:date ;
+    schema:name "Weg obtém financiamento de R$ 817 mi da Finep para nova fábrica de máquinas gigantes"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMi0gFBVV95cUxOZmFNd05zamptcl84MU9JYmFOZHc5SWdJWjJQNzlGYmxNSmFwdjNDT0hHYWNrNnprMUw2M3FEeE5Xd0ZTT01XSW1fV0d2dU4xcFpRQWVBZ0JFRzhyalVhblRhR2FpY0thTDNxRXZab3hIeXpMaU1KQVBydlF6YUs3dHgwR19pVjlNbk9Deng5SG5jQmo2UnlSYklVZjM5ZWd3enhMeGpDdkJub2tWd09jR2ZXRmFlT19QcVlPQTJIZXlzMkxZUjJtSXE4akI0dTRXdGfSAdcBQVVfeXFMT3FhQVhlQkZYYlZWZEc1bThmX21JSmtBUjJGU2NRaTViQzRwS1lRUGg2dE9pcmpEVE82N2UySmVURVpURU1EZjdmYkVvMG41TVVJSk9UQjFsSkZsWV9QaHZUZ0haVGJUSzc0LTExb2ZEcV84TTAyNEU4cVU5ODg0WnliUlg5MUtQaTVLNVJXVlNjc3JZanZqeXFtbzdkazMxWWtLRkJfZU44TWZhdnF1ZXRyWFYtMHV4SklwY3hVR2tGY3ZENXJZWW9kV05Gb3YxV3pwRWI2dVU?oc=5> .
+
+noticia:WEGE3-11f0fb30abff a schema:NewsArticle ;
+    tcc:sentimento "Negativo"^^xsd:string ;
+    schema:about emp:WEGE3 ;
+    schema:datePublished "2026-11-27"^^xsd:date ;
+    schema:name "Alerta Estratégia Radar | Swing Trade Venda Weg (WEGE3) – Stop - 27/11/2026"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMic0FVX3lxTE1BSXd2WjJ1b2V6czVQQXlwSUVUUndoX1Zkd2VheGQ4WVh1NzRSSjZ3VHdVNjlqUDU2RG0ySlFZbjQ4cThVaHBqNjRreWRQVUNaSXFwczJRZ1dFdDBvekRzZm1OUFp4TlRxZnMxTFNrVVpZTkE?oc=5> .
+
+noticia:WEGE3-1728bf4a4a4f a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Lucro ;
+    tcc:sentimento "Negativo"^^xsd:string ;
+    schema:about emp:WEGE3 ;
+    schema:datePublished "2026-07-22"^^xsd:date ;
+    schema:name "WEG tem lucro de R$ 1,56 bilhão no 2º trimestre, queda de 2,1%"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMimAFBVV95cUxPenJmS0liVGQ0dWhSR3g4OUc2UWdHVmdZTnd2cEg2RHdSWFZ2NXVIU2hQdlJzX1NJbmNsRmx5SE03QjZxWEFTa3I5Q1VUcmJKYUpBMTg5RUJlQ183dUQzeDVObDBCMVdzTUxqd1JQM0MtY2cwNkxJQkl3NmVtSDdCdEdUSWYyQ3BGRWc4T2V0NF9Vc2RWTFV5dA?oc=5> .
+
+noticia:WEGE3-3dfeb29db3bf a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:WEGE3 ;
+    schema:datePublished "2026-12-15"^^xsd:date ;
+    schema:name "Fato relevante WEG (WEGE3): quem entra e quem sai do grupo de controle"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMitAFBVV95cUxPR2MwOTAzNk9qSzZVWFY5ZWUzSmRvY0FLUVJkVk5SaXd5TEFZNnRwZ0dZNmNTRkxVV3lzd0dMbTBmNHVhOFFfdFQzaDlGNl9QOFN5UHZGVGxlYkNJUi1udHRZZnNxVmJDVHJVMFV4S05VU3BMUFI5Y3ZPQ2Jla0V3dDFkalpiWmFTQlNzY3dwd19ycURqQnd1N1R4MHlJQnd4NTV0akd2YWYyQXY5dDZ6bk5KTWc?oc=5> .
+
+noticia:WEGE3-3e802adfb48a a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Lucro ;
+    tcc:sentimento "Negativo"^^xsd:string ;
+    schema:about emp:WEGE3 ;
+    schema:datePublished "2026-10-21"^^xsd:date ;
+    schema:name "WEG (WEGE3) tem lucro de R$ 1,67 bilhão no 3º trimestre, abaixo do esperado"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiiwFBVV95cUxQYjc0bHhid2hZOWRBaVZ1MndlYi1SWjB3NlZjRFIxSHdRcFEtVmd1WHRlcDNHQnhWZXM5WVY0ZkdDM3pnWGNfaGZ4eXgzSVJYX3VGZmk5elVLaG8xbmllTXc2STl6ZVlVWW9mYmZEWVUxMW1iczM4dnJKc0pPYUhudzI1TXdzcXoyeDln0gGQAUFVX3lxTE9IREZOeXh0VzltUVNXRUU5T2pMU2J6MlFLUTVtM0syUksyUFY5UW5BeGg0dTFfUkgwaFRxU09VRUxiWC1EcDZGWVl6WE9peWJqWnMtenBEYVlNRVpha0NGZUxNaF9mZUZ2YlMyVWhGYjRFY0wyc09nOEZvbXh5RWxFSVM5ZHljTWlCdjNZQzZ4aQ?oc=5> .
+
+noticia:WEGE3-474cd3e73303 a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:WEGE3 ;
+    schema:datePublished "2026-12-01"^^xsd:date ;
+    schema:name "Conhecida como 'fábrica de bilionários', WEG consegue R$ 817 milhões para erguer nova fábrica de máquinas gigantes no Brasil"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMi7wFBVV95cUxPQjdNTloyMEh3SnlmZU1XTEtTODlHNmNPZXFIRnlYR0ZCNzI0SVBmR2x6YXQ5UGJlS0hqRm5KUGVjd0JWdjFEV1pheDFfaUF6MkJzNUJ2dTVzVFhFc1FfbDJqOExjaVEtaThrdFdUcjZDS2NIMmdjMjdHeTJHamZacVRmVWVwdlVETDRlQkR2bFlsMWFwZTZ6dWVubGdEQi1tRmhPcUhiM3Zfc0FmM3RrX1llTGhDZE45UXV2UGU3OXFibmdQN1l0b1dhcl9wYlNEQS1oNnc3elRCNGcxR2pfRnFzeGhhRW94TDBKQl9Vbw?oc=5> .
+
+noticia:WEGE3-57e53bf16ead a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Lucro ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:WEGE3 ;
+    schema:datePublished "2026-10-21"^^xsd:date ;
+    schema:name "WEG registra lucro de R$ 1,67 bilhão no 3º trimestre, alta de 0,9%"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiwAFBVV95cUxOT251cElJUFFrRG12eEFGeFdXNmtCNWpCWTV3c0RGczFadHJwMFYyQTJpRkIxTkl2OF9pdHUzVVRRSEhKOG5TMGJNVmMySkEzMmJKYnZySmZQNHN2NVMwUEdoNTZGclZJVVR4V19GRGhHRzRmTE5TZlhrS0IyclhvVzFmVUVuZ0pCNUFFaGhsU2ZYUFQ3TXpqdjZ6NDZPVndfeXMxbFgzREtEUG1ZcVVsN3FMX2I5S1B6eC1TVVI4b1E?oc=5> .
+
+noticia:WEGE3-67d220167d04 a schema:NewsArticle ;
+    tcc:sentimento "Negativo"^^xsd:string ;
+    schema:about emp:WEGE3 ;
+    schema:datePublished "2026-12-14"^^xsd:date ;
+    schema:name "Por que comprar WEG (WEGE3) se ela passou ilesa pela queda das ações de IA? Itaú BBA responde"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMixAFBVV95cUxOb3hKOHV2WmtCdXFRNzJsZVM4QlVQNzQ5WVgwbFdzQThEMlhtbWhVdS00TWNUTnpsZ01meUdXX0VUYmY3Y3Bic1JTXzU3M25hN3cwR1pqQlBCQUpSWWpmNHpGeFJDeExVQWlQV0RBb1RPNEpra0UwV1NDNHFXNFdNSktHRmg4cEVuc1kwZnVzenhsQVYyYXI1c2tLMEZWVFVfTVJLVnYyT3N5aXZTVFhGR3h1NGhYREthZkxyMHozSWtKZU92?oc=5> .
+
+noticia:WEGE3-802853c6b383 a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:WEGE3 ;
+    schema:datePublished "2026-12-16"^^xsd:date ;
+    schema:name "WEGE3: WEG S.A. redefine grupo de controle da companhia - Suno"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiekFVX3lxTFBpUUlQSDU5bEViRnhLaVZTZmQ1RlU1d3VMejRnMV9CalB4WmRQaTNkd3hEWG91ZjI0Y0RuNVRGSUFKSHdmcWF0OHFQVWI4dGg0QTNjZmVOWDVydlZHWnY4c0lobHpyaFFSYUxaV0hUaEVrS0VveXFBS05n0gF_QVVfeXFMUFZuR3M1am1Ua1M1ZTFQcFNxd2hDQ1FENVY5cmJiekExUVFVWHE1NXF5cUt5ZEFUQU10al9pY29QZzExOU1JcEZoMWNLcDBSdUFaZGoyNVIydHBMd3o3VUlFUXNxNHFCVE5IOFpzWHZrQTlQbERVTEZ3RVlHRGZNWQ?oc=5> .
+
+noticia:WEGE3-9a008b75d850 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Patrimonio ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:WEGE3 ;
+    schema:datePublished "2026-12-15"^^xsd:date ;
+    schema:name "WEG (WEGE3) anuncia pagamento de R$ 367,5 milhões em JCP; veja quem tem direito"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiqAFBVV95cUxQYmViNEYxc1I4cWRUYzdFU3ZRYUFQY0ZCbEJmTzZHalM1QmM0S3lGOE9ZbzcxTE5oWk9qN0M5OEtQUlVLN2xLRjF3X2lUY25vNHBRU2dQYlZuSnl3cDJwU0QtZ05yUFVvdnV4bzVGU3lmRVFjZnlNNGZjTmZNWGxJb1c3c21rSjJ1aEp2RTdRMlA4VFdqSUJBTnU0S0N3ZENMLW9wTHdkZGg?oc=5> .
+
+noticia:WEGE3-9b59f8bc4741 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Patrimonio ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:WEGE3 ;
+    schema:datePublished "2026-12-22"^^xsd:date ;
+    schema:name "WEG, fábrica de bilionários, anuncia distribuição de \"bolada\" de R$ 367 milhões aos acionistas; veja quando o dinheiro entra na conta"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMi9wFBVV95cUxOQVNiVzRQamNpRzdIRDlXRXQ5ZGpkSjBVR0QtUnZyTnMyTmJBSGNyYXp5eldnWDFRQ0tmOG9xc2pyMUFDQkl4QVg5UEdtX3VUellMZE51MVVBYjdnaWpqR0VSeldZM19DQXg4Y3diM09zdVR5c1J5dHJzUVVwQWZzRjZjc1hDbVJSczZZRXREaWdjZzlFT2NIYU9hbXFIZ00yUzZCZTV6aHlHNVFlbkQwR182WmJfYUR4bWZzRUh4NHh6VnFtc19wOXFRWTRIS1pmNUJEdTVFMkFLckQ0VGJRdzRsc0ltVUFHSnJEVFNyMm9HS2hvX01N?oc=5> .
+
+noticia:WEGE3-a066dc4dc5b7 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Lucro ;
+    tcc:sentimento "Negativo"^^xsd:string ;
+    schema:about emp:WEGE3 ;
+    schema:datePublished "2026-10-21"^^xsd:date ;
+    schema:name "WEG fatura mais, mas lucro fica estável no 3º tri com pressão do dólar e de tarifas"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiuAFBVV95cUxQRno2d3NUMndvVUNHSXZhaEYwY0FvX1VtYnFXVVVIcnJHRG5XQVhPRGw0Y3lvb2VyejktZ1U0d0xaT2tabTR4QnhkRTFCbGVwbGUtQ0I4enRBM2hUQ0k2V3RSSUU1d2Y4akZWbXBaT3Z6Tm9XYTZxaFZsU2IzQnV6LXNKc242TkE5dmtDOHc5WklkMnNkejhrVkpCb1l5WWZDbUJ1NGZia3lZbGxnNUFWN1M4YV9iTG1m?oc=5> .
+
+noticia:WEGE3-a667ea4b82c3 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Lucro ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:WEGE3 ;
+    schema:datePublished "2026-10-21"^^xsd:date ;
+    schema:name "Lucro da WEG Sobe 0,9% no 3º Tri Apoiado por Mercado Externo"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMipAFBVV95cUxQbzBBNkd2cmlBbUFDazNwRTFmUlB5XzZ2dWFBZHRrNlFrRm41S210MVdRVjRoNTB3UndrcFluR1l1SFZvZU5ncGphSWpjMVA0YXdvQU1neENXblV2aEhkR1lodmFQT0prQWFUMVg4RnNDbi0tYUdWYmtGbGdGVjg5OW01QU1GbjZSODlvY0FEeDFiem11U2RPM0xqYWJyLVhpWVBXbA?oc=5> .
+
+noticia:WEGE3-a842dc56eef5 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Divida,
+        conceito:Patrimonio ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:WEGE3 ;
+    schema:datePublished "2026-12-16"^^xsd:date ;
+    schema:name "Americanas negocia dívida de R$ 7,5 bilhões, e quatro empresas aprovam R$ 1,02 bilhão em proventos"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMihAFBVV95cUxNQlFvQ0djaG0xdVpRNVhTZ2lMOGw0WFVsTGRWTVB5Q1V5OFlYZlRocUY0OElHV1JUZjktVkFHdnBXUlVsZC1lMGIwZTdQNlVxVzNDWDM0Si1WVENlVFVyNk5CdzVoRGFmXzFmaEltYXNnN2VCQ3hiZ2NLMXB2d2xEdUplT3A?oc=5> .
+
+noticia:WEGE3-a9fa750d4f46 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Lucro ;
+    tcc:sentimento "Positivo"^^xsd:string ;
+    schema:about emp:WEGE3 ;
+    schema:datePublished "2026-10-21"^^xsd:date ;
+    schema:name "Lucro da WEG (WEGE3) sobe 1% no terceiro trimestre, para R$ 1,7 bilhão"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMi8gFBVV95cUxOYjZhUlNnZlZ6cFRnQjBHYW1TcUJnR2tJNjdDVVNnQTBHbHpVU1BiVW4yOW54QUMwb0l0NGZ0TFZiWDJMMjdkdHIza3RaRkxsejE1TnN4ek1GNERaUm1DdjFnSUN1VXpEcndzcFNRRDNxVnhYc2o4SkZsNnY2NGdVa2FvMk9XblBXNXRTeEZ6Zjd3WDRhWWxSQnpFV0pwNnFCVUtROGxlUmFpNFdXbjI2SDg1UllNaVdETExUdzU4VnRfMnA5ejVXWk9xS2JUWmJFRWY5ejJWbHBoUVNpUG9POGJnX2tORUxxRXZnbWVORkg4d9IBgAJBVV95cUxNV1ZwVEdVZmMzOThZZFlieFdsbE13WURqZnBnc2VDc0NnaGp4RVFpaFhLM3NPMDFvRjhVVVdQWmZWeDJJZzAzQnF0b2xSYkVtZ1FZNFhEazJYOV9neVZrMnlpeXZwR0hTWFVHWVBCR0twN3ltamN4QjNkcDBKemR5NWFsZmp1a2kwMW5NN0QycjJWQkZnNXNrNElvNllzb1RUR05ubndDVlc0WmtfTllFNUU1cnNmU2xQb1lTdzFnMkhCUUVqS1BBU0JwSngyWUxxX3BtRGk2OWR3RVRQS2NodktrdkFaalpJbGdaRWoxUmZwTnNmYjJGUzFUWHRtRE1I?oc=5> .
+
+noticia:WEGE3-b8270a93fad1 a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:WEGE3 ;
+    schema:datePublished "2026-11-25"^^xsd:date ;
+    schema:name "WEG se posiciona como protagonista do 1º leilão de baterias do Brasil"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMie0FVX3lxTFB0RjJxUFF2SFlaX0lrSmY3S3hwTno4VjVHQmVKWEtXR19XbWpPQWJCLWVSbmo1akRGM09sZlJNcGVyTUhJYzF4bmozMFRTSzFNQ1o5WkFRNWZKVjk3TTFZLTgzR1FkV2JpX0VOZ19BNGtiMDE1VENsX3hXQQ?oc=5> .
+
+noticia:WEGE3-b92311c02964 a schema:NewsArticle ;
+    tcc:abordaConceito conceito:Patrimonio ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:WEGE3 ;
+    schema:datePublished "2026-12-15"^^xsd:date ;
+    schema:name "WEG (WEGE3) pagará R$ 367,5 milhões em JCP; veja datas"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMimwFBVV95cUxPT3hveGRkODVfdXh1Q3RlN0hBZ1VraUF1WFlselBLUVNYRTkyb0Y3dm8yUkE4Q3lUY2pnd3BoWG1UZS1DQlVSQ1h0NDlPNkFPRHdZLWVVTVp3WHZ2ek5OdTMyVFVpS3V0ampXdGlOaEdrbHNoT051YXREOFpyZndqQzNaUnlFeW9vNGVEMDMwWXJmZHdkX3FGUkEyMNIBoAFBVV95cUxQWmtRc1BFbHJocGZfcTdFdW5sUnVIMHg3b3ZrVFVMRzE3d2pPUm91YnI0Z1RCOWZBckFVemZQVnpqZkItUTFsNktDTDBRVVB4M3RjeS1NZWF4QS04dWlYa3FraDlkYVZ6QlBFaGZ5T1NmX2JFY0FCYkppaHBDUkp6clZQcWtGZV82SDhfUjVpeW12VVByUFdfalp5eV9IUjBq?oc=5> .
+
+noticia:WEGE3-d34d900e15d2 a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:WEGE3 ;
+    schema:datePublished "2026-12-16"^^xsd:date ;
+    schema:name "WEG (WEGE3) Reorganiza Grupo de Controle após Saída de Familiares dos Fundadores"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMitgFBVV95cUxPejJXN3dkSzJ1V1JmTnl2cHhYQlM3WUx5SVhxVTRjaURFQnVUNUJVc0QtOFlRV3FPN0lETG1PM1V5MWVDVE9RWnFSamlzMlJSSUUwb0JDOWZRcU9IbGQyX3d6THFoVjMtRFAxeWJiUDFjaDRlVXd3NEVrb3B3S1piVFZ0RjR1Q0s1S2FLcVBvdWRPWm9UbmZxSnRuOGNwTGZkU2Y4d3VwSDZ2alY4SWxDazZkQnBmUQ?oc=5> .
+
+noticia:WEGE3-dbf6252a5185 a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:WEGE3 ;
+    schema:datePublished "2026-12-16"^^xsd:date ;
+    schema:name "Americanas, WEG, Allos, Pague Menos, Brisanet e mais ações para acompanhar hoje"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMitAFBVV95cUxONl9qY1dzUGxyc2gzNzJTS1RmT0NSNllVbjlTaE1uMktOUGRoejY3bndBeEVCVE84VVphbWctamp6TFcxOTF5WmIzM2VMVFIzNnV5ZTBpTXlOaFJVaUc3dDdGTmtzLUhVc1hIZk5oOVVPb0YyQlZxTk5BMHFEMWJnaFdIWW1BeG1jeEIzZXBuRDF2VUVPa0FNN2hmRWhIUkVGeWZodWhHWlZKVmRveWJRM3dhYk7SAboBQVVfeXFMT1oxdkFGVUthb3lKS19oUFVnOGtYbURmTG94QjdOdWw4eVNIaDZwVWFPMlM2dmttQXVaRm1kVXV0VWlmWERoZWFDcndLZnE0cC1GRkI2azU0R1Rwelk3TFZENFB3MVA4SklfT1Q5SXc3YkI4QVlzVncxUG9heDFxbjRtRG16V3ppaXNVSEhwY0tiek5FcUJGS19VZ2VRcno2cFVqd3l0YWFZcC1LS2hrQ0dVcWQzREhHUVZ3?oc=5> .
+
+noticia:WEGE3-e5dcf191b38a a schema:NewsArticle ;
+    tcc:sentimento "Neutro"^^xsd:string ;
+    schema:about emp:WEGE3 ;
+    schema:datePublished "2026-11-26"^^xsd:date ;
+    schema:name "Leilão de baterias pode render R$ 3,4 bilhões à Weg nos próximos dois anos"^^xsd:string ;
+    schema:url <https://news.google.com/rss/articles/CBMiygFBVV95cUxOWVJOLUoydkRIbGZwSWh3M0Nra3NJYVFscFpneDJNUzZJSl96ZVZjVDdIZmJYQ0VVUmlWTm9FNG5WR1VzS1AxMUhJUHE5dE02SlJOYzJycV9QZ0luenZUS0ZoYVdlUjY0ZzRHRlI2UDJnUnBJRG1RSm5zdzZFZzBseXpKNXB3X3R6M0NwOUotTDFvWERocWpuVVlmVGRDcFVWSzQxYzlDU1FpR0NsM2hMVVpmeWg0X3V1R3FMM190dDdLMFd6bm9CZ2pB0gHYAUFVX3lxTFBqOWlCSmkwWno5a3hMaUlkaTdDWENwblNxamVaY1Bwclhxdl9RNjZFY2JKZVUyT1lGQkdfamhIdGlCbkFUSDVHejhRekp4dGswX1UxeDJVOFFKRkU5S0tfRERTMWVfYmlicnY3WHQzRlZjRmkxaGpBa0V1dlIwQ3dVbVFNc095bHo2Q1AwM1BFWlVMRzVIaDNwQzZvNnBtaWRvSV82c2ppSGF0TWM5al9ZLTFCLVBEVzZvampwYXRnajEyM09Ud2lDYjJRRFFiWXZrZzlhVUo1aw?oc=5> .
+

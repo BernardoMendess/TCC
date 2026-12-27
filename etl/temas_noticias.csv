@@ -1,0 +1,64 @@
+conceito,termo,tipo_match,observacao
+Divida,divida,token,Termo direto de endividamento
+Divida,dividas,token,Plural de divida
+Divida,endividamento,token,Nivel de divida corporativa
+Divida,debenture,token,Titulo de divida corporativa
+Divida,debentures,token,Titulos de divida corporativa
+Divida,emprestimo,token,Passivo de emprestimos
+Divida,emprestimos,token,Passivo de emprestimos
+Divida,financiamento,token,Passivo de financiamentos
+Divida,financiamentos,token,Passivo de financiamentos
+Divida,alavancagem,token,Razao divida/EBITDA ou divida/PL
+Divida,desalavancagem,token,Reducao da alavancagem financeira
+Divida,arrendamento,token,Arrendamento mercantil (IFRS 16)
+Divida,arrendamentos,token,Arrendamentos mercantis (IFRS 16)
+Divida,captacao,token,Captacao de recursos de terceiros
+Divida,captacoes,token,Captacoes financeiras
+Divida,rating,token,Classificacao de risco de credito
+Divida,nota de credito,bigrama,Rating de credito
+Divida,emissao de titulos,bigrama,Captacao via mercado de divida
+Divida,bonds,token,Titulos de divida no exterior
+Divida,inadimplencia,token,Risco de credito e atraso de dividas
+Divida,calote,token,Default de obrigacoes financeiras
+Divida,passivo financeiro,bigrama,Obrigacoes financeiras
+Lucro,lucro,token,Lucro liquido ou operacional
+Lucro,lucros,token,Plural de lucro
+Lucro,lucra,token,Flexao verbal de lucro
+Lucro,lucrou,token,Flexao verbal de lucro
+Lucro,prejuizo,token,Resultado liquido negativo
+Lucro,prejuizos,token,Plural de prejuizo
+Lucro,resultado,token,Resultado trimestral ou anual
+Lucro,resultados,token,Divulgacao de resultados
+Lucro,ebitda,token,Lucro operacional antes de juros/impostos/depreciacao
+Lucro,balanco,token,Divulgacao de demonstrativos financeiros
+Lucro,balancos,token,Temporada de balancos
+Lucro,rentabilidade,token,Retorno financeiro
+Lucro,margem liquida,bigrama,Indicador de lucratividade
+Lucro,margem ebitda,bigrama,Indicador de margem operacional
+Lucro,lucro liquido,bigrama,Indicador principal da DRE
+Lucro,resultado liquido,bigrama,Indicador principal da DRE
+Receita,receita,token,Receita operacional ou financeira
+Receita,receitas,token,Plural de receita
+Receita,faturamento,token,Sinonimo usual de receita
+Receita,vendas,token,Receita de venda de bens e servicos
+Receita,receita liquida,bigrama,Receita operacional liquida (3.01)
+Receita,receita operacional,bigrama,Receita operacional liquida
+Receita,intermediacao financeira,bigrama,Receita bancaria principal (3.01)
+Receita,exportacao,token,Vendas ao mercado externo
+Receita,exportacoes,token,Vendas ao mercado externo
+Receita,producao,token,Volume operacional que impulsiona receita
+Receita,embarques,token,Volume vendido/embarcado (mineracao/industria)
+Receita,carteira de credito,bigrama,Base geradora de receitas bancarias
+Patrimonio,patrimonio,token,Patrimonio liquido ou valor patrimonial
+Patrimonio,patrimonio liquido,bigrama,Conta ShareholdersEquity
+Patrimonio,dividendo,token,Distribuicao a partir de lucros/reservas do PL
+Patrimonio,dividendos,token,Distribuicao aos acionistas
+Patrimonio,jcp,token,Juros sobre capital proprio
+Patrimonio,proventos,token,Remuneracao ao acionista
+Patrimonio,recompra,token,Programa de recompra de acoes em tesouraria
+Patrimonio,recompra de acoes,bigrama,Programa de recompra de acoes
+Patrimonio,capital social,bigrama,Componente do patrimonio liquido
+Patrimonio,aumento de capital,bigrama,Alteracao no patrimonio liquido
+Patrimonio,acionistas,token,Detentores do patrimonio liquido
+Patrimonio,roe,token,Retorno sobre o patrimonio liquido
+Patrimonio,valor patrimonial,bigrama,Valor contabil do patrimonio
