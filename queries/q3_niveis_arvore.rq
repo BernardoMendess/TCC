@@ -1,0 +1,47 @@
+# =============================================================================
+# Q3-NIVEIS — Distribuição de contas por nível de profundidade usando `tcc:subContaDe*`
+# Pergunta:     Quantas contas existem em cada nível da árvore sob uma raiz (incluindo a própria raiz no nível 0)?
+# Conceito:     Contraste de property paths `*` (zero ou mais passos, inclui raiz) × `+` (um ou mais passos) + agrupamento por profundidade
+# Endpoint:     /financas/sparql (funciona também offline em RDFLib)
+# Parâmetros:   ?empresa (emp:TICKER), ?periodo ("AAAA-QN"), ?codigoRaiz (padrão "2" = Passivo Total)
+# Saída:        ?empresa ?periodo ?codigoRaiz ?profundidade ?qtdContas (nível 0 = própria raiz até nível máximo da árvore)
+# Esperado:     Para WEGE3 2025-Q3 raiz "2" (Passivo Total): níveis 0 a 4 (5 camadas reais), com 1 conta no nível 0 (a própria raiz). Para raiz "2.01.04": nível 0 (1), nível 1 (3), nível 2 (2) -> total 6 vs 5 em Q3 (`+`).
+# Armadilhas:   O bloco OPTIONAL para ?intermediario é essencial para que a própria raiz (?conta = ?raiz) contabilize COUNT = 0 em vez de ser descartada.
+# Referências:  docs/decisoes.md D3 · docs/notas-cvm.md · guia-tcc/fases/fase-3-queries-sparql.md
+# =============================================================================
+
+PREFIX tcc: <http://tcc.br/onto#>
+PREFIX emp: <http://tcc.br/id/empresa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?empresa ?periodo ?codigoRaiz ?profundidade (COUNT(DISTINCT ?conta) AS ?qtdContas)
+WHERE {
+  # Subconsulta 1: calcula a profundidade (0..N) de cada conta sob ?raiz via `tcc:subContaDe*`
+  {
+    SELECT ?empresa ?periodo ?codigoRaiz ?conta
+           (COUNT(DISTINCT ?intermediario) AS ?profundidade)
+    WHERE {
+      # >>> PARAMS
+      VALUES ?empresa { emp:WEGE3 }
+      VALUES ?periodo { "2025-Q3"^^xsd:string }
+      VALUES ?codigoRaiz { "2"^^xsd:string }
+      # <<< PARAMS
+
+      ?raiz tcc:daEmpresa ?empresa ;
+            tcc:periodoReferencia ?periodo ;
+            tcc:codigoContaCVM ?codigoRaiz .
+
+      # Property path `*` (zero ou mais saltos): inclui a própria raiz (profundidade 0)
+      ?conta tcc:subContaDe* ?raiz .
+
+      # Conta os saltos acima de ?conta até chegar abaixo de ?raiz (vazio => 0 para a própria raiz)
+      OPTIONAL {
+        ?conta tcc:subContaDe* ?intermediario .
+        ?intermediario tcc:subContaDe+ ?raiz .
+      }
+    }
+    GROUP BY ?empresa ?periodo ?codigoRaiz ?conta
+  }
+}
+GROUP BY ?empresa ?periodo ?codigoRaiz ?profundidade
+ORDER BY ?profundidade

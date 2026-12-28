@@ -1,0 +1,71 @@
+# =============================================================================
+# Q1' — Dívida bruta via property path sem reasoner (Plano B / contraste D4)
+# Pergunta:     É possível obter exatamente a mesma tabela de Q1 consultando o dataset bruto (/financas-raw) sem reasoner OWL?
+# Conceito:     Inferência taxonômica em tempo de consulta via property path (rdf:type/rdfs:subClassOf*) — Hipótese H4
+# Endpoint:     /financas-raw/sparql (TDB2 bruto sem OWLMicroFBRuleReasoner; lê <urn:x-arq:UnionGraph>)
+# Parâmetros:   ?empresa (emp:TICKER), ?periodo ("AAAA-QN") — editáveis no bloco PARAMS
+# Saída:        Idêntica à Q1: 1 linha por empresa × período com ?empresa ?periodo ?qtdInstrumentosDivida ?dividaBruta ?patrimonioLiquido ?receita ?lucroLiquido
+# Esperado:     40 linhas rigorosamente iguais às de Q1 (diferença 0,00 em todos os indicadores); funciona também offline em RDFLib.
+# Armadilhas:   O grafo padrão de /financas-raw é vazio, exigindo GRAPH <urn:x-arq:UnionGraph> para enxergar ontologia + dados; SUM permanece isolado em subconsulta (A12).
+# Referências:  docs/decisoes.md D4 · docs/ameacas.md A7, A12 · guia-tcc/fases/fase-3-queries-sparql.md
+# =============================================================================
+
+PREFIX tcc:              <http://tcc.br/onto#>
+PREFIX emp:              <http://tcc.br/id/empresa/>
+PREFIX rdf:              <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:             <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:              <http://www.w3.org/2001/XMLSchema#>
+PREFIX fibo-fbc-fi-fi:   <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/>
+PREFIX fibo-fnd-oac-own: <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/>
+
+SELECT DISTINCT ?empresa ?periodo ?qtdInstrumentosDivida ?dividaBruta
+                ?patrimonioLiquido ?receita ?lucroLiquido
+WHERE {
+  # >>> PARAMS
+  VALUES ?empresa { emp:PETR4 emp:VALE3 emp:WEGE3 emp:ITUB4 emp:BBAS3 }
+  VALUES ?periodo { "2024-Q1"^^xsd:string "2024-Q2"^^xsd:string "2024-Q3"^^xsd:string "2024-Q4"^^xsd:string "2025-Q1"^^xsd:string "2025-Q2"^^xsd:string "2025-Q3"^^xsd:string "2025-Q4"^^xsd:string }
+  # <<< PARAMS
+
+  # União de todos os Named Graphs no TDB2 bruto (ontologia + empresas + trimestres)
+  GRAPH <urn:x-arq:UnionGraph> {
+    # Substitui a inferência de fibo-fnd-oac-own:Income pelo caminho rdf:type/rdfs:subClassOf*
+    ?lancLucro rdf:type/rdfs:subClassOf* fibo-fnd-oac-own:Income ;
+               tcc:daEmpresa ?empresa ;
+               tcc:periodoReferencia ?periodo ;
+               tcc:valorMonetario ?lucroLiquido .
+
+    # Subconsulta isolada (A12) substituindo a inferência de DebtInstrument por property path
+    OPTIONAL {
+      SELECT ?empresa ?periodo
+             (SUM(?valorDiv) AS ?dividaBruta)
+             (COUNT(DISTINCT ?lancDiv) AS ?qtdDiv)
+      WHERE {
+        GRAPH <urn:x-arq:UnionGraph> {
+          ?lancDiv rdf:type/rdfs:subClassOf* fibo-fbc-fi-fi:DebtInstrument ;
+                   tcc:daEmpresa ?empresa ;
+                   tcc:periodoReferencia ?periodo ;
+                   tcc:valorMonetario ?valorDiv .
+        }
+      }
+      GROUP BY ?empresa ?periodo
+    }
+    BIND(COALESCE(?qtdDiv, 0) AS ?qtdInstrumentosDivida)
+
+    # Patrimônio Líquido (usa subClassOf* para simetria semântica com a hierarquia FIBO)
+    OPTIONAL {
+      ?lancPL rdf:type/rdfs:subClassOf* fibo-fnd-oac-own:ShareholdersEquity ;
+              tcc:daEmpresa ?empresa ;
+              tcc:periodoReferencia ?periodo ;
+              tcc:valorMonetario ?patrimonioLiquido .
+    }
+
+    # Receita consolidada
+    OPTIONAL {
+      ?lancRec rdf:type/rdfs:subClassOf* tcc:Revenue ;
+               tcc:daEmpresa ?empresa ;
+               tcc:periodoReferencia ?periodo ;
+               tcc:valorMonetario ?receita .
+    }
+  }
+}
+ORDER BY ?empresa ?periodo

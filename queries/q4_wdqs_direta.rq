@@ -1,0 +1,65 @@
+# =============================================================================
+# Q4-WDQS — Consulta direta no Wikidata Query Service (passo 1 da validação da Q4)
+# Pergunta:     Quais são a sede (P159), o setor (P452), o CEO (P169) e as subsidiárias (P355) das 5 companhias diretamente na Wikidata?
+# Conceito:     Consulta direta ao endpoint público WDQS com `OPTIONAL` e fallback de idioma (`pt` -> `en`) antes da federação `SERVICE`
+# Endpoint:     https://query.wikidata.org/sparql (colável diretamente na interface web do WDQS)
+# Parâmetros:   Nenhum (lista fixa dos 5 Q-IDs verificados no Bloco 0)
+# Saída:        1 linha por Q-ID: ?wd ?rotulo ?sedes ?setores ?ceos ?subsidiarias
+# Esperado:     5 linhas (Q210047, Q583268, Q634794, Q1424293, Q610817); sede e setor preenchidos para todas; CEO vazio nas 5 (comprova necessidade de OPTIONAL).
+# Armadilhas:   Enviar User-Agent identificável e respeitar HTTP 429 / Retry-After do WDQS (A5); IRIs de entidades usam `http://` (nunca `https://`).
+# Referências:  docs/decisoes.md §5, D8 · docs/ameacas.md A5, A6 · guia-tcc/temas/07-wikidata-e-federacao.md
+# =============================================================================
+
+PREFIX wd:   <http://www.wikidata.org/entity/>
+PREFIX wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?wd
+       (SAMPLE(?rotuloResolvido) AS ?rotulo)
+       (GROUP_CONCAT(DISTINCT STR(?sedeNome); separator=", ") AS ?sedes)
+       (GROUP_CONCAT(DISTINCT STR(?setorNome); separator=", ") AS ?setores)
+       (GROUP_CONCAT(DISTINCT STR(?ceoNome); separator=", ") AS ?ceos)
+       (GROUP_CONCAT(DISTINCT STR(?subNome); separator=", ") AS ?subsidiarias)
+WHERE {
+  # Os 5 Q-IDs verificados no Bloco 0 (WEG = Q634794, Petrobras = Q210047)
+  VALUES ?wd { wd:Q210047 wd:Q583268 wd:Q634794 wd:Q1424293 wd:Q610817 }
+
+  OPTIONAL { ?wd rdfs:label ?wdPt . FILTER(LANG(?wdPt) = "pt") }
+  OPTIONAL { ?wd rdfs:label ?wdEn . FILTER(LANG(?wdEn) = "en") }
+
+  # Sede (headquarters location — P159)
+  OPTIONAL {
+    ?wd wdt:P159 ?sede .
+    OPTIONAL { ?sede rdfs:label ?sedePt . FILTER(LANG(?sedePt) = "pt") }
+    OPTIONAL { ?sede rdfs:label ?sedeEn . FILTER(LANG(?sedeEn) = "en") }
+  }
+
+  # Setor / indústria (industry — P452)
+  OPTIONAL {
+    ?wd wdt:P452 ?setor .
+    OPTIONAL { ?setor rdfs:label ?setorPt . FILTER(LANG(?setorPt) = "pt") }
+    OPTIONAL { ?setor rdfs:label ?setorEn . FILTER(LANG(?setorEn) = "en") }
+  }
+
+  # Diretor executivo (CEO — P169; geralmente ausente em empresas brasileiras na Wikidata)
+  OPTIONAL {
+    ?wd wdt:P169 ?ceo .
+    OPTIONAL { ?ceo rdfs:label ?ceoPt . FILTER(LANG(?ceoPt) = "pt") }
+    OPTIONAL { ?ceo rdfs:label ?ceoEn . FILTER(LANG(?ceoEn) = "en") }
+  }
+
+  # Subsidiárias diretas (has subsidiary — P355)
+  OPTIONAL {
+    ?wd wdt:P355 ?sub .
+    OPTIONAL { ?sub rdfs:label ?subPt . FILTER(LANG(?subPt) = "pt") }
+    OPTIONAL { ?sub rdfs:label ?subEn . FILTER(LANG(?subEn) = "en") }
+  }
+
+  BIND(COALESCE(?wdPt, ?wdEn) AS ?rotuloResolvido)
+  BIND(COALESCE(?sedePt, ?sedeEn) AS ?sedeNome)
+  BIND(COALESCE(?setorPt, ?setorEn) AS ?setorNome)
+  BIND(COALESCE(?ceoPt, ?ceoEn) AS ?ceoNome)
+  BIND(COALESCE(?subPt, ?subEn) AS ?subNome)
+}
+GROUP BY ?wd
+ORDER BY ?wd

@@ -1,0 +1,64 @@
+# =============================================================================
+# Q4-OFFLINE — Contingência sem rede lendo o snapshot local da Wikidata (Plano B D8)
+# Pergunta:     Como responder exatamente à Q4 caso o WDQS esteja indisponível ou em HTTP 429 durante a demonstração?
+# Conceito:     Resiliência de Linked Data via snapshot local (`out/wikidata-snapshot.ttl`) mantendo os mesmos padrões de grafo da Q4 sem `SERVICE`
+# Endpoint:     /financas/sparql (requer `python -m etl.load_fuseki --graphs wikidata-snapshot`; funciona também offline via RDFLib)
+# Parâmetros:   ?empresa (emp:TICKER) — bloco PARAMS (padrão: as 5 companhias da B3)
+# Saída:        Idêntica à `q4_federada_wikidata.rq`: ?empresa ?nomeLocal ?codigoCVM ?wd ?sedes ?setores ?ceos ?subsidiarias
+# Esperado:     5 linhas rigorosamente equivalentes à resposta ao vivo da Q4 na data de captura do snapshot.
+# Armadilhas:   Sem carregar `graph:wikidata-snapshot` no Fuseki, as colunas externas retornam vazias (por causa dos OPTIONALs); após o teste, remover com `load_fuseki --delete-graphs wikidata-snapshot` para manter os 11 grafos padrão.
+# Referências:  docs/decisoes.md D8 · docs/ameacas.md A5 · out/wikidata-snapshot.ttl
+# =============================================================================
+
+PREFIX tcc:    <http://tcc.br/onto#>
+PREFIX emp:    <http://tcc.br/id/empresa/>
+PREFIX owl:    <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX wdt:    <http://www.wikidata.org/prop/direct/>
+
+SELECT ?empresa ?nomeLocal ?codigoCVM ?wd
+       (GROUP_CONCAT(DISTINCT STR(?sedeNome); separator=", ") AS ?sedes)
+       (GROUP_CONCAT(DISTINCT STR(?setorNome); separator=", ") AS ?setores)
+       (GROUP_CONCAT(DISTINCT STR(?ceoNome); separator=", ") AS ?ceos)
+       (GROUP_CONCAT(DISTINCT STR(?subNome); separator=", ") AS ?subsidiarias)
+WHERE {
+  # >>> PARAMS
+  VALUES ?empresa { emp:PETR4 emp:VALE3 emp:WEGE3 emp:ITUB4 emp:BBAS3 }
+  # <<< PARAMS
+
+  # Elo local idêntico ao da Q4 federada
+  ?empresa schema:name ?nomeLocal ;
+           tcc:codigoCVM ?codigoCVM ;
+           owl:sameAs ?wd .
+  FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/entity/"))
+
+  # Mesmos padrões OPTIONAL da Q4, mas consultados localmente no snapshot (sem bloco SERVICE)
+  OPTIONAL {
+    ?wd wdt:P159 ?sede .
+    OPTIONAL { ?sede rdfs:label ?sedePt . FILTER(LANG(?sedePt) = "pt") }
+    OPTIONAL { ?sede rdfs:label ?sedeEn . FILTER(LANG(?sedeEn) = "en") }
+  }
+  OPTIONAL {
+    ?wd wdt:P452 ?setor .
+    OPTIONAL { ?setor rdfs:label ?setorPt . FILTER(LANG(?setorPt) = "pt") }
+    OPTIONAL { ?setor rdfs:label ?setorEn . FILTER(LANG(?setorEn) = "en") }
+  }
+  OPTIONAL {
+    ?wd wdt:P169 ?ceo .
+    OPTIONAL { ?ceo rdfs:label ?ceoPt . FILTER(LANG(?ceoPt) = "pt") }
+    OPTIONAL { ?ceo rdfs:label ?ceoEn . FILTER(LANG(?ceoEn) = "en") }
+  }
+  OPTIONAL {
+    ?wd wdt:P355 ?sub .
+    OPTIONAL { ?sub rdfs:label ?subPt . FILTER(LANG(?subPt) = "pt") }
+    OPTIONAL { ?sub rdfs:label ?subEn . FILTER(LANG(?subEn) = "en") }
+  }
+
+  BIND(COALESCE(?sedePt, ?sedeEn) AS ?sedeNome)
+  BIND(COALESCE(?setorPt, ?setorEn) AS ?setorNome)
+  BIND(COALESCE(?ceoPt, ?ceoEn) AS ?ceoNome)
+  BIND(COALESCE(?subPt, ?subEn) AS ?subNome)
+}
+GROUP BY ?empresa ?nomeLocal ?codigoCVM ?wd
+ORDER BY ?empresa

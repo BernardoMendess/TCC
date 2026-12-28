@@ -1,0 +1,69 @@
+# =============================================================================
+# Q4 — Consulta federada local + Wikidata (`owl:sameAs` + `SERVICE` + `OPTIONAL`)
+# Pergunta:     Onde fica a sede, qual o setor, quem é o CEO e quais as subsidiárias de cada empresa local enriquecida via Wikidata?
+# Conceito:     Federação SPARQL 1.1 (`SERVICE`) com bind join a partir de `owl:sameAs` + `OPTIONAL` defensivo para dados incompletos
+# Endpoint:     /financas/sparql (resolve empresas locais no Fuseki e federa com https://query.wikidata.org/sparql)
+# Parâmetros:   ?empresa (emp:TICKER) — bloco PARAMS (padrão: as 5 companhias da B3)
+# Saída:        1 linha por empresa: ?empresa ?nomeLocal ?codigoCVM ?wd ?sedes ?setores ?ceos ?subsidiarias
+# Esperado:     5 linhas sem filtro; sede e setor presentes para todas as 5; ?ceos vazio nas 5 (comprova necessidade de OPTIONAL); subsidiárias presentes para VALE3, ITUB4 e BBAS3.
+# Armadilhas:   Ligar `?wd` localmente ANTES do bloco `SERVICE` para limitar a subquery remota (bind join); filtrar `http://www.wikidata.org/entity/`; sujeita a HTTP 429 do WDQS (usar cache Redis na Fase 4 e `q4_offline_snapshot.rq` como plano B).
+# Referências:  docs/decisoes.md §5, D8 · docs/ameacas.md A5, A6 · guia-tcc/temas/07-wikidata-e-federacao.md
+# =============================================================================
+
+PREFIX tcc:    <http://tcc.br/onto#>
+PREFIX emp:    <http://tcc.br/id/empresa/>
+PREFIX owl:    <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX wdt:    <http://www.wikidata.org/prop/direct/>
+
+SELECT ?empresa ?nomeLocal ?codigoCVM ?wd
+       (GROUP_CONCAT(DISTINCT STR(?sedeNome); separator=", ") AS ?sedes)
+       (GROUP_CONCAT(DISTINCT STR(?setorNome); separator=", ") AS ?setores)
+       (GROUP_CONCAT(DISTINCT STR(?ceoNome); separator=", ") AS ?ceos)
+       (GROUP_CONCAT(DISTINCT STR(?subNome); separator=", ") AS ?subsidiarias)
+WHERE {
+  # >>> PARAMS
+  VALUES ?empresa { emp:PETR4 emp:VALE3 emp:WEGE3 emp:ITUB4 emp:BBAS3 }
+  # <<< PARAMS
+
+  # 1) Padrão local no Fuseki: identifica nome oficial, código CVM e elo owl:sameAs
+  #    (executar antes do SERVICE garante bind join enxuto com apenas 1..5 entidades)
+  ?empresa schema:name ?nomeLocal ;
+           tcc:codigoCVM ?codigoCVM ;
+           owl:sameAs ?wd .
+  FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/entity/"))
+
+  # 2) Subconsulta federada remota enviada pelo Fuseki 5.6.0 ao WDQS:
+  #    cada propriedade fica em OPTIONAL próprio para não descartar empresas com dados ausentes.
+  SERVICE <https://query.wikidata.org/sparql> {
+    OPTIONAL {
+      ?wd wdt:P159 ?sede .
+      OPTIONAL { ?sede rdfs:label ?sedePt . FILTER(LANG(?sedePt) = "pt") }
+      OPTIONAL { ?sede rdfs:label ?sedeEn . FILTER(LANG(?sedeEn) = "en") }
+    }
+    OPTIONAL {
+      ?wd wdt:P452 ?setor .
+      OPTIONAL { ?setor rdfs:label ?setorPt . FILTER(LANG(?setorPt) = "pt") }
+      OPTIONAL { ?setor rdfs:label ?setorEn . FILTER(LANG(?setorEn) = "en") }
+    }
+    OPTIONAL {
+      ?wd wdt:P169 ?ceo .
+      OPTIONAL { ?ceo rdfs:label ?ceoPt . FILTER(LANG(?ceoPt) = "pt") }
+      OPTIONAL { ?ceo rdfs:label ?ceoEn . FILTER(LANG(?ceoEn) = "en") }
+    }
+    OPTIONAL {
+      ?wd wdt:P355 ?sub .
+      OPTIONAL { ?sub rdfs:label ?subPt . FILTER(LANG(?subPt) = "pt") }
+      OPTIONAL { ?sub rdfs:label ?subEn . FILTER(LANG(?subEn) = "en") }
+    }
+  }
+
+  # Preferência por rótulo em português, com fallback transparente para inglês
+  BIND(COALESCE(?sedePt, ?sedeEn) AS ?sedeNome)
+  BIND(COALESCE(?setorPt, ?setorEn) AS ?setorNome)
+  BIND(COALESCE(?ceoPt, ?ceoEn) AS ?ceoNome)
+  BIND(COALESCE(?subPt, ?subEn) AS ?subNome)
+}
+GROUP BY ?empresa ?nomeLocal ?codigoCVM ?wd
+ORDER BY ?empresa

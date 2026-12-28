@@ -1,0 +1,87 @@
+# =============================================================================
+# Snapshot offline da Wikidata — Plano B de contingência (Decisão D8 / Ameaça A5)
+# Capturado em (UTC): 2026-12-28T00:30:01Z
+# Endpoint origem:    https://query.wikidata.org/sparql
+# Consulta origem:    queries/q4_snapshot_construct.rq
+# Total de triplas:   54
+# Carga sob demanda:  python -m etl.load_fuseki --graphs wikidata-snapshot
+# Remoção pós-teste:  python -m etl.load_fuseki --delete-graphs wikidata-snapshot
+# =============================================================================
+
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix wdt: <http://www.wikidata.org/prop/direct/> .
+
+wd:Q1424293 rdfs:label "Itaú Unibanco"@en,
+        "Itaú Unibanco"@pt ;
+    wdt:P159 wd:Q174 ;
+    wdt:P355 wd:Q5165249 ;
+    wdt:P452 wd:Q57774188,
+        wd:Q806718,
+        wd:Q837171 .
+
+wd:Q210047 rdfs:label "Petrobras"@en,
+        "Petrobras"@pt ;
+    wdt:P159 wd:Q8678 ;
+    wdt:P452 wd:Q21328659,
+        wd:Q862571 .
+
+wd:Q583268 rdfs:label "Vale"@en,
+        "Vale"@pt ;
+    wdt:P159 wd:Q8678 ;
+    wdt:P355 wd:Q30343849 ;
+    wdt:P452 wd:Q44497 .
+
+wd:Q610817 rdfs:label "Bank of Brazil"@en,
+        "Banco do Brasil"@pt ;
+    wdt:P159 wd:Q2844,
+        wd:Q8678 ;
+    wdt:P355 wd:Q28679370 ;
+    wdt:P452 wd:Q57774188,
+        wd:Q806718,
+        wd:Q837171 .
+
+wd:Q634794 rdfs:label "WEG Industries"@en,
+        "WEG Indústrias"@pt ;
+    wdt:P159 wd:Q849584 ;
+    wdt:P452 wd:Q4489420 .
+
+wd:Q174 rdfs:label "São Paulo"@en,
+        "São Paulo"@pt .
+
+wd:Q21328659 rdfs:label "gas industry"@en .
+
+wd:Q2844 rdfs:label "Brasília"@en,
+        "Brasília"@pt .
+
+wd:Q28679370 rdfs:label "Banco do Brasil Americas"@en,
+        "Banco do Brasil Americas"@pt .
+
+wd:Q30343849 rdfs:label "Vale (United Kingdom)"@en .
+
+wd:Q44497 rdfs:label "mining"@en,
+        "mineração"@pt .
+
+wd:Q4489420 rdfs:label "industrial engineering"@en,
+        "engenharia industrial"@pt .
+
+wd:Q5165249 rdfs:label "Continental Bank"@en .
+
+wd:Q849584 rdfs:label "Jaraguá do Sul"@en,
+        "Jaraguá do Sul"@pt .
+
+wd:Q862571 rdfs:label "petroleum industry"@en,
+        "indústria petrolífera"@pt .
+
+wd:Q57774188 rdfs:label "financial sector"@en,
+        "setor financeiro"@pt .
+
+wd:Q806718 rdfs:label "economics of banking"@en,
+        "banca"@pt .
+
+wd:Q837171 rdfs:label "financial services"@en,
+        "serviços financeiros"@pt .
+
+wd:Q8678 rdfs:label "Rio de Janeiro"@en,
+        "Rio de Janeiro"@pt .
+

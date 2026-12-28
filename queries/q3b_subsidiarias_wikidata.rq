@@ -1,0 +1,42 @@
+# =============================================================================
+# Q3b — Bônus exploratório (D3): cadeia de subsidiárias via `wdt:P355+` na Wikidata
+# Pergunta:     Quais subsidiárias (diretas ou indiretas via property path `wdt:P355+`) constam na Wikidata para cada uma das 5 companhias?
+# Conceito:     Property path transitivo (`+`) combinado com consulta federada (`SERVICE`) + `OPTIONAL`
+# Endpoint:     /financas/sparql (federa via SERVICE com https://query.wikidata.org/sparql)
+# Parâmetros:   ?empresa (emp:TICKER) — bloco PARAMS
+# Saída:        ?empresa ?wd ?qtdSubsidiarias ?subsidiarias (1 linha por empresa, preservando empresas sem subsidiárias via OPTIONAL)
+# Esperado:     Cobertura rasa (profundidade <= 1): PETR4 e WEGE3 com 0 subsidiárias; VALE3, ITUB4 e BBAS3 com ~1 subsidiária — justifica empiricamente a Decisão D3.
+# Armadilhas:   Sujeita a rate limit HTTP 429 do WDQS (A5) e incompletude da base externa (A6); executar com espaçamento.
+# Referências:  docs/decisoes.md D3 · docs/ameacas.md A5, A6 · docs/evidencias/bloco-0-validacao-dados.md §1.3
+# =============================================================================
+
+PREFIX emp:  <http://tcc.br/id/empresa/>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT ?empresa ?wd
+       (COUNT(DISTINCT ?sub) AS ?qtdSubsidiarias)
+       (GROUP_CONCAT(DISTINCT STR(?subNome); separator=", ") AS ?subsidiarias)
+WHERE {
+  # >>> PARAMS
+  VALUES ?empresa { emp:PETR4 emp:VALE3 emp:WEGE3 emp:ITUB4 emp:BBAS3 }
+  # <<< PARAMS
+
+  # Liga o recurso local ao Q-ID verificado da Wikidata antes de disparar o SERVICE (bind join)
+  ?empresa owl:sameAs ?wd .
+  FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/entity/"))
+
+  # Property path transitivo `wdt:P355+` executado remotamente no WDQS dentro de OPTIONAL
+  SERVICE <https://query.wikidata.org/sparql> {
+    OPTIONAL {
+      ?wd wdt:P355+ ?sub .
+      OPTIONAL { ?sub rdfs:label ?subPt . FILTER(LANG(?subPt) = "pt") }
+      OPTIONAL { ?sub rdfs:label ?subEn . FILTER(LANG(?subEn) = "en") }
+    }
+  }
+
+  BIND(COALESCE(?subPt, ?subEn) AS ?subNome)
+}
+GROUP BY ?empresa ?wd
+ORDER BY ?empresa

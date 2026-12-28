@@ -1,0 +1,61 @@
+# =============================================================================
+# Q1-DIAG — Diagnóstico de dupla contagem e contraste com soma hierárquica ingênua
+# Pergunta:     Há duplicação de instâncias na Q1 (COUNT vs COUNT DISTINCT) e quanto a dívida inflaria se somássemos pai + subcontas?
+# Conceito:     Auditoria de integridade semântica (prevenção de dupla contagem hierárquica na modelagem RDF)
+# Endpoint:     /financas/sparql (requer inferência de fibo-fbc-fi-fi:DebtInstrument)
+# Parâmetros:   ?empresa (emp:TICKER), ?periodo ("AAAA-QN") — padrão: 3 industriais em 2025-Q3
+# Saída:        ?empresa ?periodo ?qtdInstancias ?qtdInstanciasDistintas ?dividaBrutaCorreta ?qtdContasSubarvore ?somaIngenuaInflada ?fatorInflacao
+# Esperado:     Para todas as industriais: ?qtdInstancias = ?qtdInstanciasDistintas = 2 (zero duplicação). WEGE3 2025-Q3: correta 3.850.855.000,00 vs ingênua 11.552.565.000,00 (3,00x); PETR4 e VALE3 >= 2,00x.
+# Armadilhas:   SUM(DISTINCT ?valor) NÃO detecta dupla contagem corretamente porque colapsaria instrumentos distintos com mesmo valor; a checagem correta compara COUNT(?d) vs COUNT(DISTINCT ?d) + confronto com a subárvore.
+# Referências:  docs/decisoes.md §2.1 · docs/evidencias/bloco-0-validacao-dados.md §4.2 · guia-tcc/fases/fase-3-queries-sparql.md
+# =============================================================================
+
+PREFIX tcc:            <http://tcc.br/onto#>
+PREFIX emp:            <http://tcc.br/id/empresa/>
+PREFIX xsd:            <http://www.w3.org/2001/XMLSchema#>
+PREFIX fibo-fbc-fi-fi: <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/>
+
+SELECT ?empresa ?periodo
+       ?qtdInstancias ?qtdInstanciasDistintas ?dividaBrutaCorreta
+       ?qtdContasSubarvore ?somaIngenuaInflada ?fatorInflacao
+WHERE {
+  # >>> PARAMS
+  VALUES ?empresa { emp:PETR4 emp:VALE3 emp:WEGE3 }
+  VALUES ?periodo { "2025-Q3"^^xsd:string }
+  # <<< PARAMS
+
+  # 1) Agregação correta da Q1: conta bindings totais vs distintos sobre DebtInstrument
+  {
+    SELECT ?empresa ?periodo
+           (COUNT(?lancDiv) AS ?qtdInstancias)
+           (COUNT(DISTINCT ?lancDiv) AS ?qtdInstanciasDistintas)
+           (SUM(?valorDiv) AS ?dividaBrutaCorreta)
+    WHERE {
+      ?lancDiv a fibo-fbc-fi-fi:DebtInstrument ;
+               tcc:daEmpresa ?empresa ;
+               tcc:periodoReferencia ?periodo ;
+               tcc:valorMonetario ?valorDiv .
+    }
+    GROUP BY ?empresa ?periodo
+  }
+
+  # 2) Simulação do erro clássico evitado pelo ETL: somar os nós DebtInstrument
+  #    junto com todas as suas subcontas (tcc:subContaDe*), gerando múltipla contagem.
+  {
+    SELECT ?empresa ?periodo
+           (COUNT(DISTINCT ?contaSub) AS ?qtdContasSubarvore)
+           (SUM(?valorSub) AS ?somaIngenuaInflada)
+    WHERE {
+      ?lancDiv a fibo-fbc-fi-fi:DebtInstrument ;
+               tcc:daEmpresa ?empresa ;
+               tcc:periodoReferencia ?periodo .
+      ?contaSub tcc:subContaDe* ?lancDiv ;
+                tcc:valorMonetario ?valorSub .
+    }
+    GROUP BY ?empresa ?periodo
+  }
+
+  # Razão de inflação causada pela soma ingênua (arredondada a 2 casas)
+  BIND(ROUND((?somaIngenuaInflada / ?dividaBrutaCorreta) * 100) / 100 AS ?fatorInflacao)
+}
+ORDER BY ?empresa ?periodo

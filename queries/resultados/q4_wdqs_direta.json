@@ -1,0 +1,64 @@
+{
+  "query_id": "Q4-WDQS",
+  "query_stem": "q4_wdqs_direta",
+  "title": "Q4-WDQS — Consulta direta no Wikidata Query Service (passo 1 da validação da Q4)",
+  "pergunta": "Quais são a sede (P159), o setor (P452), o CEO (P169) e as subsidiárias (P355) das 5 companhias diretamente na Wikidata?",
+  "conceito": "Consulta direta ao endpoint público WDQS com `OPTIONAL` e fallback de idioma (`pt` -> `en`) antes da federação `SERVICE`",
+  "endpoint": "https://query.wikidata.org/sparql",
+  "mode": "http",
+  "executed_at_utc": "2026-12-28T00:29:24Z",
+  "elapsed_ms": 2198.16,
+  "payload_bytes": 2609,
+  "params_applied": {},
+  "row_count": 5,
+  "variables": [
+    "wd",
+    "rotulo",
+    "sedes",
+    "setores",
+    "ceos",
+    "subsidiarias"
+  ],
+  "rows": [
+    {
+      "wd": "http://www.wikidata.org/entity/Q1424293",
+      "rotulo": "Itaú Unibanco",
+      "sedes": "São Paulo",
+      "setores": "banca, serviços financeiros, setor financeiro",
+      "ceos": null,
+      "subsidiarias": "Continental Bank"
+    },
+    {
+      "wd": "http://www.wikidata.org/entity/Q210047",
+      "rotulo": "Petrobras",
+      "sedes": "Rio de Janeiro",
+      "setores": "indústria petrolífera, gas industry",
+      "ceos": null,
+      "subsidiarias": null
+    },
+    {
+      "wd": "http://www.wikidata.org/entity/Q583268",
+      "rotulo": "Vale",
+      "sedes": "Rio de Janeiro",
+      "setores": "mineração",
+      "ceos": null,
+      "subsidiarias": "Vale (United Kingdom)"
+    },
+    {
+      "wd": "http://www.wikidata.org/entity/Q610817",
+      "rotulo": "Banco do Brasil",
+      "sedes": "Rio de Janeiro, Brasília",
+      "setores": "banca, serviços financeiros, setor financeiro",
+      "ceos": null,
+      "subsidiarias": "Banco do Brasil Americas"
+    },
+    {
+      "wd": "http://www.wikidata.org/entity/Q634794",
+      "rotulo": "WEG Indústrias",
+      "sedes": "Jaraguá do Sul",
+      "setores": "engenharia industrial",
+      "ceos": null,
+      "subsidiarias": null
+    }
+  ]
+}

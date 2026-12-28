@@ -1,0 +1,47 @@
+# =============================================================================
+# Q3 — Navegação hierárquica de contas contábeis com property paths (tcc:subContaDe+)
+# Pergunta:     Quais subcontas estão subordinadas à conta pai X (em qualquer profundidade) da empresa Y no trimestre Z?
+# Conceito:     Property paths SPARQL 1.1 (`+` um ou mais passos; cálculo de profundidade em grafo) sem JOIN recursivo
+# Endpoint:     /financas/sparql (funciona também offline em RDFLib; tcc:subContaDe é não-transitiva de propósito)
+# Parâmetros:   ?empresa (emp:TICKER), ?periodo ("AAAA-QN"), ?codigoRaiz ("2.01.04", "2", etc.)
+# Saída:        ?empresa ?periodo ?codigoRaiz ?codigoConta ?descricao ?valor ?profundidade (ordenada por profundidade e código)
+# Esperado:     WEGE3 2025-Q3 raiz "2.01.04" -> 5 subcontas: 2.01.04.01/02/03 (prof. 1) e 2.01.04.01.01/02 (prof. 2); com `*` seriam 6 (inclui a raiz).
+# Armadilhas:   A propriedade tcc:subContaDe NÃO pode ser owl:TransitiveProperty (senão o reasoner achataria os saltos e a profundidade perderia sentido); árvore acíclica garantida pelo ETL.
+# Referências:  docs/decisoes.md D3, §4.1 · ontologia/ontologia-tcc.ttl · guia-tcc/fases/fase-3-queries-sparql.md
+# =============================================================================
+
+PREFIX tcc:    <http://tcc.br/onto#>
+PREFIX emp:    <http://tcc.br/id/empresa/>
+PREFIX schema: <https://schema.org/>
+PREFIX xsd:    <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?empresa ?periodo ?codigoRaiz ?codigoConta ?descricao ?valor
+       (COUNT(DISTINCT ?intermediario) AS ?profundidade)
+WHERE {
+  # >>> PARAMS
+  VALUES ?empresa { emp:WEGE3 }
+  VALUES ?periodo { "2025-Q3"^^xsd:string }
+  VALUES ?codigoRaiz { "2.01.04"^^xsd:string }
+  # <<< PARAMS
+
+  # Nó raiz escolhido pelo código hierárquico CVM (ex.: 2.01.04 Empréstimos e Financiamentos CP).
+  # Não restringe a `a tcc:FinancialStatementItem` para funcionar também sem reasoner OWL
+  # quando a raiz é tipada diretamente em subclasse (ex.: `tcc:ShortTermDebt`).
+  ?raiz tcc:daEmpresa ?empresa ;
+        tcc:periodoReferencia ?periodo ;
+        tcc:codigoContaCVM ?codigoRaiz .
+
+  # Property path `+` (um ou mais saltos): percorre toda a subárvore abaixo de ?raiz
+  # excluindo a própria raiz (para incluí-la com profundidade 0, ver q3_niveis_arvore.rq com `*`).
+  ?conta tcc:subContaDe+ ?raiz ;
+         tcc:codigoContaCVM ?codigoConta ;
+         schema:name ?descricao ;
+         tcc:valorMonetario ?valor .
+
+  # Profundidade relativa calculada exclusivamente pela topologia do grafo:
+  # conta os nós no caminho entre ?conta (inclusive, via `*`) e ?raiz (exclusive, via `+`).
+  ?conta tcc:subContaDe* ?intermediario .
+  ?intermediario tcc:subContaDe+ ?raiz .
+}
+GROUP BY ?empresa ?periodo ?codigoRaiz ?codigoConta ?descricao ?valor
+ORDER BY ?profundidade ?codigoConta

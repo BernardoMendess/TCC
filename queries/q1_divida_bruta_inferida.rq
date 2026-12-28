@@ -1,0 +1,68 @@
+# =============================================================================
+# Q1 — Dívida bruta inferida, patrimônio líquido, receita e lucro consolidado
+# Pergunta:     Qual a dívida bruta (inferida), o patrimônio líquido, a receita e o lucro líquido consolidado da empresa X no trimestre Y?
+# Conceito:     Inferência OWL (rdfs:subClassOf -> fibo-fbc-fi-fi:DebtInstrument e fibo-fnd-oac-own:Income) + agregação SUM
+# Endpoint:     /financas/sparql (requer OWLMicroFBRuleReasoner; em /financas-raw retorna 0 linhas — prova do contraste)
+# Parâmetros:   ?empresa (emp:TICKER), ?periodo ("AAAA-QN") — editáveis no bloco PARAMS
+# Saída:        1 linha por empresa × período: ?empresa ?periodo ?qtdInstrumentosDivida ?dividaBruta ?patrimonioLiquido ?receita ?lucroLiquido (R$, xsd:decimal)
+# Esperado:     40 linhas sem filtro (5 empresas × 8 trimestres). WEGE3 2025-Q3 -> dívida 3.850.855.000,00 (2 instrumentos), PL 23.416.569.000,00, receita 10.271.522.000,00, lucro 1.744.754.000,00; bancos sem dívida industrial (N/A, qtd 0).
+# Armadilhas:   SUM isolado em subconsulta própria para impedir multiplicação cartesiana por OPTIONALs (A12); não referencia códigos CVM (2.01.04/2.02.01); DISTINCT defensivo contra eventual expansão de owl:sameAs; nunca usar GRAPH em /financas.
+# Referências:  docs/decisoes.md D1, D2, D4, §2.1 · docs/ameacas.md A2, A3, A12 · guia-tcc/fases/fase-3-queries-sparql.md
+# =============================================================================
+
+PREFIX tcc:              <http://tcc.br/onto#>
+PREFIX emp:              <http://tcc.br/id/empresa/>
+PREFIX xsd:              <http://www.w3.org/2001/XMLSchema#>
+PREFIX fibo-fbc-fi-fi:   <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/>
+PREFIX fibo-fnd-oac-own: <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/>
+
+SELECT DISTINCT ?empresa ?periodo ?qtdInstrumentosDivida ?dividaBruta
+                ?patrimonioLiquido ?receita ?lucroLiquido
+WHERE {
+  # >>> PARAMS
+  VALUES ?empresa { emp:PETR4 emp:VALE3 emp:WEGE3 emp:ITUB4 emp:BBAS3 }
+  VALUES ?periodo { "2024-Q1"^^xsd:string "2024-Q2"^^xsd:string "2024-Q3"^^xsd:string "2024-Q4"^^xsd:string "2025-Q1"^^xsd:string "2025-Q2"^^xsd:string "2025-Q3"^^xsd:string "2025-Q4"^^xsd:string }
+  # <<< PARAMS
+
+  # Âncora da linha: lucro líquido consolidado inferido como fibo-fnd-oac-own:Income
+  # a partir de tcc:NetIncome (garantido em todas as 5 empresas × 8 trimestres pelo fail-fast do ETL).
+  ?lancLucro a fibo-fnd-oac-own:Income ;
+             tcc:daEmpresa ?empresa ;
+             tcc:periodoReferencia ?periodo ;
+             tcc:valorMonetario ?lucroLiquido .
+
+  # Subconsulta isolada (regra A12): agrega todos os instrumentos de dívida inferidos
+  # como fibo-fbc-fi-fi:DebtInstrument (tcc:ShortTermDebt + tcc:LongTermDebt), sem citar
+  # códigos CVM. O bloco OPTIONAL preserva instituições financeiras (ITUB4, BBAS3),
+  # que não possuem dívida bruta industrial (ficam com ?dividaBruta vazio / N/A).
+  OPTIONAL {
+    SELECT ?empresa ?periodo
+           (SUM(?valorDiv) AS ?dividaBruta)
+           (COUNT(DISTINCT ?lancDiv) AS ?qtdDiv)
+    WHERE {
+      ?lancDiv a fibo-fbc-fi-fi:DebtInstrument ;
+               tcc:daEmpresa ?empresa ;
+               tcc:periodoReferencia ?periodo ;
+               tcc:valorMonetario ?valorDiv .
+    }
+    GROUP BY ?empresa ?periodo
+  }
+  BIND(COALESCE(?qtdDiv, 0) AS ?qtdInstrumentosDivida)
+
+  # Patrimônio Líquido consolidado (harmonizado no ETL: 2.03 indústrias, 2.07 BB, 2.08 Itaú)
+  OPTIONAL {
+    ?lancPL a fibo-fnd-oac-own:ShareholdersEquity ;
+            tcc:daEmpresa ?empresa ;
+            tcc:periodoReferencia ?periodo ;
+            tcc:valorMonetario ?patrimonioLiquido .
+  }
+
+  # Receita consolidada (venda de bens/serviços em indústrias; intermediação financeira em bancos)
+  OPTIONAL {
+    ?lancRec a tcc:Revenue ;
+             tcc:daEmpresa ?empresa ;
+             tcc:periodoReferencia ?periodo ;
+             tcc:valorMonetario ?receita .
+  }
+}
+ORDER BY ?empresa ?periodo

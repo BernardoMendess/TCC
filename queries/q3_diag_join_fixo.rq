@@ -1,0 +1,70 @@
+# =============================================================================
+# Q3-DIAG — Contraste didático: JOIN fixo (até 2 saltos) × property path (`tcc:subContaDe+`)
+# Pergunta:     Quantas contas da árvore são perdidas se tentarmos navegar a hierarquia com JOIN fixo em vez de property path `+`?
+# Conceito:     Justificativa empírica de property paths (profundidade variável sem WITH RECURSIVE / JOINs manuais)
+# Endpoint:     /financas/sparql (funciona também offline em RDFLib)
+# Parâmetros:   ?empresa (emp:TICKER), ?periodo ("AAAA-QN"), ?codigoRaiz (padrão "2" = Passivo Total)
+# Saída:        ?empresa ?periodo ?codigoRaiz ?qtdTotalPathMais ?qtdJoin1Salto ?qtdJoinAte2Saltos ?qtdPerdidasSemPath ?coberturaPctJoin2
+# Esperado:     Para WEGE3 2025-Q3 sob raiz "2" (Passivo Total): property path `+` recupera todas as subcontas em profundidade 1..4, enquanto JOIN fixo de 2 saltos perde dezenas de contas dos níveis 3 e 4.
+# Armadilhas:   Subconsultas separadas evitam produto cartesiano entre contagens; funciona em qualquer empresa/período/raiz da janela D2.
+# Referências:  docs/decisoes.md D3 · guia-tcc/temas/03-sparql.md §4 · guia-tcc/fases/fase-3-queries-sparql.md
+# =============================================================================
+
+PREFIX tcc: <http://tcc.br/onto#>
+PREFIX emp: <http://tcc.br/id/empresa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?empresa ?periodo ?codigoRaiz
+       ?qtdTotalPathMais ?qtdJoin1Salto ?qtdJoinAte2Saltos
+       ?qtdPerdidasSemPath ?coberturaPctJoin2
+WHERE {
+  # >>> PARAMS
+  VALUES ?empresa { emp:WEGE3 }
+  VALUES ?periodo { "2025-Q3"^^xsd:string }
+  VALUES ?codigoRaiz { "2"^^xsd:string }
+  # <<< PARAMS
+
+  # Localiza a raiz única filtrada pelo bloco PARAMS
+  ?raiz tcc:daEmpresa ?empresa ;
+        tcc:periodoReferencia ?periodo ;
+        tcc:codigoContaCVM ?codigoRaiz .
+
+  # 1) Total real de descendentes obtido em uma única expressão com property path `+`
+  {
+    SELECT ?raiz (COUNT(DISTINCT ?c) AS ?qtdTotalPathMais)
+    WHERE {
+      ?c tcc:subContaDe+ ?raiz .
+    }
+    GROUP BY ?raiz
+  }
+
+  # 2) Apenas filhos diretos (JOIN simples de 1 salto)
+  {
+    SELECT ?raiz (COUNT(DISTINCT ?c1) AS ?qtdJoin1Salto)
+    WHERE {
+      ?c1 tcc:subContaDe ?raiz .
+    }
+    GROUP BY ?raiz
+  }
+
+  # 3) Tentativa manual de expandir para 2 saltos (UNION de 1 salto + 2 saltos)
+  {
+    SELECT ?raiz (COUNT(DISTINCT ?c2) AS ?qtdJoinAte2Saltos)
+    WHERE {
+      {
+        ?c2 tcc:subContaDe ?raiz .
+      }
+      UNION
+      {
+        ?c2 tcc:subContaDe ?pai .
+        ?pai tcc:subContaDe ?raiz .
+      }
+    }
+    GROUP BY ?raiz
+  }
+
+  # Contas perdidas sem o operador recursivo `+` e cobertura percentual do JOIN de 2 saltos
+  BIND(?qtdTotalPathMais - ?qtdJoinAte2Saltos AS ?qtdPerdidasSemPath)
+  BIND(ROUND((?qtdJoinAte2Saltos * 10000) / ?qtdTotalPathMais) / 100 AS ?coberturaPctJoin2)
+}
+ORDER BY ?empresa ?periodo ?codigoRaiz

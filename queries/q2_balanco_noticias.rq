@@ -1,0 +1,71 @@
+# =============================================================================
+# Q2 — Integração semântica entre demonstrativos contábeis (CVM) e notícias (RSS)
+# Pergunta:     Quais notícias financeiras da empresa X abordam o mesmo conceito financeiro (Dívida, Lucro, Receita ou Patrimônio) acompanhadas do valor contábil do trimestre mais recente?
+# Conceito:     Integração semântica entre dados estruturados (CVM) e não estruturados (manchetes RSS) via tcc:conceitoFinanceiro e tcc:abordaConceito
+# Endpoint:     /financas/sparql (também funciona offline via RDFLib sobre a união dos grafos)
+# Parâmetros:   ?empresa (emp:TICKER), ?conceito (conceito:*), ?periodoParam (UNDEF = mais recente dinâmico 2025-Q4, ou "AAAA-QN")
+# Saída:        1 linha por notícia × conceito: ?empresa ?conceito ?rotuloConceito ?periodoAncora ?valorIndicador ?noticia ?titulo ?sentimento ?dataPublicacao ?url
+# Esperado:     65 linhas sem filtro (15 Dívida + 24 Lucro + 23 Patrimônio + 3 Receita); valor de conceito:Divida igual ao ?dividaBruta da Q1 no mesmo período; 6 linhas de Dívida de bancos preservadas com ?valorIndicador N/A.
+# Armadilhas:   Descompasso temporal entre balanços 1T24-4T25 e notícias dez/2026 (cruzamento é semântico por empresa+conceito, não por data — A1); SUM isolado em subconsulta (A12); notícias sem tema (44) ficam fora da junção.
+# Referências:  docs/decisoes.md §2.2, D7 · docs/ameacas.md A1, A4, A12 · guia-tcc/fases/fase-3-queries-sparql.md
+# =============================================================================
+
+PREFIX tcc:      <http://tcc.br/onto#>
+PREFIX emp:      <http://tcc.br/id/empresa/>
+PREFIX conceito: <http://tcc.br/id/conceito/>
+PREFIX schema:   <https://schema.org/>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?empresa ?conceito ?rotuloConceito ?periodoAncora ?valorIndicador
+                ?noticia ?titulo ?sentimento ?dataPublicacao ?url
+WHERE {
+  # >>> PARAMS
+  VALUES ?empresa { emp:PETR4 emp:VALE3 emp:WEGE3 emp:ITUB4 emp:BBAS3 }
+  VALUES ?conceito { conceito:Divida conceito:Lucro conceito:Receita conceito:Patrimonio }
+  VALUES ?periodoParam { UNDEF }
+  # <<< PARAMS
+
+  # 1) Determina dinamicamente o trimestre mais recente disponível no grafo (2025-Q4),
+  #    permitindo sobrescrita explícita via ?periodoParam no bloco PARAMS.
+  {
+    SELECT (MAX(?p) AS ?periodoMaisRecente)
+    WHERE {
+      ?itemRef tcc:periodoReferencia ?p .
+    }
+  }
+  BIND(COALESCE(?periodoParam, ?periodoMaisRecente) AS ?periodoAncora)
+
+  # 2) Notícias classificadas que citam a empresa (schema:about) e abordam o conceito (tcc:abordaConceito)
+  ?noticia a schema:NewsArticle ;
+           schema:about ?empresa ;
+           tcc:abordaConceito ?conceito ;
+           schema:name ?titulo ;
+           tcc:sentimento ?sentimento ;
+           schema:datePublished ?dataPublicacao ;
+           schema:url ?url .
+
+  # Rótulo legível em português do conceito temático
+  OPTIONAL {
+    ?conceito rdfs:label ?rotuloConceito .
+    FILTER(LANG(?rotuloConceito) = "pt" || LANG(?rotuloConceito) = "")
+  }
+
+  # 3) Elo semântico conta -> conceito via ontologia (Decisão D7):
+  #    ?classe tcc:conceitoFinanceiro ?conceito liga ShortTermDebt/LongTermDebt -> Divida,
+  #    NetIncome -> Lucro, Revenue -> Receita e ShareholdersEquity -> Patrimonio.
+  #    O SUM isolado (A12) soma CP + LP em conceito:Divida; OPTIONAL preserva bancos (N/A).
+  OPTIONAL {
+    SELECT ?empresa ?conceito ?periodoAncora
+           (SUM(?valor) AS ?valorIndicador)
+    WHERE {
+      ?lanc a ?classe ;
+            tcc:daEmpresa ?empresa ;
+            tcc:periodoReferencia ?periodoAncora ;
+            tcc:valorMonetario ?valor .
+      ?classe tcc:conceitoFinanceiro ?conceito .
+    }
+    GROUP BY ?empresa ?conceito ?periodoAncora
+  }
+}
+ORDER BY ?empresa ?conceito DESC(?dataPublicacao) ?titulo

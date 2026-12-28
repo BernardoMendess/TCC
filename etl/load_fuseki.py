@@ -35,6 +35,7 @@ from etl.config import (
     GRAPH_NS,
     ROOT_DIR,
     get_named_graphs,
+    get_optional_named_graphs,
 )
 
 logging.basicConfig(
@@ -249,12 +250,13 @@ def audit_fuseki(
 
 
 def select_graphs(graph_names: Optional[Sequence[str]] = None) -> List[Tuple[str, Path]]:
-    """Seleciona todos os 11 Named Graphs ou apenas o subconjunto indicado por nome curto."""
-    all_graphs = get_named_graphs()
+    """Seleciona os 11 Named Graphs padrão ou um subconjunto explícito (inclui opcionais D8)."""
+    default_graphs = get_named_graphs()
     if not graph_names:
-        return all_graphs
+        return default_graphs
 
     wanted = {name.strip() for name in graph_names}
+    all_graphs = default_graphs + get_optional_named_graphs()
     available_map = {uri.rsplit("/", 1)[-1]: (uri, path) for uri, path in all_graphs}
     unknown = wanted - set(available_map.keys())
     if unknown:
@@ -266,21 +268,29 @@ def select_graphs(graph_names: Optional[Sequence[str]] = None) -> List[Tuple[str
 
 def run(
     graph_names: Optional[Sequence[str]] = None,
+    delete_graph_names: Optional[Sequence[str]] = None,
     keep_teste: bool = False,
     no_restart: bool = False,
     flush_redis: bool = True,
     report_json: Optional[Path] = None,
 ) -> Dict[str, object]:
-    """Executa a carga idempotente completa, reinício do Fuseki e auditoria."""
+    """Executa carga/remoção idempotente de Named Graphs, reinício do Fuseki e auditoria."""
     wait_fuseki()
 
     if not keep_teste:
         delete_graph(str(GRAPH_NS.teste))
 
-    selected = select_graphs(graph_names)
+    deleted_status: Dict[str, int] = {}
+    if delete_graph_names:
+        for name in delete_graph_names:
+            g_uri = str(GRAPH_NS[name.strip()])
+            deleted_status[g_uri] = delete_graph(g_uri)
+
     put_results: Dict[str, int] = {}
-    for g_uri, ttl_path in selected:
-        put_results[g_uri] = put_graph(g_uri, ttl_path)
+    if not delete_graph_names or graph_names:
+        selected = select_graphs(graph_names)
+        for g_uri, ttl_path in selected:
+            put_results[g_uri] = put_graph(g_uri, ttl_path)
 
     restart_seconds: Optional[float] = None
     if not no_restart:
@@ -292,6 +302,7 @@ def run(
 
     audit = audit_fuseki()
     result = {
+        "deleted_status": deleted_status,
         "put_status": put_results,
         "restart_seconds": restart_seconds,
         "redis_keys_invalidated": redis_flushed,
@@ -311,7 +322,12 @@ def main() -> None:
     parser.add_argument(
         "--graphs",
         nargs="+",
-        help="Nomes curtos dos grafos a carregar (ex.: ontologia empresas itr-2025-Q3).",
+        help="Nomes curtos dos grafos a carregar (ex.: ontologia empresas itr-2025-Q3 wikidata-snapshot).",
+    )
+    parser.add_argument(
+        "--delete-graphs",
+        nargs="+",
+        help="Nomes curtos de grafos a remover via DELETE (ex.: wikidata-snapshot).",
     )
     parser.add_argument(
         "--keep-teste",
@@ -336,6 +352,7 @@ def main() -> None:
     args = parser.parse_args()
     run(
         graph_names=args.graphs,
+        delete_graph_names=args.delete_graphs,
         keep_teste=args.keep_teste,
         no_restart=args.no_restart,
         flush_redis=not args.no_flush_redis,

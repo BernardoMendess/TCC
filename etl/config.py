@@ -33,6 +33,8 @@ if load_dotenv is not None:
 
 ONTO_DIR = ROOT_DIR / "ontologia"
 OUT_DIR = ROOT_DIR / "out"
+QUERIES_DIR = ROOT_DIR / "queries"
+QUERIES_RESULTS_DIR = QUERIES_DIR / "resultados"
 DATA_RAW_DIR = ROOT_DIR / "data" / "raw"
 DATA_RAW_CVM_DIR = DATA_RAW_DIR / "cvm"
 DATA_RAW_CVM_EXTRACTED_DIR = DATA_RAW_CVM_DIR / "extracted"
@@ -43,15 +45,17 @@ DOCS_EVIDENCIAS_DIR = DOCS_DIR / "evidencias"
 MAPA_CONTAS_PATH = ETL_DIR / "mapa_contas.csv"
 LEXICO_PATH = ETL_DIR / "lexico_financeiro.csv"
 TEMAS_PATH = ETL_DIR / "temas_noticias.csv"
+WIKIDATA_SNAPSHOT_PATH = OUT_DIR / "wikidata-snapshot.ttl"
 
 # ------------------------------------------------------------------------------
-# Infraestrutura (Fuseki & Redis)
+# Infraestrutura (Fuseki, Redis & Wikidata)
 # ------------------------------------------------------------------------------
 FUSEKI_PUBLIC_URL = os.getenv("FUSEKI_PUBLIC_URL", "http://localhost:3030").rstrip("/")
 FUSEKI_DATASET_RAW = os.getenv("FUSEKI_DATASET_RAW", "financas-raw")
 FUSEKI_DATASET_INF = os.getenv("FUSEKI_DATASET_INF", "financas")
 REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
 IRI_BASE = os.getenv("IRI_BASE", "http://tcc.br/").rstrip("/") + "/"
+WIKIDATA_ENDPOINT = os.getenv("WIKIDATA_ENDPOINT", "https://query.wikidata.org/sparql")
 
 # ------------------------------------------------------------------------------
 # Namespaces RDF (100% alinhados a ontologia/ontologia-tcc.ttl)
@@ -278,3 +282,10 @@ def get_named_graphs() -> List[Tuple[str, Path]]:
         graphs.append((str(GRAPH_NS[f"itr-{periodo}"]), OUT_DIR / f"itr-{periodo}.ttl"))
     graphs.append((str(GRAPH_NS.noticias), OUT_DIR / "noticias.ttl"))
     return graphs
+
+
+def get_optional_named_graphs() -> List[Tuple[str, Path]]:
+    """Retorna Named Graphs opcionais carregados apenas sob demanda (Decisão D8)."""
+    return [
+        (str(GRAPH_NS["wikidata-snapshot"]), WIKIDATA_SNAPSHOT_PATH),
+    ]

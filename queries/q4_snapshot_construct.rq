@@ -1,0 +1,54 @@
+# =============================================================================
+# Q4-SNAPSHOT — Extração CONSTRUCT do subgrafo mínimo da Wikidata (Plano B offline D8)
+# Pergunta:     Qual subgrafo mínimo em Turtle captura sede, setor, CEO, subsidiárias e rótulos das 5 empresas para contingência offline?
+# Conceito:     SPARQL `CONSTRUCT` gerando grafo RDF autocontido com os mesmos predicados da Wikidata (`wdt:*` e `rdfs:label`)
+# Endpoint:     https://query.wikidata.org/sparql
+# Parâmetros:   Nenhum (extrai o snapshot fechado das 5 empresas verificadas no Bloco 0)
+# Saída:        Grafo RDF em Turtle salvo em `out/wikidata-snapshot.ttl` (carregável sob demanda em `graph:wikidata-snapshot`)
+# Esperado:     ~50-100 triplas válidas cobrindo as 5 entidades (Q210047, Q583268, Q634794, Q1424293, Q610817) e seus rótulos `pt`/`en`.
+# Armadilhas:   Carregar `graph:wikidata-snapshot` no Fuseki apenas sob demanda (Decisão D8) para preservar a contagem padrão de 11 grafos (51.842 triplas).
+# Referências:  docs/decisoes.md D8 · docs/ameacas.md A5 · guia-tcc/temas/07-wikidata-e-federacao.md §6
+# =============================================================================
+
+PREFIX wd:   <http://www.wikidata.org/entity/>
+PREFIX wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+CONSTRUCT {
+  ?wd rdfs:label ?wdPt, ?wdEn ;
+      wdt:P159 ?sede ;
+      wdt:P452 ?setor ;
+      wdt:P169 ?ceo ;
+      wdt:P355 ?sub .
+  ?sede  rdfs:label ?sedePt,  ?sedeEn .
+  ?setor rdfs:label ?setorPt, ?setorEn .
+  ?ceo   rdfs:label ?ceoPt,   ?ceoEn .
+  ?sub   rdfs:label ?subPt,   ?subEn .
+}
+WHERE {
+  VALUES ?wd { wd:Q210047 wd:Q583268 wd:Q634794 wd:Q1424293 wd:Q610817 }
+
+  OPTIONAL { ?wd rdfs:label ?wdPt . FILTER(LANG(?wdPt) = "pt") }
+  OPTIONAL { ?wd rdfs:label ?wdEn . FILTER(LANG(?wdEn) = "en") }
+
+  OPTIONAL {
+    ?wd wdt:P159 ?sede .
+    OPTIONAL { ?sede rdfs:label ?sedePt . FILTER(LANG(?sedePt) = "pt") }
+    OPTIONAL { ?sede rdfs:label ?sedeEn . FILTER(LANG(?sedeEn) = "en") }
+  }
+  OPTIONAL {
+    ?wd wdt:P452 ?setor .
+    OPTIONAL { ?setor rdfs:label ?setorPt . FILTER(LANG(?setorPt) = "pt") }
+    OPTIONAL { ?setor rdfs:label ?setorEn . FILTER(LANG(?setorEn) = "en") }
+  }
+  OPTIONAL {
+    ?wd wdt:P169 ?ceo .
+    OPTIONAL { ?ceo rdfs:label ?ceoPt . FILTER(LANG(?ceoPt) = "pt") }
+    OPTIONAL { ?ceo rdfs:label ?ceoEn . FILTER(LANG(?ceoEn) = "en") }
+  }
+  OPTIONAL {
+    ?wd wdt:P355 ?sub .
+    OPTIONAL { ?sub rdfs:label ?subPt . FILTER(LANG(?subPt) = "pt") }
+    OPTIONAL { ?sub rdfs:label ?subEn . FILTER(LANG(?subEn) = "en") }
+  }
+}
