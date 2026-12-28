@@ -1,0 +1,100 @@
+# =============================================================================
+# CONSTRUCT-EMPRESA — Representação RDF Linked Data de uma companhia (Cool URIs)
+# Pergunta:     Qual o subgrafo RDF canônico (identidade, indicadores recentes e notícias) da empresa X?
+# Conceito:     Linked Data / Cool URIs (HTTP 303 -> /data/empresa/{ticker}.ttl) via CONSTRUCT sobre /financas/sparql
+# Endpoint:     /financas/sparql (inclui tipos inferidos fibo-fbc-fi-fi:DebtInstrument e fibo-fnd-oac-own:Income)
+# Parâmetros:   ?empresa (emp:TICKER) — validado por lista branca no bloco PARAMS
+# Saída:        Grafo RDF serializado em Turtle com os prefixos oficiais do TCC
+# =============================================================================
+
+PREFIX tcc:              <http://tcc.br/onto#>
+PREFIX emp:              <http://tcc.br/id/empresa/>
+PREFIX conceito:         <http://tcc.br/id/conceito/>
+PREFIX fibo-be-le-cb:    <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/>
+PREFIX fibo-fbc-fi-fi:   <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/>
+PREFIX fibo-fnd-oac-own: <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/>
+PREFIX owl:              <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs:             <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema:           <https://schema.org/>
+PREFIX xsd:              <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT {
+  ?empresa a fibo-be-le-cb:StockCorporation ;
+           schema:name ?nomeEmpresa ;
+           tcc:codigoCVM ?codigoCVM ;
+           owl:sameAs ?wd .
+
+  ?lanc a ?tipoSem ;
+        tcc:daEmpresa ?empresa ;
+        tcc:codigoContaCVM ?codigoConta ;
+        schema:name ?nomeConta ;
+        tcc:valorMonetario ?valor ;
+        tcc:periodoReferencia ?periodoAncora .
+
+  ?noticia a schema:NewsArticle ;
+           schema:about ?empresa ;
+           schema:name ?tituloNoticia ;
+           schema:datePublished ?dataPublicacao ;
+           schema:url ?urlNoticia ;
+           tcc:sentimento ?sentimento ;
+           tcc:abordaConceito ?conceito .
+
+  ?conceito a tcc:FinancialConcept ;
+            rdfs:label ?rotuloConceito .
+}
+WHERE {
+  # >>> PARAMS
+  VALUES ?empresa { emp:PETR4 }
+  # <<< PARAMS
+
+  ?empresa a fibo-be-le-cb:StockCorporation ;
+           schema:name ?nomeEmpresa ;
+           tcc:codigoCVM ?codigoCVM .
+  OPTIONAL {
+    ?empresa owl:sameAs ?wd .
+    FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/entity/"))
+  }
+
+  {
+    SELECT (MAX(?p) AS ?periodoAncora)
+    WHERE {
+      ?itemRef tcc:periodoReferencia ?p .
+    }
+  }
+
+  OPTIONAL {
+    {
+      VALUES ?tipoSem {
+        tcc:ShortTermDebt
+        tcc:LongTermDebt
+        fibo-fbc-fi-fi:DebtInstrument
+        fibo-fnd-oac-own:ShareholdersEquity
+        tcc:Revenue
+        tcc:NetIncome
+        fibo-fnd-oac-own:Income
+      }
+      ?lanc a ?tipoSem ;
+            tcc:daEmpresa ?empresa ;
+            tcc:periodoReferencia ?periodoAncora ;
+            tcc:codigoContaCVM ?codigoConta ;
+            schema:name ?nomeConta ;
+            tcc:valorMonetario ?valor .
+    }
+    UNION
+    {
+      ?noticia a schema:NewsArticle ;
+               schema:about ?empresa ;
+               schema:name ?tituloNoticia ;
+               schema:datePublished ?dataPublicacao ;
+               schema:url ?urlNoticia ;
+               tcc:sentimento ?sentimento .
+      OPTIONAL {
+        ?noticia tcc:abordaConceito ?conceito .
+        OPTIONAL {
+          ?conceito rdfs:label ?rotuloConceito .
+          FILTER(LANG(?rotuloConceito) = "pt" || LANG(?rotuloConceito) = "")
+        }
+      }
+    }
+  }
+}
