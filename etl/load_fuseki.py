@@ -33,6 +33,7 @@ from etl.config import (
     FUSEKI_DATASET_RAW,
     FUSEKI_PUBLIC_URL,
     GRAPH_NS,
+    REDIS_URL,
     ROOT_DIR,
     get_named_graphs,
     get_optional_named_graphs,
@@ -145,16 +146,38 @@ def restart_fuseki_container() -> float:
     return elapsed
 
 
-def invalidate_redis_cache() -> int:
-    """Remove chaves 'ativo:*' no container Redis (gancho preparado para Fase 4)."""
-    cmd_keys = ["docker", "compose", "exec", "-T", "redis", "redis-cli", "KEYS", "ativo:*"]
+def invalidate_redis_cache(redis_url: str = REDIS_URL, pattern: str = "ativo:*") -> int:
+    """Remove chaves `ativo:*` no Redis após nova carga ETL (client direto + fallback docker)."""
+    try:
+        import redis as redis_lib  # type: ignore[import-untyped]
+
+        client = redis_lib.Redis.from_url(
+            redis_url,
+            decode_responses=True,
+            socket_connect_timeout=2.0,
+            socket_timeout=2.0,
+        )
+        try:
+            keys = list(client.scan_iter(match=pattern))
+            if not keys:
+                logger.info("Redis (%s): nenhuma chave '%s' para invalidar.", redis_url, pattern)
+                return 0
+            deleted = int(client.delete(*keys))
+            logger.info("Redis (%s): %d chave(s) '%s' invalidada(s).", redis_url, deleted, pattern)
+            return deleted
+        finally:
+            client.close()
+    except Exception as exc:
+        logger.debug("Invalidação direta via redis-py indisponível (%s); tentando docker compose.", exc)
+
+    cmd_keys = ["docker", "compose", "exec", "-T", "redis", "redis-cli", "KEYS", pattern]
     res = subprocess.run(cmd_keys, cwd=str(ROOT_DIR), capture_output=True, text=True, check=False)
     if res.returncode != 0:
         logger.warning("Redis indisponível para invalidação (ignorado): %s", res.stderr.strip())
         return 0
     keys = [k.strip() for k in res.stdout.splitlines() if k.strip()]
     if not keys:
-        logger.info("Redis: nenhuma chave 'ativo:*' para invalidar.")
+        logger.info("Redis: nenhuma chave '%s' para invalidar.", pattern)
         return 0
     del_res = subprocess.run(
         ["docker", "compose", "exec", "-T", "redis", "redis-cli", "DEL", *keys],
@@ -164,7 +187,7 @@ def invalidate_redis_cache() -> int:
         check=False,
     )
     if del_res.returncode == 0:
-        logger.info("Redis: %d chave(s) 'ativo:*' invalidada(s).", len(keys))
+        logger.info("Redis: %d chave(s) '%s' invalidada(s).", len(keys), pattern)
         return len(keys)
     return 0
 

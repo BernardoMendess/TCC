@@ -1,0 +1,13 @@
+.git/
+.venv/
+.pytest_cache/
+**/__pycache__/
+*.pyc
+data/raw/
+fuseki/databases/
+web/node_modules/
+web/.next/
+docs/
+guia-tcc/
+benchmark/
+.env
